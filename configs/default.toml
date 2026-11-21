@@ -1,0 +1,12 @@
+# 示例模型，运行前替换为你账户可用的型号；所有策略必须保持相同配置。
+model = "openai:gpt-4.1-mini"
+strategy = "react"
+max_model_calls = 12
+max_tool_calls = 24
+max_output_tokens = 2048
+model_timeout_seconds = 60
+command_timeout_seconds = 15
+image = "coding-agent-sandbox:phase1"
+cpus = 1.0
+memory_mb = 256
+pids_limit = 64

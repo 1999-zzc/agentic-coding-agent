@@ -1,0 +1,7 @@
+**
+!sandbox/
+!sandbox/Dockerfile
+!evaluation/
+!evaluation/tasks/
+!evaluation/tasks/off_by_one/
+!evaluation/tasks/off_by_one/test_oracle.py

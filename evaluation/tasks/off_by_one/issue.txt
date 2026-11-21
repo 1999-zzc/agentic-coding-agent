@@ -1,0 +1,1 @@
+sum_to(n) 应包含上界 n，但 sum_to(5) 返回 10 而非 15。请修复 calculator.py，保留负数抛出 ValueError 的行为，并运行验收测试。
