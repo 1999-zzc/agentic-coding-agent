@@ -80,3 +80,42 @@ def test_missing_task_records_exception(tmp_path):
         cli.run(Settings(model="test"), tmp_path / "missing", output)
     event = json.loads((output / "trajectory.jsonl").read_text())
     assert event["kind"] == "run_error"
+
+
+def test_primary_error_and_cleanup_notes_are_saved(tmp_path, monkeypatch):
+    original = ValueError("原始模型错误")
+
+    class CleanupFailureSandbox(StubSandbox):
+        def __exit__(self, exc_type, exc_value, traceback):
+            self.closed = True
+            exc_value.add_note("容器清理失败：模拟诊断")
+
+    def failing_model(*args, **kwargs):
+        raise original
+
+    monkeypatch.setattr(cli, "DockerSandbox", CleanupFailureSandbox)
+    monkeypatch.setattr(cli, "init_chat_model", failing_model)
+    output = tmp_path / "run"
+    with pytest.raises(ValueError) as caught:
+        cli.run(Settings(model="test"), Path("evaluation/tasks/off_by_one"), output)
+    assert caught.value is original
+    events = [json.loads(line) for line in (output / "trajectory.jsonl").read_text().splitlines()]
+    assert events[-1]["error"] == "原始模型错误"
+    assert events[-1]["notes"] == ["容器清理失败：模拟诊断"]
+
+
+def test_cli_prints_cleanup_diagnostics(monkeypatch, capsys):
+    original = ValueError("原始故障")
+    original.add_note("清理失败，请检查 coding-agent-test")
+
+    def failing_run(*args, **kwargs):
+        raise original
+
+    monkeypatch.setattr(cli, "run", failing_run)
+    monkeypatch.setattr("sys.argv", ["coding-agent"])
+    with pytest.raises(SystemExit) as caught:
+        cli.main()
+    assert caught.value.code == 2
+    error_output = capsys.readouterr().err
+    assert "原始故障" in error_output
+    assert "清理失败，请检查 coding-agent-test" in error_output

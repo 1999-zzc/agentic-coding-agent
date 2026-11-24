@@ -1,0 +1,54 @@
+[
+  {
+    "command": [
+      ".venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short"
+    ],
+    "exit_code": 0,
+    "log": "automated_tests.txt"
+  },
+  {
+    "command": [
+      ".venv/bin/ruff",
+      "check",
+      "."
+    ],
+    "exit_code": 0,
+    "log": "lint.txt"
+  },
+  {
+    "command": [
+      ".venv/bin/ruff",
+      "format",
+      "--check",
+      "."
+    ],
+    "exit_code": 0,
+    "log": "format.txt"
+  },
+  {
+    "command": [
+      ".venv/bin/mypy",
+      "agents",
+      "algorithms",
+      "configs",
+      "memory",
+      "sandbox"
+    ],
+    "exit_code": 0,
+    "log": "types.txt"
+  },
+  {
+    "command": [
+      ".venv/bin/python",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "exit_code": 0,
+    "log": "dependencies.txt"
+  }
+]

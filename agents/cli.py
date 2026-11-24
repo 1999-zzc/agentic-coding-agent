@@ -67,7 +67,12 @@ def run(settings: Settings, task_dir: Path, output: Path) -> bool:
         )
         return passed
     except Exception as exc:
-        trace.record("run_error", error_type=type(exc).__name__, error=str(exc))
+        trace.record(
+            "run_error",
+            error_type=type(exc).__name__,
+            error=str(exc),
+            notes=getattr(exc, "__notes__", []),
+        )
         raise
     finally:
         trace.close()
@@ -90,6 +95,8 @@ def main() -> None:
         sys.exit(0 if passed else 1)
     except Exception as exc:
         print(f"运行失败：{type(exc).__name__}: {exc}", file=sys.stderr)
+        for note in getattr(exc, "__notes__", []):
+            print(f"补充诊断：{note}", file=sys.stderr)
         sys.exit(2)
 
 

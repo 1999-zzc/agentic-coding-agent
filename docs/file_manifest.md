@@ -1,6 +1,6 @@
-# Phase 1（第一阶段）创建文件清单
+# Phase 1（第一阶段）当前文件清单
 
-以下为实际创建的 37 个项目文件；不含隔离环境、缓存和运行输出。
+2026-11-24 更新，共 51 个项目与验收证据文件；不含依赖环境、缓存和本地运行目录。
 
 ```text
 .dockerignore
@@ -20,6 +20,19 @@ configs/__init__.py
 configs/default.toml
 configs/settings.py
 docs/architecture.md
+docs/evidence/2026-11-24/agent_environment_failure.txt
+docs/evidence/2026-11-24/agent_environment_trajectory.jsonl
+docs/evidence/2026-11-24/automated_results.json
+docs/evidence/2026-11-24/automated_tests.txt
+docs/evidence/2026-11-24/dependencies.txt
+docs/evidence/2026-11-24/docker_build.txt
+docs/evidence/2026-11-24/docker_info.txt
+docs/evidence/2026-11-24/docker_integration.txt
+docs/evidence/2026-11-24/environment.json
+docs/evidence/2026-11-24/format.txt
+docs/evidence/2026-11-24/lint.txt
+docs/evidence/2026-11-24/real_environment_results.json
+docs/evidence/2026-11-24/types.txt
 docs/file_manifest.md
 docs/next_steps.md
 docs/phase1_acceptance.md
@@ -40,6 +53,7 @@ tests/test_config_trace.py
 tests/test_docker_integration.py
 tests/test_runner.py
 tests/test_sandbox.py
+tests/test_subprocess.py
 ```
 
-本地另有 `.venv/` 依赖环境，以及 `runs/environment-check/trajectory.jsonl` 环境失败路径轨迹，均已加入忽略规则。
+本地另有 `.venv/` 依赖环境和 `runs/` 运行目录，均已加入忽略规则。初始 37 个项目文件的清单见初始版本历史；本次新增管道回归测试及真实验收证据。

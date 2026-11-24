@@ -94,3 +94,89 @@ def test_trusted_child_output_limit() -> None:
 def test_trusted_child_timeout() -> None:
     with pytest.raises(SandboxError, match="超时"):
         bounded_run([sys.executable, "-c", "import time; time.sleep(3)"], 1)
+
+
+@pytest.mark.parametrize("failure_site", ["start", "exec", "body"])
+def test_cleanup_failure_preserves_original_exception(failure_site: str) -> None:
+    original = SandboxError("原始执行故障") if failure_site != "body" else ValueError("业务故障")
+    cleanup = SandboxError("模拟 Docker 服务不可达")
+    box = None
+
+    def fake_run(argv, timeout, payload=None):
+        if "rm" in argv:
+            raise cleanup
+        if (failure_site == "start" and "run" in argv) or (
+            failure_site == "exec" and "exec" in argv
+        ):
+            raise original
+        return 0, "container-id"
+
+    with (
+        patch("sandbox.docker.shutil.which", return_value="docker"),
+        patch("sandbox.docker.bounded_run", side_effect=fake_run),
+    ):
+        box = DockerSandbox(Settings(model="test"))
+        with pytest.raises(type(original)) as caught:
+            with box:
+                if failure_site == "body":
+                    raise original
+                box.run_tests()
+        assert caught.value is original
+        assert box.name in "".join(original.__notes__)
+        assert "模拟 Docker 服务不可达" in "".join(original.__notes__)
+        assert box.cleanup_errors
+        assert not box.active
+        with pytest.raises(SandboxError, match="未启动"):
+            box.run_tests()
+
+
+@pytest.mark.parametrize("failure", [SandboxError("清理命令超时"), (1, "daemon unavailable")])
+def test_close_failure_is_visible_and_can_retry(failure) -> None:
+    calls = []
+
+    def fake_run(argv, timeout, payload=None):
+        calls.append(argv)
+        if len(calls) == 1:
+            if isinstance(failure, Exception):
+                raise failure
+            return failure
+        return 0, "removed"
+
+    with (
+        patch("sandbox.docker.shutil.which", return_value="docker"),
+        patch("sandbox.docker.bounded_run", side_effect=fake_run),
+    ):
+        box = DockerSandbox(Settings(model="test"))
+        box.active = True
+        with pytest.raises(SandboxError, match=box.name):
+            box.close()
+        assert not box.active
+        box.close()  # 清理失败后仍可重试，成功后幂等。
+        box.close()
+        assert len(calls) == 2
+
+
+def test_cleanup_failure_without_body_error_fails_context() -> None:
+    def fake_run(argv, timeout, payload=None):
+        return (1, "cleanup failed") if "rm" in argv else (0, "container-id")
+
+    with (
+        patch("sandbox.docker.shutil.which", return_value="docker"),
+        patch("sandbox.docker.bounded_run", side_effect=fake_run),
+    ):
+        with pytest.raises(SandboxError, match="容器清理失败"):
+            with DockerSandbox(Settings(model="test")):
+                pass
+
+
+def test_already_removed_container_is_successful_cleanup() -> None:
+    with (
+        patch("sandbox.docker.shutil.which", return_value="docker"),
+        patch("sandbox.docker.bounded_run", return_value=(1, "No such container")) as run,
+    ):
+        box = DockerSandbox(Settings(model="test"))
+        box.active = True
+        box.close()
+        box.close()
+        assert run.call_count == 1
+        assert not box.cleanup_errors

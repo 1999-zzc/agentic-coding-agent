@@ -1,0 +1,18 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________ test_bug_reproduce_fix_and_pass ________________________
+tests/test_docker_integration.py:18: in test_bug_reproduce_fix_and_pass
+    with DockerSandbox(Settings(model="test")) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:144: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: 17 warnings
+  /Users/zzc/Projects/agentic-coding-agent/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_docker_integration.py::test_bug_reproduce_fix_and_pass - sa...
+1 failed, 17 warnings in 0.02s
