@@ -1,5 +1,5 @@
 # 示例模型，运行前替换为你账户可用的型号；所有策略必须保持相同配置。
-model = "openai:gpt-4.1-mini"
+model = ""
 strategy = "react"
 max_model_calls = 12
 max_tool_calls = 24
