@@ -127,7 +127,7 @@ class StepResult(BaseModel):
 class RunResult(BaseModel):
     model_config = ConfigDict(extra="forbid")
     task_id: str
-    strategy: Literal["react", "plan_execute"]
+    strategy: Literal["react", "plan_execute", "plan_reflection", "adaptive_replanning"]
     status: Literal["passed", "failed", "budget_exhausted", "error"]
     steps: list[StepResult] = Field(default_factory=list)
     observations: list[dict[str, Any]] = Field(default_factory=list)

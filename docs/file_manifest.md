@@ -1,6 +1,6 @@
 # 当前项目文件清单
 
-2026-12-09 更新，共 95 个项目与验收证据文件；不含依赖环境、缓存和本地运行目录。
+2026-12-09 更新，共 131 个项目与验收证据文件；不含依赖环境、缓存和本地运行目录。
 
 ```text
 .dockerignore
@@ -16,11 +16,16 @@ agents/react.py
 agents/runtime.py
 agents/tools.py
 algorithms/__init__.py
+algorithms/adaptive_replanning.py
 algorithms/budget.py
 algorithms/contracts.py
+algorithms/failure_classifier.py
 algorithms/plan_execute.py
 algorithms/planner.py
 algorithms/react.py
+algorithms/recovery.py
+algorithms/reflection.py
+algorithms/verifier.py
 configs/__init__.py
 configs/default.toml
 configs/settings.py
@@ -54,11 +59,33 @@ docs/evidence/2026-12-09-phase2/phase1_regression.txt
 docs/evidence/2026-12-09-phase2/pip_check.txt
 docs/evidence/2026-12-09-phase2/pytest.txt
 docs/evidence/2026-12-09-phase2/ruff.txt
+docs/evidence/2026-12-09-phase3/baseline_regression.txt
+docs/evidence/2026-12-09-phase3/cli_adaptive_replanning.txt
+docs/evidence/2026-12-09-phase3/cli_plan_execute.txt
+docs/evidence/2026-12-09-phase3/cli_plan_reflection.txt
+docs/evidence/2026-12-09-phase3/cli_react.txt
+docs/evidence/2026-12-09-phase3/commands.json
+docs/evidence/2026-12-09-phase3/docker_build.txt
+docs/evidence/2026-12-09-phase3/docker_info.txt
+docs/evidence/2026-12-09-phase3/docker_integration.txt
+docs/evidence/2026-12-09-phase3/environment.json
+docs/evidence/2026-12-09-phase3/environment_adaptive_replanning.jsonl
+docs/evidence/2026-12-09-phase3/environment_plan_execute.jsonl
+docs/evidence/2026-12-09-phase3/environment_plan_reflection.jsonl
+docs/evidence/2026-12-09-phase3/environment_react.jsonl
+docs/evidence/2026-12-09-phase3/format.txt
+docs/evidence/2026-12-09-phase3/help.txt
+docs/evidence/2026-12-09-phase3/mypy.txt
+docs/evidence/2026-12-09-phase3/pip_check.txt
+docs/evidence/2026-12-09-phase3/pytest.txt
+docs/evidence/2026-12-09-phase3/ruff.txt
 docs/file_manifest.md
 docs/learning/phase2_planning.md
+docs/learning/phase3_reflection_replanning.md
 docs/next_steps.md
 docs/phase1_acceptance.md
 docs/phase2_acceptance.md
+docs/phase3_acceptance.md
 evaluation/__init__.py
 evaluation/dev_tasks/README.md
 evaluation/dev_tasks/cache_none/task.json
@@ -78,6 +105,8 @@ evaluation/tasks/off_by_one/calculator.py
 evaluation/tasks/off_by_one/issue.txt
 evaluation/tasks/off_by_one/test_oracle.py
 memory/__init__.py
+memory/context_selector.py
+memory/episodic_memory.py
 memory/trajectory.py
 pyproject.toml
 requirements-lock.txt
@@ -85,19 +114,26 @@ sandbox/Dockerfile
 sandbox/__init__.py
 sandbox/docker.py
 sandbox/helper.py
+tests/test_adaptive_policy_phase3.py
 tests/test_agent.py
 tests/test_budget_phase2.py
+tests/test_classifier_phase3.py
 tests/test_config_trace.py
+tests/test_context_phase3.py
 tests/test_contracts_phase2.py
 tests/test_docker_integration.py
 tests/test_judge_phase2.py
+tests/test_memory_phase3.py
 tests/test_multifile_docker.py
 tests/test_planning_phase2.py
+tests/test_recovery_phase3.py
+tests/test_reflection_phase3.py
 tests/test_runner.py
 tests/test_runtime_phase2.py
 tests/test_sandbox.py
 tests/test_subprocess.py
 tests/test_tasks_phase2.py
+tests/test_verifier_phase3.py
 ```
 
-原始Phase 1（第一阶段）版本和证据保留在版本历史及原证据目录中，当前增加Phase 2（第二阶段）实现、学习文档和验收记录。
+前两阶段代码和证据保留，当前增加第三阶段算法、经验选择、学习文档与验收证据。

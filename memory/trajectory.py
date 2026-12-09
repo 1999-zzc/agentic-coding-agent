@@ -41,6 +41,35 @@ class Trajectory(BaseCallbackHandler):
             self._stream.write(json.dumps(event, ensure_ascii=False, default=str) + "\n")
             self._stream.flush()
 
+    def record_phase(
+        self,
+        phase: str,
+        before: dict[str, Any],
+        after: dict[str, Any],
+        **data: Any,
+    ) -> None:
+        """记录额外算法调用的实际成本差；用量缺失不填零，调用方负责预算计费。"""
+        cost: dict[str, int | float | None] = {}
+        for key in ("model_calls", "tool_calls", "total_tokens", "elapsed_seconds"):
+            start, end = before.get(key), after.get(key)
+            if (
+                isinstance(start, (int, float))
+                and not isinstance(start, bool)
+                and isinstance(end, (int, float))
+                and not isinstance(end, bool)
+            ):
+                cost[key] = end - start
+            else:
+                cost[key] = None
+        self.record(
+            "algorithm_phase",
+            phase=phase,
+            budget_before=before,
+            budget_after=after,
+            cost=cost,
+            **data,
+        )
+
     def on_chat_model_start(
         self, serialized: dict[str, Any], messages: Any, *, run_id: Any, **kwargs: Any
     ) -> None:

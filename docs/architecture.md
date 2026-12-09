@@ -97,3 +97,17 @@ START → planner → executor → step_verification → next_step
 最终调用链：`CLI → export_sources → verify_patch → 新DockerSandbox → install_evaluation → 仅注入候选源码和/judge最终测试 → 固定测试命令 → 清理 → RunResult`。不带入可见测试、缓存或其他运行产物；最后验证之后不再请求模型。可信包装器先导入pytest，再加入目标导入路径，减少模块重名直接劫持风险；同进程目标代码仍能影响解释器与测试框架，当前不能防御恶意评测作弊。
 
 开发任务位于 `evaluation/dev_tasks/`，共10项，覆盖边界、逻辑、异常、多文件和回归。CLI（命令行）保留旧默认任务路径与 `run(settings, task_dir, output)`，旧格式由加载器转换为可见测试与独立最终裁判；原任务/裁判文件未修改。新任务以 `task.json`（任务清单）描述文本文件与完整摘要。核心调用链、伪代码及18道面试追问见 `docs/learning/phase2_planning.md`。
+
+# Phase 3（第三阶段）反馈纠错与经验选择
+
+新增 `algorithms/recovery.py` 显式状态图，共用 `StrategyContext`，保留原 `react` 与 `plan_execute` 默认路径。`plan_reflection` 固定在可修复可见失败后调用独立反思；`adaptive_replanning` 根据分类、签名、测试进展、依赖与预算决定四种恢复动作。最大尝试、反思、重规划及安全余量通过 `Settings` 配置，属于待实验验证的启发式规则。
+
+验证链为容器内 `check_syntax` → 步骤授权/工具观察 → 适用的固定可见测试 → 回归比较；规则优先分类，未知时才允许显式开启模型分类。读取步骤没有运行测试时不能覆盖最近测试基准。`VerificationResult` 保存依据、失败节点及数量变化，没有校准定义的置信度只允许空值。修改影响已完成步骤时，可见测试通过只能证明共享测试门槛重验证，不能宣称任意语义目标已被证明。
+
+`ReflectionEngine` 强制证据引用、源码白名单及历史标识检查，根因标记为假设；所有额外模型调用使用原 `ExecutionBudget` 与回调。规则输出保存动作、规则编号、理由和失效集合。重规划计算完成步骤的依赖失效闭包，保留有效结果，为新步骤分配短且不冲突的标识，根节点保守依赖保留完成项，然后再次验证完整DAG（有向无环图）。
+
+最终隐藏裁判节点只通向结束；其结果不能用于分类、反思、重规划和经验检索。原始轨迹可能保存控制器最终事件，但 `EpisodicMemory` 仅接收明确可见执行记录，按任务、版本和初始源码域隔离；每次CLI（命令行）运行创建独立记忆文件，不自动加载其他评测经验。跨任务检索是明确标记的程序化独立实验。
+
+`ContextSelector` 提供最近历史与相关性选择，优先保留失败证据、完整测试标识、路径和完成步骤。默认词元计数是字节启发式估算，并标记估算；预算只约束经验附加文本，不冒充整个会话或供应商账单。关键区超额明确失败。Deep Agents（深度智能体框架）原有摘要中间件继续负责完整会话，不新增模型摘要流程。
+
+调用链：`CLI → StrategyContext → RecoveryStrategy → Planner → DeepAgents步骤执行 → Verifier → FailureClassifier → AdaptivePolicy → ReflectionEngine/恢复动作 → 独立最终裁判 → END`。尝试与决策保存于结构化结果及轨迹，经验落入 `memory.jsonl`（逐行JSON）；阶段预算前后记录额外调用成本，缺失词元保留缺失。当前仍无真实容器与模型效果证据，保留响应后词元核对、边界时间检查及同进程裁判局限。详见 `docs/learning/phase3_reflection_replanning.md`。

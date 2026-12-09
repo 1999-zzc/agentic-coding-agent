@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-12-09T22:07:47.140984+08:00",
+  "python": "3.14.6",
+  "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+  "docker": null,
+  "docker_app_exists": false,
+  "credential_presence_only": {
+    "OPENAI_API_KEY": false,
+    "ANTHROPIC_API_KEY": false,
+    "GOOGLE_API_KEY": false,
+    "CODING_AGENT_MODEL": false
+  },
+  "paid_model_authorized": false,
+  "provider_requests": 0,
+  "actual_token_usage": null,
+  "resolved_image_digest": null,
+  "dependencies": {
+    "deepagents": "0.7.41",
+    "langchain": "1.5.2",
+    "langgraph": "1.2.24"
+  }
+}

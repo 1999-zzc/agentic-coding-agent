@@ -2,6 +2,7 @@
 
 import tomllib
 from pathlib import Path
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -9,7 +10,23 @@ from pydantic import BaseModel, ConfigDict, Field
 class Settings(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
     model: str = Field(min_length=1)
-    strategy: str = Field(default="react", pattern="^(react|plan_execute)$")
+    strategy: str = Field(
+        default="react", pattern="^(react|plan_execute|plan_reflection|adaptive_replanning)$"
+    )
+    max_reflections: int = Field(default=2, ge=0, le=10)
+    max_replans: int = Field(default=2, ge=0, le=10)
+    max_attempts: int = Field(default=8, ge=1, le=40)
+    max_step_retries: int = Field(default=1, ge=0, le=5)
+    repeated_failure_threshold: int = Field(default=2, ge=2, le=10)
+    min_remaining_model_calls: int = Field(default=2, ge=1, le=10)
+    min_remaining_tool_calls: int = Field(default=2, ge=1, le=10)
+    min_remaining_seconds: float = Field(default=1.0, gt=0, le=300)
+    min_remaining_total_tokens: int = Field(default=1, ge=1)
+    memory_enabled: bool = False
+    memory_strategy: Literal["recent", "relevance"] = "recent"
+    context_token_budget: int = Field(default=2048, ge=64, le=32000)
+    cross_task_memory: bool = False
+    failure_llm_enabled: bool = False
     max_plan_steps: int = Field(default=8, ge=1, le=30)
     plan_repair_attempts: int = Field(default=1, ge=0, le=3)
     max_total_tokens: int | None = Field(default=None, ge=1)

@@ -326,6 +326,46 @@ root.chmod(0o555)
     def run_final_tests(self, command: list[str]) -> dict[str, Any]:
         return self._run_fixed_tests(command, "/judge")
 
+    def check_syntax(self) -> dict[str, Any]:
+        """仅在容器内对源码白名单做 AST/编译检查，不导入或执行目标代码。"""
+        if not self.active or self._source_paths is None:
+            raise SandboxError("语法检查要求已安装任务的运行容器")
+        script = """import ast, json, sys
+from pathlib import Path
+root = Path('/workspace')
+checks = []
+for name in json.load(sys.stdin):
+    path = root / name
+    try:
+        if any(p.is_symlink() for p in [path, *path.parents]):
+            raise ValueError('source symlink is forbidden')
+        if not path.resolve().is_relative_to(root):
+            raise ValueError('source path escapes workspace')
+        if path.stat().st_size > 16000:
+            raise ValueError('source exceeds size limit')
+        source = path.read_text()
+        ast.parse(source, filename=name)
+        compile(source, name, 'exec', dont_inherit=True)
+        checks.append({'path': name, 'passed': True})
+    except (SyntaxError, ValueError, OSError, UnicodeError, RecursionError) as exc:
+        checks.append({'path': name, 'passed': False, 'error_type': type(exc).__name__,
+                       'error_message': str(exc), 'line': getattr(exc, 'lineno', None)})
+print(json.dumps({'checks': checks}))
+raise SystemExit(0 if all(check['passed'] for check in checks) else 1)
+"""
+        code, output = self._run(
+            ["exec", "-i", self.name, "python", "-I", "-c", script],
+            json.dumps(self._source_paths),
+        )
+        try:
+            result = json.loads(output)
+            checks = result["checks"]
+            if not isinstance(checks, list) or len(checks) != len(self._source_paths):
+                raise ValueError("静态检查结果数量不匹配")
+        except (ValueError, KeyError, TypeError) as exc:
+            raise SandboxError("容器静态检查返回无效证据") from exc
+        return {"exit_code": code, "output": output, "checks": checks}
+
     def export_sources(self) -> dict[str, str]:
         """仅导出最初授权的源码；忽略缓存、可见测试和额外运行产物。"""
         if self._source_paths is None:

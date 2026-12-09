@@ -1,5 +1,6 @@
 """策略共用的执行上下文；只将问题、步骤与受限观察交给模型。"""
 
+import hashlib
 import json
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -34,6 +35,89 @@ class StrategyContext:
     trace: Trajectory
     verify_visible: Callable[[], dict[str, Any]]
     verify_final: Callable[[], dict[str, Any]]
+    check_static: Callable[[], dict[str, Any]] | None = None
+    capture_sources: Callable[[], dict[str, str]] | None = None
+    memory: Any = None
+    context_selector: Any = None
+    current_feedback: dict[str, Any] | None = None
+    completed_history: list[str] | None = None
+    memory_attempts: int = 0
+
+    def _scope_hash(self) -> str:
+        return hashlib.sha256(json.dumps(self.task.sources, sort_keys=True).encode()).hexdigest()
+
+    def remember_attempt(
+        self,
+        result: StepResult,
+        feedback: dict[str, Any],
+        attempt: int,
+        completed: list[str],
+        reflection: dict[str, Any] | None = None,
+    ) -> None:
+        if feedback.get("scope") != "visible":
+            raise ValueError("隐藏裁判禁止进入经验记忆")
+        if self.memory is None:
+            return
+        from algorithms.adaptive_replanning import failure_signature
+        from memory.episodic_memory import AttemptRecord
+
+        self.memory.add(
+            AttemptRecord(
+                task_id=self.task.task_id,
+                task_version=self.task.version,
+                scope_hash=self._scope_hash(),
+                attempt_id=attempt,
+                step_id=result.step_id,
+                passed=bool(feedback.get("passed")),
+                failure_type=feedback.get("failure_type") or "none",
+                failure_signature=failure_signature(
+                    feedback.get("failure_type") or "none",
+                    [*feedback.get("evidence", []), *feedback.get("failed_tests", [])],
+                ),
+                evidence=[
+                    str(item)
+                    for item in [*feedback.get("evidence", []), *feedback.get("failed_tests", [])]
+                ],
+                affected_files=feedback.get("affected_files", []),
+                completed_steps=completed,
+                root_cause=(reflection or {}).get("root_cause"),
+                proposed_fix=(reflection or {}).get("proposed_fix"),
+            )
+        )
+
+    def selected_memory(self, query: str, critical: list[str] | None = None) -> str:
+        if not self.settings.memory_enabled or self.memory is None or self.context_selector is None:
+            return ""
+        if self.current_feedback and self.current_feedback.get("scope") != "visible":
+            raise ValueError("隐藏裁判禁止作为上下文检索输入")
+        records = self.memory.retrieve(
+            self.task.task_id,
+            self.task.version,
+            self._scope_hash(),
+            cross_task_experiment=self.settings.cross_task_memory,
+        )
+        selected = self.context_selector.select(
+            records,
+            query=query,
+            failure_type=(self.current_feedback or {}).get("failure_type") or "unknown",
+            critical_evidence=[
+                *(critical or []),
+                *(self.current_feedback or {}).get("evidence", []),
+                *(self.current_feedback or {}).get("failed_tests", []),
+            ],
+            critical_files=(self.current_feedback or {}).get("affected_files", []),
+            completed_steps=self.completed_history or [],
+            cross_task_experiment=self.settings.cross_task_memory,
+        )
+        self.trace.record(
+            "context_selection",
+            mode=self.settings.memory_strategy,
+            before_tokens=selected.before_tokens,
+            after_tokens=selected.after_tokens,
+            count_kind=selected.count_kind,
+            dropped_records=selected.dropped_records,
+        )
+        return selected.text
 
     def execute_step(self, step: PlanStep, messages: list[AnyMessage]) -> StepResult:
         """每步可新建官方执行图，但预算及回调永远来自当前任务。"""
@@ -46,6 +130,9 @@ class StrategyContext:
             f"任务：{self.task.issue}\n当前步骤：{step.step_id}\n目标：{step.objective}\n"
             f"验收说明：{step.success_criteria}\n只能完成当前步骤，使用受限工具取得证据。"
         )
+        memory_text = self.selected_memory(step.objective, [step.objective, step.success_criteria])
+        if memory_text:
+            prompt += "\n只读可见经验（仅作假设）：" + memory_text
         prior = list(messages)
         for message in prior:
             if message.id is None:
@@ -75,6 +162,11 @@ class StrategyContext:
         self.budget.check()
         delta = [message for message in result["messages"] if message.id not in prior_ids]
         observations: list[dict[str, Any]] = []
+        call_args = {
+            call["id"]: call["args"]
+            for message in delta
+            for call in getattr(message, "tool_calls", [])
+        }
         for message in delta:
             if message.type == "tool":
                 observations.append(
@@ -82,6 +174,7 @@ class StrategyContext:
                         "tool": getattr(message, "name", None),
                         "content": message.content,
                         "status": getattr(message, "status", None),
+                        "args": call_args.get(getattr(message, "tool_call_id", None), {}),
                     }
                 )
         return StepResult(
@@ -96,12 +189,49 @@ class StrategyContext:
     def verify_step(self, step: PlanStep, result: StepResult) -> dict[str, Any]:
         """读步骤要求成功观察；编辑/测试步骤要求固定可见测试通过。"""
         self.budget.check()
+
+        def finish(verdict: dict[str, Any]) -> dict[str, Any]:
+            if self.settings.memory_enabled and self.memory is not None:
+                self.memory_attempts += 1
+                if verdict.get("exit_code") == 0:
+                    self.completed_history = list(
+                        dict.fromkeys([*(self.completed_history or []), step.step_id])
+                    )
+                affected = sorted(
+                    {
+                        item.get("args", {}).get("path")
+                        for item in result.observations
+                        if item.get("args", {}).get("path") in self.task.sources
+                    }
+                )
+                self.current_feedback = {
+                    "evidence": [str(verdict.get("output", verdict.get("reason", "")))],
+                    "affected_files": affected,
+                    "scope": "visible",
+                    "failure_type": "none" if verdict.get("exit_code") == 0 else "unknown",
+                }
+                self.remember_attempt(
+                    result,
+                    {
+                        "passed": verdict.get("exit_code") == 0,
+                        "failure_type": "none" if verdict.get("exit_code") == 0 else "unknown",
+                        "evidence": [str(verdict.get("reason", verdict.get("output", verdict)))],
+                        "scope": "visible",
+                        "affected_files": affected,
+                    },
+                    self.memory_attempts,
+                    self.completed_history or [],
+                )
+            return verdict
+
         observations = result.observations
         if result.status != "completed" or not observations:
-            return {"exit_code": 1, "passed": False, "reason": "步骤无成功工具证据或执行失败"}
+            return finish(
+                {"exit_code": 1, "passed": False, "reason": "步骤无成功工具证据或执行失败"}
+            )
         for observed in observations:
             if observed.get("status") == "error":
-                return {"exit_code": 1, "passed": False, "reason": "步骤包含工具错误"}
+                return finish({"exit_code": 1, "passed": False, "reason": "步骤包含工具错误"})
             content = observed.get("content")
             if isinstance(content, str):
                 try:
@@ -109,16 +239,18 @@ class StrategyContext:
                 except ValueError:
                     data = {}
                 if isinstance(data, dict) and "error" in data:
-                    return {"exit_code": 1, "passed": False, "reason": str(data["error"])}
+                    return finish({"exit_code": 1, "passed": False, "reason": str(data["error"])})
         changed = bool(set(step.allowed_tools) & {"replace_source", "run_tests"})
         if changed:
             verdict = self.verify_visible()
-            return {**verdict, "passed": verdict.get("exit_code") == 0}
-        return {
-            "exit_code": 0,
-            "passed": True,
-            "reason": "授权读取/搜索工具完成；不宣称语义目标已被证明",
-        }
+            return finish({**verdict, "passed": verdict.get("exit_code") == 0})
+        return finish(
+            {
+                "exit_code": 0,
+                "passed": True,
+                "reason": "授权读取/搜索工具完成；不宣称语义目标已被证明",
+            }
+        )
 
 
 class ReActStrategy:
@@ -126,8 +258,15 @@ class ReActStrategy:
 
     def run(self, context: StrategyContext) -> RunResult:
         graph = build_agent(context.model, context.tools, context.settings, budget=context.budget)
+        memory_text = context.selected_memory(context.task.issue, [context.task.issue])
         response = graph.invoke(
-            {"messages": [HumanMessage(content=context.task.issue)]},
+            {
+                "messages": [
+                    HumanMessage(
+                        content=context.task.issue + ("\n" + memory_text if memory_text else "")
+                    )
+                ]
+            },
             config={
                 "callbacks": context.callbacks,
                 "recursion_limit": 4
@@ -157,4 +296,8 @@ def get_strategy(name: str) -> Strategy:
         from algorithms.plan_execute import PlanExecuteStrategy
 
         return PlanExecuteStrategy()
+    if name in {"plan_reflection", "adaptive_replanning"}:
+        from algorithms.recovery import RecoveryStrategy
+
+        return RecoveryStrategy(name)
     raise ValueError(f"未实现的策略：{name}")

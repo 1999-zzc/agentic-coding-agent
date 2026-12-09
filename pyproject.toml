@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentic-coding-agent"
-version = "0.2.0"
-description = "基于 Deep Agents 的长程任务规划与自我纠错 Coding Agent：Phase 2"
+version = "0.3.0"
+description = "基于 Deep Agents 的长程任务规划与自我纠错 Coding Agent：Phase 3"
 requires-python = ">=3.11"
 dependencies = ["deepagents==0.7.41", "langgraph==1.2.24", "langchain==1.5.2", "langchain-openai==1.8.5", "pydantic>=2.7,<3"]
 

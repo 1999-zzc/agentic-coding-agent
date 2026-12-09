@@ -1,8 +1,8 @@
 # 基于 Deep Agents 的长程任务规划与自我纠错 Coding Agent
 
-用于2027年春招的开源算法项目。当前已实现 Phase 2（第二阶段）的显式 Planning（任务规划）与 Plan-and-Execute（规划后执行），同时保留 ReAct（推理与行动）基线。两者共用任务、模型、受限工具、全局预算及新容器最终裁判。
+用于2027年春招的开源算法项目。当前已实现 Phase 3（第三阶段）的可见反馈验证、独立反思、自适应重规划和经验选择，同时保留 ReAct（推理与行动）及 Plan-and-Execute（规划后执行）基线。两者共用任务、模型、受限工具、全局预算及新容器最终裁判。
 
-**开发进度：** Phase 1 的基础循环及超时/清理修复已保存历史版本；Phase 2 代码和离线工程验收已完成，真实 Docker（容器引擎）与真实模型端到端验收仍受环境阻塞。Phase 3 尚未启动，没有实现反思、动态重规划、独立语义验证器或算法提升结论。
+**开发进度：** Phase 1 的基础循环及超时/清理修复已保存历史版本；Phase 2 代码和离线工程验收已完成，真实 Docker（容器引擎）与真实模型端到端验收仍受环境阻塞。Phase 3 已完成离线工程实现与验收，真实容器/模型效果尚未验收；未宣称任意语义验证或算法提升，Phase 4 尚未启动。
 
 ## macOS 开发配置
 
@@ -74,4 +74,20 @@ coding-agent --strategy plan_execute --task-dir evaluation/dev_tasks/pricing_tax
 
 最终测试与目标Python代码仍在同进程执行，目标可能操纵模块、测试框架或退出行为；新容器不能消除解释器内作弊。Docker共享宿主内核，当前也不是强对抗虚拟化裁判。开发任务测试未实际在Docker中运行前不能称为完整任务验收。
 
-文档入口：[架构](docs/architecture.md)、[Phase 1历史验收](docs/phase1_acceptance.md)、[Phase 2验收](docs/phase2_acceptance.md)、[Phase 2学习文档与18道问答](docs/learning/phase2_planning.md)、[开发任务说明](evaluation/dev_tasks/README.md)。本阶段结束后停止，等待代码审查，不进入 Phase 3。
+文档入口：[架构](docs/architecture.md)、[Phase 1历史验收](docs/phase1_acceptance.md)、[Phase 2验收](docs/phase2_acceptance.md)、[Phase 2学习文档与18道问答](docs/learning/phase2_planning.md)、[开发任务说明](evaluation/dev_tasks/README.md)。该记录为第二阶段交付入口，第三阶段增量说明见下文。
+
+## 第三阶段策略与独立记忆开关
+
+```bash
+coding-agent --strategy plan_reflection --task-dir evaluation/dev_tasks/pricing_tax --output runs/fixed-reflection
+coding-agent --strategy adaptive_replanning --task-dir evaluation/dev_tasks/pricing_tax --output runs/adaptive
+coding-agent --strategy adaptive_replanning --memory --memory-strategy recent --output runs/recent
+coding-agent --strategy adaptive_replanning --memory --memory-strategy relevance --output runs/relevance
+coding-agent --strategy plan_execute --no-memory --output runs/baseline
+```
+
+真实调用仍须有效模型配置与费用授权。记忆检索默认关闭；纠错尝试可保存在本次运行的 `memory.jsonl`（经验记录），不自动读取其他任务。最近/相关性策略只选择经验附加文本，保留官方会话摘要；前后词元默认明确标估算，关键证据超额则失败，不声称压缩了完整会话。
+
+`max_attempts`（最大尝试）、`max_reflections`（最大反思）、`max_replans`（最大重规划）、`max_step_retries`（最大临时重试）及剩余预算阈值均在配置中。规则阈值未经性能实验验证；模型与工具、验证、反思、规划和可选分类共享全局预算。环境错误停止，真实工具超时关闭容器后不支持自动重建恢复。隐藏最终裁判是终点，不回流纠错或记忆。
+
+文档：[Phase 3验收](docs/phase3_acceptance.md)、[源码学习与25道问答](docs/learning/phase3_reflection_replanning.md)。本阶段结束后等待审查，不进入 Phase 4。

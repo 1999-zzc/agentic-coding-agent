@@ -16,3 +16,18 @@ plan_repair_attempts = 1
 total_timeout_seconds = 300
 # 可选：启用后供应商缺失用量会中止，实际用量返回后核对，不能防止单次请求超额。
 # max_total_tokens = 20000
+# 第三阶段启发式规则：须经后续实验验证，不代表最优阈值。
+max_reflections = 2
+max_replans = 2
+max_attempts = 8
+max_step_retries = 1
+repeated_failure_threshold = 2
+min_remaining_model_calls = 2
+min_remaining_tool_calls = 2
+min_remaining_seconds = 1.0
+min_remaining_total_tokens = 1
+failure_llm_enabled = false
+memory_enabled = false
+memory_strategy = "recent"
+context_token_budget = 2048
+cross_task_memory = false

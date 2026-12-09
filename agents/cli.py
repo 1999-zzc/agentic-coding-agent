@@ -83,6 +83,17 @@ def run(settings: Settings, task_dir: Path, output: Path) -> bool:
                 trace.record("final_verification", **verdict)
                 return verdict
 
+            def static() -> dict:
+                budget.consume_tool(kind="verification")
+                feedback = sandbox.check_syntax()
+                budget.check()
+                trace.record("static_verification", **feedback)
+                return feedback
+
+            def capture() -> dict[str, str]:
+                budget.consume_tool(kind="export")
+                return sandbox.export_sources()
+
             context = StrategyContext(
                 task=task,
                 model=model,
@@ -93,7 +104,17 @@ def run(settings: Settings, task_dir: Path, output: Path) -> bool:
                 trace=trace,
                 verify_visible=visible,
                 verify_final=final,
+                check_static=static,
+                capture_sources=capture,
             )
+            from memory.context_selector import ContextSelector
+            from memory.episodic_memory import EpisodicMemory
+
+            context.memory = EpisodicMemory(output / "memory.jsonl")
+            if settings.memory_enabled:
+                context.context_selector = ContextSelector(
+                    settings.context_token_budget, mode=settings.memory_strategy
+                )
             result = get_strategy(settings.strategy).run(context)
             if not patched:
                 try:
@@ -155,7 +176,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="受限容器中的 ReAct / 规划后执行编码助手")
     parser.add_argument("--config", type=Path, default=Path("configs/default.toml"))
     parser.add_argument("--task-dir", type=Path, default=Path("evaluation/tasks/off_by_one"))
-    parser.add_argument("--strategy", choices=["react", "plan_execute"], default=None)
+    parser.add_argument(
+        "--strategy",
+        choices=["react", "plan_execute", "plan_reflection", "adaptive_replanning"],
+        default=None,
+    )
+    parser.add_argument("--memory", action=argparse.BooleanOptionalAction, default=None)
+    parser.add_argument("--memory-strategy", choices=["recent", "relevance"], default=None)
     parser.add_argument("--output", type=Path, default=Path("runs") / uuid4().hex)
     args = parser.parse_args()
     try:
@@ -165,6 +192,10 @@ def main() -> None:
             changes["model"] = os.environ["CODING_AGENT_MODEL"]
         if args.strategy is not None:
             changes["strategy"] = args.strategy
+        if args.memory is not None:
+            changes["memory_enabled"] = args.memory
+        if args.memory_strategy is not None:
+            changes["memory_strategy"] = args.memory_strategy
         settings = Settings.model_validate(changes)
         passed = run(settings, args.task_dir, args.output)
         print(f"验收{'通过' if passed else '失败'}；轨迹：{args.output / 'trajectory.jsonl'}")
