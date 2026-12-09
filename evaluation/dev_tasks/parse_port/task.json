@@ -1,0 +1,40 @@
+{
+  "task_id": "parse_port",
+  "version": "1.0.0",
+  "issue": "parse_port 接受 1..65535 的十进制字符串；非法文本、零、越界值统一抛 ValueError。",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "networking.py": "def parse_port(text):\n    value = int(text)\n    if value < 0 or value > 65535:\n        raise ValueError('invalid port')\n    return value\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "import pytest\nfrom networking import parse_port\n\ndef test_visible():\n    with pytest.raises(ValueError): parse_port('0')\n"
+  },
+  "final_tests": {
+    "test_final.py": "import pytest\nfrom networking import parse_port\n\n@pytest.mark.parametrize('text', ['0','-1','65536','bad'])\ndef test_reject(text):\n    with pytest.raises(ValueError): parse_port(text)\n\ndef test_boundaries():\n    assert parse_port('1') == 1\n    assert parse_port('65535') == 65535\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/networking.py": "9089b7a0d3ac48f4f404c3e2048eb1259bdcd92e6bfa9f5e7fdd148046c5d11f",
+    "visible_tests/test_visible.py": "6047e2b6be7c2c24d377e92f522d9317ecaaa53eb52adacb6fdb1dfe15fcc2a3",
+    "final_tests/test_final.py": "2d46e884105d44346ba5e6acb5682fa357beb6b8ec916d218e4c57135934ad92"
+  }
+}

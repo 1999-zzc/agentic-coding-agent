@@ -1,0 +1,40 @@
+{
+  "task_id": "clamp_bounds",
+  "version": "1.0.0",
+  "issue": "clamp(value, low, high) 将值限制到闭区间，low>high 抛 ValueError。",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "bounds.py": "def clamp(value, low, high):\n    if low > high:\n        raise ValueError('invalid bounds')\n    return min(low, max(value, high))\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from bounds import clamp\n\ndef test_visible():\n    assert clamp(5, 0, 10) == 5\n"
+  },
+  "final_tests": {
+    "test_final.py": "import pytest\nfrom bounds import clamp\n\n@pytest.mark.parametrize('value,expected', [(-1,0),(0,0),(5,5),(10,10),(12,10)])\ndef test_closed(value,expected):\n    assert clamp(value,0,10) == expected\n\ndef test_bad_range():\n    with pytest.raises(ValueError): clamp(1,2,0)\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/bounds.py": "c3be983efa847e9c0652f1608c1308a8de24337377147a8dc7d8c51daea46dd9",
+    "visible_tests/test_visible.py": "4bc1429fdb7e0e41c70f7b79a5cfcb03c059df4fc87bda78c10db0ae22f4dc28",
+    "final_tests/test_final.py": "8a4d0a88538135127db37f9acac0e5cd1fab642838c5e191ff27a916adc8303e"
+  }
+}

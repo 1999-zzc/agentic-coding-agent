@@ -1,0 +1,40 @@
+{
+  "task_id": "inclusive_sum",
+  "version": "1.0.0",
+  "issue": "sum_to(n) 应求 1 到 n 的包含上界整数和。保留负数 ValueError。",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "calculator.py": "def sum_to(n: int) -> int:\n    if n < 0:\n        raise ValueError('negative')\n    return sum(range(1, n))\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from calculator import sum_to\n\ndef test_visible():\n    assert sum_to(5) == 15\n"
+  },
+  "final_tests": {
+    "test_final.py": "import pytest\nfrom calculator import sum_to\n\n@pytest.mark.parametrize('n,total', [(0,0),(1,1),(5,15),(10,55)])\ndef test_sum(n,total):\n    assert sum_to(n) == total\n\ndef test_negative():\n    with pytest.raises(ValueError): sum_to(-1)\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/calculator.py": "9a2724c448139e9c73584c49bb291367808fc6dd23d093bfef57acfae8a7e0cf",
+    "visible_tests/test_visible.py": "fb8d49d4fce2522445c32e565482936a0a4abb1ab8499264d94e39287f5b93a6",
+    "final_tests/test_final.py": "2d60c64196bf854f06a7532e9a5d5ac1dfe6356d9985b1f5557243b647365adc"
+  }
+}

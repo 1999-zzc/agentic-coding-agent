@@ -1,0 +1,1 @@
+BLOCKED: 当前环境没有 Docker 命令，进程未启动。

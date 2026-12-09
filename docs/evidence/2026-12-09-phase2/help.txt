@@ -1,0 +1,12 @@
+usage: python -m agents.cli [-h] [--config CONFIG] [--task-dir TASK_DIR]
+                            [--strategy {react,plan_execute}]
+                            [--output OUTPUT]
+
+受限容器中的 ReAct / 规划后执行编码助手
+
+options:
+  -h, --help            show this help message and exit
+  --config CONFIG
+  --task-dir TASK_DIR
+  --strategy {react,plan_execute}
+  --output OUTPUT

@@ -1,0 +1,42 @@
+{
+  "task_id": "pricing_tax",
+  "version": "1.0.0",
+  "issue": "订单 total 应对税前金额加税，而非减税；保留零订单与负数量校验。",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "pricing.py": "def add_tax(subtotal, rate):\n    return subtotal * (1 - rate)\n",
+    "orders.py": "from pricing import add_tax\n\ndef total(price, quantity, tax_rate):\n    if quantity < 0:\n        raise ValueError('quantity')\n    return add_tax(price * quantity, tax_rate)\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from orders import total\n\ndef test_visible():\n    assert total(10, 2, .1) == 22\n"
+  },
+  "final_tests": {
+    "test_final.py": "import pytest\nfrom orders import total\nfrom pricing import add_tax\n\ndef test_tax_and_order():\n    assert add_tax(100,.2) == 120\n    assert total(10,2,.1) == 22\n    assert total(10,0,.1) == 0\n\ndef test_bad_quantity():\n    with pytest.raises(ValueError): total(1,-1,.1)\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/pricing.py": "7ad9bcfde26027df6263cd32219461abc5463243947e4290d644bf29a3713acb",
+    "sources/orders.py": "701bcbd17a45ecab18272b55458b5bac72906f81f36a8407a64705d38e4bbced",
+    "visible_tests/test_visible.py": "7870daf131536b4ed1cc01d40e9c993147b9b3142bbd8e84e191548e67e532e2",
+    "final_tests/test_final.py": "d7946a9eb22950fe16226da1ebe7af5cbdd18e4c6af056ecab7420c120a15dbb"
+  }
+}

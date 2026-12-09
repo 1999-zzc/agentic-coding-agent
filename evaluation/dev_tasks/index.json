@@ -1,0 +1,52 @@
+[
+  {
+    "task_id": "inclusive_sum",
+    "category": "边界错误",
+    "manifest": "inclusive_sum/task.json"
+  },
+  {
+    "task_id": "median_even",
+    "category": "边界错误",
+    "manifest": "median_even/task.json"
+  },
+  {
+    "task_id": "clamp_bounds",
+    "category": "逻辑错误",
+    "manifest": "clamp_bounds/task.json"
+  },
+  {
+    "task_id": "safe_divide",
+    "category": "异常处理",
+    "manifest": "safe_divide/task.json"
+  },
+  {
+    "task_id": "parse_port",
+    "category": "异常处理",
+    "manifest": "parse_port/task.json"
+  },
+  {
+    "task_id": "pricing_tax",
+    "category": "多文件依赖",
+    "manifest": "pricing_tax/task.json"
+  },
+  {
+    "task_id": "slug_service",
+    "category": "多文件依赖",
+    "manifest": "slug_service/task.json"
+  },
+  {
+    "task_id": "unique_stable",
+    "category": "回归问题",
+    "manifest": "unique_stable/task.json"
+  },
+  {
+    "task_id": "cache_none",
+    "category": "回归问题",
+    "manifest": "cache_none/task.json"
+  },
+  {
+    "task_id": "pagination",
+    "category": "边界错误",
+    "manifest": "pagination/task.json"
+  }
+]

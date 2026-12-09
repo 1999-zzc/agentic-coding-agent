@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
+from algorithms.contracts import TaskSpec
 from configs.settings import Settings
 
 
@@ -121,8 +122,12 @@ def bounded_run(argv: list[str], timeout: int, payload: str | None = None) -> tu
 
 
 class DockerSandbox:
-    def __init__(self, settings: Settings) -> None:
+    def __init__(self, settings: Settings, *, isolated_tests: bool = False) -> None:
         self.settings = settings
+        self.isolated_tests = isolated_tests
+        self._source_paths: list[str] | None = None
+        self._visible_paths: list[str] = []
+        self._visible_command: list[str] | None = None
         self.name = "coding-agent-" + uuid4().hex
         self.docker = shutil.which("docker")
         self.active = False
@@ -170,6 +175,15 @@ class DockerSandbox:
                     "/workspace:rw,noexec,nosuid,size=16m,uid=1000,gid=1000,mode=700",
                     "--tmpfs",
                     "/tmp:rw,noexec,nosuid,size=16m,uid=1000,gid=1000,mode=700",
+                    "--tmpfs",
+                    "/visible:rw,noexec,nosuid,size=16m,uid=0,gid=0,mode=755",
+                    "--tmpfs",
+                    "/judge:rw,noexec,nosuid,size=16m,uid=0,gid=0,mode=755",
+                    *(
+                        ["--tmpfs", "/oracle:rw,noexec,nosuid,size=1m,mode=555"]
+                        if self.isolated_tests
+                        else []
+                    ),
                     "--workdir=/workspace",
                     "--entrypoint=python",
                     s.image,
@@ -189,8 +203,15 @@ class DockerSandbox:
     def operation(self, op: str, **values: Any) -> dict[str, Any]:
         if not self.active:
             raise SandboxError("容器未启动或已终止")
-        payload = json.dumps({"op": op, **values})
-        if len(payload.encode()) > 64000:
+        if self._source_paths is not None:
+            # 参数来自可信控制器，模型不能覆盖授权文件集合。
+            values = {
+                **values,
+                "source_paths": self._source_paths,
+                "visible_paths": self._visible_paths,
+            }
+        payload = json.dumps({"op": op, **values}, ensure_ascii=False)
+        if len(payload.encode()) > 128000:
             raise SandboxError("输入过大")
         code, output = self._run(
             ["exec", "-i", self.name, "python", "-I", "-c", self.helper], payload
@@ -203,6 +224,8 @@ class DockerSandbox:
             raise SandboxError("容器返回了无效 JSON") from exc
 
     def run_tests(self) -> dict[str, Any]:
+        if self._visible_command is not None:
+            return self.run_visible_tests()
         if not self.active:
             raise SandboxError("容器未启动或已终止")
         code, output = self._run(
@@ -222,6 +245,98 @@ class DockerSandbox:
             ]
         )
         return {"exit_code": code, "output": output}
+
+    def _install_readonly_tests(self, root: str, files: dict[str, str]) -> None:
+        """仅可信初始化使用 root（管理员）写入独立测试目录。"""
+        if root not in {"/visible", "/judge"}:
+            raise SandboxError("非法测试根目录")
+        # 根目录为 root 所有且测试后不再可写；运行目标代码仍为 UID 1000。
+        script = """import json, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+for name, content in json.load(sys.stdin).items():
+    relative = Path(name)
+    if relative.is_absolute() or '..' in relative.parts or not name.endswith('.py'):
+        raise ValueError('invalid test path')
+    path = root / relative
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content)
+    path.chmod(0o444)
+for directory in sorted((p for p in root.rglob('*') if p.is_dir()),
+                        key=lambda p: len(p.parts), reverse=True):
+    directory.chmod(0o555)
+root.chmod(0o555)
+"""
+        payload = json.dumps(files, ensure_ascii=False)
+        if len(payload.encode()) > 3_200_000:
+            raise SandboxError("测试文件输入过大")
+        code, output = self._run(
+            ["exec", "-i", "--user=0:0", self.name, "python", "-I", "-c", script, root],
+            payload,
+        )
+        if code:
+            raise SandboxError(f"安装只读测试失败：{output}")
+
+    def _seed_sources(self, files: dict[str, str]) -> None:
+        self._source_paths = sorted(files)
+        for path, content in files.items():
+            result = self.operation("seed", path=path, content=content)
+            if result != {"written": True}:
+                raise SandboxError(f"初始化源码失败：{result}")
+
+    def install_task(self, task: TaskSpec) -> None:
+        """只注入源码与可见测试；最终裁判不进入智能体容器。"""
+        if not self.active or not self.isolated_tests:
+            raise SandboxError("多文件任务要求启动已隔离旧裁判的容器")
+        if self._source_paths is not None:
+            raise SandboxError("同一容器不能重新安装任务")
+        self._seed_sources(task.sources)
+        self._visible_paths = sorted(task.visible_tests)
+        self._visible_command = task.visible_command
+        self._install_readonly_tests("/visible", task.visible_tests)
+
+    def install_evaluation(self, task: TaskSpec, sources: dict[str, str]) -> None:
+        """只由新建评测容器调用，不注入可见测试或运行中产物。"""
+        if not self.active or not self.isolated_tests or self._source_paths is not None:
+            raise SandboxError("最终验收必须在空白隔离容器中初始化")
+        if set(sources) != set(task.sources):
+            raise SandboxError("补丁源码集合必须与初始任务完全一致")
+        self._seed_sources(sources)
+        self._install_readonly_tests("/judge", task.final_tests)
+
+    def _run_fixed_tests(self, command: list[str], root: str) -> dict[str, Any]:
+        if not self.active:
+            raise SandboxError("容器未启动或已终止")
+        expected = ["python", "-I", "-m", "pytest", "-q", "-p", "no:cacheprovider", root]
+        if command != expected or root not in {"/visible", "/judge"}:
+            raise SandboxError("测试命令必须使用任务契约中的固定安全模板")
+        # -I 忽略环境 PYTHONPATH；可信包装器明确添加源码导入根路径。
+        runner = (
+            "import sys, pytest; sys.path.insert(0, '/workspace'); "
+            "raise SystemExit(pytest.main(sys.argv[1:]))"
+        )
+        code, output = self._run(["exec", self.name, "python", "-I", "-c", runner, *command[4:]])
+        return {"exit_code": code, "output": output}
+
+    def run_visible_tests(self) -> dict[str, Any]:
+        if self._visible_command is None:
+            raise SandboxError("尚未安装可见测试")
+        return self._run_fixed_tests(self._visible_command, "/visible")
+
+    def run_final_tests(self, command: list[str]) -> dict[str, Any]:
+        return self._run_fixed_tests(command, "/judge")
+
+    def export_sources(self) -> dict[str, str]:
+        """仅导出最初授权的源码；忽略缓存、可见测试和额外运行产物。"""
+        if self._source_paths is None:
+            raise SandboxError("尚未安装多文件任务")
+        files = {}
+        for path in self._source_paths:
+            result = self.operation("read", path=path)
+            if not isinstance(result.get("content"), str):
+                raise SandboxError(f"导出源码失败：{result}")
+            files[path] = result["content"]
+        return files
 
     def close(self, primary_error: BaseException | None = None) -> None:
         """关闭执行权限，再尝试删除；失败时保留待清理状态以允许显式重试。"""

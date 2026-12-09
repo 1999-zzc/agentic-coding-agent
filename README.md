@@ -1,14 +1,12 @@
 # 基于 Deep Agents 的长程任务规划与自我纠错 Coding Agent
 
-面向 2027 年春招的开源简历项目。当前交付 **Phase 1（第一阶段）：基础 ReAct（推理与行动）编码助手**，不是已经完成的长程规划或自我纠错系统。
+用于2027年春招的开源算法项目。当前已实现 Phase 2（第二阶段）的显式 Planning（任务规划）与 Plan-and-Execute（规划后执行），同时保留 ReAct（推理与行动）基线。两者共用任务、模型、受限工具、全局预算及新容器最终裁判。
 
-输入本地 Bug（缺陷）描述，助手通过容器工具阅读、搜索、修改 Python 源码并运行固定测试；JSONL（逐行 JSON）文件记录执行轨迹。当前仅支持自带的上界遗漏任务，未接入任意 GitHub 仓库。
+**开发进度：** Phase 1 的基础循环及超时/清理修复已保存历史版本；Phase 2 代码和离线工程验收已完成，真实 Docker（容器引擎）与真实模型端到端验收仍受环境阻塞。Phase 3 尚未启动，没有实现反思、动态重规划、独立语义验证器或算法提升结论。
 
-## macOS 环境配置
+## macOS 开发配置
 
-推荐 Python 3.11 或 3.12、Docker Desktop，以及 Git。安装 Docker Desktop 后启动应用，确认 `docker info` 成功。Apple Silicon（苹果芯片）可使用原生 ARM 镜像，无需强制平台转换。
-
-在项目根目录执行：
+使用 Python（编程语言）3.11+，推荐在本地隔离环境中安装项目：
 
 ```bash
 python3.11 -m venv .venv
@@ -16,68 +14,64 @@ source .venv/bin/activate
 python -m pip install -e '.[dev]'
 ```
 
-如果使用本次验证环境的精确依赖快照，可在相同 Python 3.14/macOS ARM 环境使用：
+本次实际验证环境为 Python 3.14.6；框架接口根据已安装 Deep Agents（深度智能体框架）0.7.41、LangChain（语言模型应用框架）1.5.2、LangGraph（图运行时）1.2.24源码及签名检查。`requirements-lock.txt` 是初始环境依赖快照，不是跨平台哈希锁文件；远程持续集成结果尚未验证。
 
-```bash
-python -m pip install -r requirements-lock.txt
-python -m pip install -e . --no-deps
-```
-
-快照是本次环境的安装版本记录，不是跨操作系统的哈希锁文件。项目下限是 Python 3.11，本地本次实际验证为 Python 3.14.6；3.11 的持续集成配置已提供，尚未观察到远程运行结果。
-
-## 无密钥验收
+## 离线工程检查
 
 ```bash
 python -m pytest -q
 ruff check .
 ruff format --check .
-mypy agents algorithms configs memory sandbox
+mypy agents algorithms configs memory sandbox evaluation
 ```
 
-默认测试不运行目标项目，只验证可信工程代码。脚本化模型会驱动真正的 Deep Agents / LangGraph（图运行时）工具循环，但不访问模型服务。Docker 验收默认明确跳过，启用方法：
+默认不执行不可信目标代码。脚本化模型会运行真实框架状态图，容器存根仅验证接口；均不代表真实模型修复效果。真实容器测试默认跳过，需要显式启用：
 
 ```bash
+docker info
 docker build -f sandbox/Dockerfile -t coding-agent-sandbox:phase1 .
-RUN_DOCKER_TESTS=1 python -m pytest tests/test_docker_integration.py -q
+RUN_DOCKER_TESTS=1 python -m pytest tests/test_docker_integration.py tests/test_multifile_docker.py -q
 ```
 
-该验收在真实容器中先复现断言失败，再由测试代码应用已知补丁，最后检查 5 项验收测试通过；它验证隔离执行与任务契约，不测量模型能力。显式启用后，Docker 或镜像缺失会失败，不会静默跳过。
+镜像名称继续兼容原默认配置，但需从当前 Dockerfile（容器镜像构建文件）构建。任务清单可指定镜像引用，实验时应固定镜像摘要，不将可变标签混作同一环境。构建需要下载可信依赖；运行容器无网络、无宿主挂载、非管理员、只读根目录，并保留处理器、内存、进程和命令限制。无 Docker 时明确失败，禁止宿主执行回退。
 
-## 使用真实模型
+## 两种策略的运行方式
 
-先构建上述镜像。编辑 `configs/default.toml` 中的模型为账户可用型号；示例型号不构成性能推荐。配置会拒绝未知字段和未实现策略。默认调用预算为 12 次模型、24 次工具，每次模型输出上限 2048 个 Token（词元）；请求超时 60 秒、关闭供应商重试。
+真实调用前须具备有效模型密钥、明确模型型号以及费用授权。环境中存在密钥本身不构成授权；本次没有发起付费请求。`.env.example`（环境变量示例）不自动加载，不能提交真实密钥。所选模型服务会收到问题描述和可见源码信息。
 
 ```bash
 export OPENAI_API_KEY='你的密钥'
-export CODING_AGENT_MODEL='openai:你的可用模型型号'
+export CODING_AGENT_MODEL='openai:你已获授权使用的模型型号'
 export LANGSMITH_TRACING=false
-coding-agent --config configs/default.toml --output runs/first-review
+
+# 兼容原默认任务与默认react策略
+coding-agent --output runs/react-review
+
+coding-agent --strategy react --task-dir evaluation/dev_tasks/pricing_tax --output runs/pricing-react
+coding-agent --strategy plan_execute --task-dir evaluation/dev_tasks/pricing_tax --output runs/pricing-plan
 ```
 
-不要提交真实密钥。`.env.example` 只是示例，程序不自动读取 `.env`。当前真实运行会访问所选模型服务并产生相应费用；容器本身没有网络，也不接收 API（应用程序接口）密钥。源码及工具输出可能发送给模型服务。
+配置文件默认为 `configs/default.toml`，可用 `--config` 指定；`--strategy` 覆盖配置中的策略，环境变量可覆盖模型。原 `evaluation/tasks/off_by_one` 目录和 `run(settings, task_dir, output)` 入口继续可用，旧裁判文件没有修改。
 
-`--task-dir` 选择具有 `calculator.py` 和 `issue.txt` 的可信本地示例目录；固定验收仍是镜像中的求和任务，不支持任意项目的自动适配。问题单链接应先人工转换为文本；尚不自动获取链接。
+输出目录必须不存在。成功导出时保存源码、`final.patch`（最终候选补丁）、`result.json`（结构化结果）和 `trajectory.jsonl`（逐行JSON执行轨迹）。失败时保留运行错误或步骤结果；无法导出时记录跳过原因，不伪造补丁。补丁存在不等于已通过验收，必须检查结果状态与独立裁判事件。退出码0表示通过、1表示算法/裁判未通过、2表示配置或运行异常。
 
-输出：`runs/first-review/trajectory.jsonl` 与修复后的 `calculator.py`。输出目录必须不存在，避免覆盖实验。命令退出码：0 为固定验收通过，1 为验收失败，2 为配置或运行异常。运行异常的轨迹保留在输出目录；无 Docker 不会执行任何目标代码。
+## 算法与统一预算
 
-## 工作原理与限制
+- `react`：官方模型/工具循环，不先建立独立计划。
+- `plan_execute`：模型输出结构化子任务，经过模式、授权和DAG（有向无环图）验证后进入显式状态图。按照依赖执行，步骤失败直接停止；无效计划可有限次修复格式及依赖，不执行失败后重规划。
+- 默认总预算：12次模型调用、24次工具/控制器操作、每次模型输出上限2048个 Token（词元）、全程300秒；规划最多8步，模式修复最多1次。规划、格式修复、多个执行图和框架内部调用都共享同一预算对象。
+- 初始、步骤和最终控制器测试计入工具预算，源码导出也计入；初始化和清理不逐项记为模型工具调用，但计入全程时间。实验必须保持同一口径。
+- `max_total_tokens`（累计词元上限）可选。没有供应商用量时保存缺失；启用上限后缺失用量会停止。用量在响应返回后核对，单次请求可能超额，不能当费用硬上限。
+- 全程期限在调用边界和清理结束后检查；模型请求与容器命令各有超时，尚不是所有在途调用的硬抢占。调用次数则使用共享原子上限，不因创建新执行图而重置。
 
-```text
-命令行 → 配置验证 → JSONL 记录器 → Docker 受限容器
-                    ↓
-初始固定测试失败 → create_deep_agent → 模型选择受限工具 → 观察结果 → 再次调用模型
-                    ↓
-最终固定测试 → 保存修改源码与验收事件 → 清理容器
-```
+步骤目标及成功说明是自然语言；确定性门槛为成功工具观察，授权包含修改或测试操作时还需固定可见测试通过。不能把这称作任意语义目标的自动证明。
 
-框架负责模型/工具循环、消息状态和上下文管理；项目负责工具允许列表、调用预算、容器生命周期、固定任务与本地轨迹。官方默认文件工具与子代理工具即使被模型伪造调用，也会在执行边界被拒绝。当前工具不提供自由 Shell（命令解释器），仅允许五项固定操作。
+## 多文件任务与独立裁判
 
-容器限制包括 1 CPU（处理器核配额）、256 MiB 内存、64 个进程、无网络、非管理员、只读根目录、移除能力、禁止提权；工作目录与临时目录各 16 MiB，命令超时 15 秒，输出最多 32000 字节。无宿主目录、敏感目录或 Docker 套接字挂载。输入、输出和客户端退出共享命令期限；使用非阻塞管道，无后台读写线程。超时和超量输出会终止客户端进程组并尝试删除整个任务容器。客户端回收额外最多等待 2 秒；每次容器删除命令最多 10 秒，另加最多 2 秒客户端回收。清理失败保留容器名称和待清理状态，允许显式重试；已有原始异常时附加诊断，不覆盖原始错误。镜像构建下载依赖属于可信准备步骤，不是运行目标代码的权限。
+`evaluation/dev_tasks/` 中有10个可控开发任务，覆盖边界、逻辑、异常处理、多文件依赖和回归。`task.json`（任务清单）包含问题、初始源码、可见测试、独立最终测试、固定命令、镜像、版本及完整文件SHA256（摘要）；加载时只读取文本，不在宿主导入目标模块。
 
-Docker 共享宿主内核，适合本阶段可控任务；本项目未证明能抵御恶意内核利用或测试进程被目标代码操纵。固定测试放在只读 `/oracle`，仍不构成对抗性基准评测系统。后续需要独立裁判和更强隔离。
+当前源码集合固定，不能任意增删文件；测试命令仅支持经过校验的固定pytest（测试框架）模板。工具允许读取可见测试，但不能修改测试或读取最终裁判。最终测试只在新建评测容器注入，仅带入白名单源码，不带入可见测试、缓存或运行产物。验证之后不再给模型隐藏测试反馈。
 
-轨迹记录模型输入、可见输出、工具输入/输出、异常、供应商可提供的用量，以及运行起止和独立验收事件。不收集隐藏思维链；用量缺失保存 `null`，不估算。预期工具错误可能作为 `tool_end` 中的错误对象返回；抛出异常记录为 `tool_error`，框架/预算异常由 `run_error` 兜底。轨迹包含问题描述和代码，分享前检查敏感信息。
+最终测试与目标Python代码仍在同进程执行，目标可能操纵模块、测试框架或退出行为；新容器不能消除解释器内作弊。Docker共享宿主内核，当前也不是强对抗虚拟化裁判。开发任务测试未实际在Docker中运行前不能称为完整任务验收。
 
-目前尚无独立 Planning（规划）、Reflection（反思）、Adaptive Replanning（自适应重规划）、策略对照、SWE-bench（软件修复基准）、断点续跑、总词元/成本硬预算或任意仓库导入。没有声称真实模型修复成功率。
-
-设计细节和官方源码依据见 [架构文档](docs/architecture.md)，真实执行结果见 [验收记录](docs/phase1_acceptance.md)。下一阶段和学习问题见 [后续建议](docs/next_steps.md)。此处停止，等待 Code Review（代码审查）和验收。
+文档入口：[架构](docs/architecture.md)、[Phase 1历史验收](docs/phase1_acceptance.md)、[Phase 2验收](docs/phase2_acceptance.md)、[Phase 2学习文档与18道问答](docs/learning/phase2_planning.md)、[开发任务说明](evaluation/dev_tasks/README.md)。本阶段结束后停止，等待代码审查，不进入 Phase 3。

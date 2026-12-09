@@ -1,0 +1,42 @@
+{
+  "task_id": "slug_service",
+  "version": "1.0.0",
+  "issue": "slug 服务应去掉首尾空白、转小写并将中间空白片段以单个短横线连接；全空白返回空串。",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "normalization.py": "def normalize(text):\n    return text.lower()\n",
+    "slug_service.py": "from normalization import normalize\n\ndef slug(text):\n    return '-'.join(normalize(text).split(' '))\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from slug_service import slug\n\ndef test_visible():\n    assert slug(' Hello  World ') == 'hello-world'\n"
+  },
+  "final_tests": {
+    "test_final.py": "from slug_service import slug\n\ndef test_slug():\n    assert slug(' Hello  World ') == 'hello-world'\n    assert slug('A\\tB\\nC') == 'a-b-c'\n    assert slug('   ') == ''\n    assert slug('one') == 'one'\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/normalization.py": "ac35c692dd70dc14c702f09151ce7facb4c01cd7c98a7c2f0d59aa7830140109",
+    "sources/slug_service.py": "0be67a84cc9f1e79511ae51664c16959103de031dd445aa7dbbe9e7649d559e9",
+    "visible_tests/test_visible.py": "7b091934608e12f9065dacfc50c51625394dccd8c99736e8465b5924eac35759",
+    "final_tests/test_final.py": "1e58f7f1b809230b8bffc4ada7c51af627cf4e7dd1f1c4cdc488f2dd3e8b2b84"
+  }
+}

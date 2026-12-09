@@ -1,0 +1,40 @@
+{
+  "task_id": "pagination",
+  "version": "1.0.0",
+  "issue": "page(items, index, size) 使用从零开始页号，返回该页；index<0 或 size<=0 抛 ValueError。",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "pagination.py": "def page(items, index, size):\n    if index < 0 or size <= 0:\n        raise ValueError('invalid pagination')\n    start = index * size\n    return items[start:start + size - 1]\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from pagination import page\n\ndef test_visible():\n    assert page([1,2,3,4],0,2) == [1,2]\n"
+  },
+  "final_tests": {
+    "test_final.py": "import pytest\nfrom pagination import page\n\ndef test_pages():\n    assert page([1,2,3,4,5],0,2) == [1,2]\n    assert page([1,2,3,4,5],2,2) == [5]\n    assert page([],0,1) == []\n    assert page([1],2,1) == []\n\ndef test_bad_arguments():\n    with pytest.raises(ValueError): page([1],-1,2)\n    with pytest.raises(ValueError): page([1],0,0)\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/pagination.py": "b0b73475ce4568dd9169258d2527f44f1e549a92c24c9f9b8ef64cf64764bdf5",
+    "visible_tests/test_visible.py": "37d46d4f79b0a4350164d4fe767e5df5d0895fe068afe4f08bbf260afcc15ff4",
+    "final_tests/test_final.py": "372e50d7933df77db73b36a0fd6943acfe30da9fdaf66af3f58773fb09d40a06"
+  }
+}

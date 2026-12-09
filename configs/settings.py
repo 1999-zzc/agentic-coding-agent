@@ -9,7 +9,11 @@ from pydantic import BaseModel, ConfigDict, Field
 class Settings(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
     model: str = Field(min_length=1)
-    strategy: str = Field(default="react", pattern="^react$")
+    strategy: str = Field(default="react", pattern="^(react|plan_execute)$")
+    max_plan_steps: int = Field(default=8, ge=1, le=30)
+    plan_repair_attempts: int = Field(default=1, ge=0, le=3)
+    max_total_tokens: int | None = Field(default=None, ge=1)
+    total_timeout_seconds: int = Field(default=300, ge=1, le=1800)
     max_model_calls: int = Field(default=12, ge=1, le=100)
     max_tool_calls: int = Field(default=24, ge=1, le=200)
     max_output_tokens: int = Field(default=2048, ge=128, le=8192)

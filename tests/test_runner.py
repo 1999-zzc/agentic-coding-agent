@@ -14,7 +14,7 @@ from configs.settings import Settings
 class StubSandbox:
     """仅模拟工具传输和裁判结果，不是容器测试或修复性能结果。"""
 
-    def __init__(self, settings):
+    def __init__(self, settings, **kwargs):
         self.source = ""
         self.closed = False
 
@@ -34,6 +34,15 @@ class StubSandbox:
             self.source = self.source.replace(values["old"], values["new"])
             return {"replaced": True}
         raise AssertionError(op)
+
+    def install_task(self, task):
+        self.source = task.sources["calculator.py"]
+
+    def export_sources(self):
+        return {"calculator.py": self.source}
+
+    def run_visible_tests(self):
+        return self.run_tests()
 
     def run_tests(self):
         return {"exit_code": 0 if "range(1, n + 1)" in self.source else 1, "output": "stub verdict"}
@@ -62,15 +71,16 @@ def test_controller_verifies_instead_of_trusting_model(tmp_path, monkeypatch, re
     replies.append(AIMessage(content="我已经修复成功"))
     model = ScriptedModel(replies=replies)
     box = StubSandbox(Settings(model="test"))
-    monkeypatch.setattr(cli, "DockerSandbox", lambda settings: box)
+    monkeypatch.setattr(cli, "DockerSandbox", lambda settings, **kwargs: box)
     monkeypatch.setattr(cli, "init_chat_model", lambda *a, **kw: model)
+    monkeypatch.setattr(cli, "verify_patch", lambda *a, **kw: box.run_tests())
     output = tmp_path / "run"
     passed = cli.run(Settings(model="test"), Path("evaluation/tasks/off_by_one"), output)
     assert passed is repair
     assert box.closed
     events = [json.loads(line) for line in (output / "trajectory.jsonl").read_text().splitlines()]
     assert events[-1]["status"] == ("passed" if repair else "failed")
-    assert events[1]["kind"] == "initial_verification"
+    assert any(event["kind"] == "initial_verification" for event in events)
     assert (output / "calculator.py").exists()
 
 
@@ -119,3 +129,39 @@ def test_cli_prints_cleanup_diagnostics(monkeypatch, capsys):
     error_output = capsys.readouterr().err
     assert "原始故障" in error_output
     assert "清理失败，请检查 coding-agent-test" in error_output
+
+
+def test_failed_algorithm_keeps_steps_when_export_fails(tmp_path, monkeypatch):
+    from algorithms.contracts import RunResult, StepResult
+    from sandbox.docker import SandboxError
+
+    class ClosedSandbox(StubSandbox):
+        def export_sources(self):
+            raise SandboxError("执行故障后容器已关闭")
+
+    class FailedStrategy:
+        def run(self, context):
+            return RunResult(
+                task_id=context.task.task_id,
+                strategy="plan_execute",
+                status="failed",
+                error="原始步骤失败",
+                steps=[StepResult(step_id="repair", status="failed", error="测试失败")],
+            )
+
+    monkeypatch.setattr(cli, "DockerSandbox", ClosedSandbox)
+    monkeypatch.setattr(
+        cli,
+        "init_chat_model",
+        lambda *a, **kw: ScriptedModel(replies=[AIMessage(content="unused")]),
+    )
+    monkeypatch.setattr(cli, "get_strategy", lambda name: FailedStrategy())
+    output = tmp_path / "run"
+    assert not cli.run(
+        Settings(model="test", strategy="plan_execute"), Path("evaluation/tasks/off_by_one"), output
+    )
+    result = json.loads((output / "result.json").read_text())
+    assert result["error"] == "原始步骤失败"
+    assert result["steps"][0]["step_id"] == "repair"
+    assert not (output / "final.patch").exists()
+    assert "artifact_skipped" in (output / "trajectory.jsonl").read_text()

@@ -10,3 +10,9 @@ image = "coding-agent-sandbox:phase1"
 cpus = 1.0
 memory_mb = 256
 pids_limit = 64
+# 以下预算由两种策略共享；规划与有限格式修复同样计入。
+max_plan_steps = 8
+plan_repair_attempts = 1
+total_timeout_seconds = 300
+# 可选：启用后供应商缺失用量会中止，实际用量返回后核对，不能防止单次请求超额。
+# max_total_tokens = 20000

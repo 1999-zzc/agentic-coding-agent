@@ -1,6 +1,6 @@
-# Phase 1（第一阶段）当前文件清单
+# 当前项目文件清单
 
-2026-11-24 更新，共 51 个项目与验收证据文件；不含依赖环境、缓存和本地运行目录。
+2026-12-09 更新，共 95 个项目与验收证据文件；不含依赖环境、缓存和本地运行目录。
 
 ```text
 .dockerignore
@@ -13,8 +13,13 @@ README.md
 agents/__init__.py
 agents/cli.py
 agents/react.py
+agents/runtime.py
 agents/tools.py
 algorithms/__init__.py
+algorithms/budget.py
+algorithms/contracts.py
+algorithms/plan_execute.py
+algorithms/planner.py
 algorithms/react.py
 configs/__init__.py
 configs/default.toml
@@ -33,10 +38,42 @@ docs/evidence/2026-11-24/format.txt
 docs/evidence/2026-11-24/lint.txt
 docs/evidence/2026-11-24/real_environment_results.json
 docs/evidence/2026-11-24/types.txt
+docs/evidence/2026-12-09-phase2/cli_plan_execute.txt
+docs/evidence/2026-12-09-phase2/cli_react.txt
+docs/evidence/2026-12-09-phase2/commands.json
+docs/evidence/2026-12-09-phase2/docker_build.txt
+docs/evidence/2026-12-09-phase2/docker_info.txt
+docs/evidence/2026-12-09-phase2/docker_integration.txt
+docs/evidence/2026-12-09-phase2/environment.json
+docs/evidence/2026-12-09-phase2/environment_plan_execute.jsonl
+docs/evidence/2026-12-09-phase2/environment_react.jsonl
+docs/evidence/2026-12-09-phase2/format.txt
+docs/evidence/2026-12-09-phase2/help.txt
+docs/evidence/2026-12-09-phase2/mypy.txt
+docs/evidence/2026-12-09-phase2/phase1_regression.txt
+docs/evidence/2026-12-09-phase2/pip_check.txt
+docs/evidence/2026-12-09-phase2/pytest.txt
+docs/evidence/2026-12-09-phase2/ruff.txt
 docs/file_manifest.md
+docs/learning/phase2_planning.md
 docs/next_steps.md
 docs/phase1_acceptance.md
+docs/phase2_acceptance.md
 evaluation/__init__.py
+evaluation/dev_tasks/README.md
+evaluation/dev_tasks/cache_none/task.json
+evaluation/dev_tasks/clamp_bounds/task.json
+evaluation/dev_tasks/inclusive_sum/task.json
+evaluation/dev_tasks/index.json
+evaluation/dev_tasks/median_even/task.json
+evaluation/dev_tasks/pagination/task.json
+evaluation/dev_tasks/parse_port/task.json
+evaluation/dev_tasks/pricing_tax/task.json
+evaluation/dev_tasks/safe_divide/task.json
+evaluation/dev_tasks/slug_service/task.json
+evaluation/dev_tasks/unique_stable/task.json
+evaluation/judge.py
+evaluation/task_loader.py
 evaluation/tasks/off_by_one/calculator.py
 evaluation/tasks/off_by_one/issue.txt
 evaluation/tasks/off_by_one/test_oracle.py
@@ -49,11 +86,18 @@ sandbox/__init__.py
 sandbox/docker.py
 sandbox/helper.py
 tests/test_agent.py
+tests/test_budget_phase2.py
 tests/test_config_trace.py
+tests/test_contracts_phase2.py
 tests/test_docker_integration.py
+tests/test_judge_phase2.py
+tests/test_multifile_docker.py
+tests/test_planning_phase2.py
 tests/test_runner.py
+tests/test_runtime_phase2.py
 tests/test_sandbox.py
 tests/test_subprocess.py
+tests/test_tasks_phase2.py
 ```
 
-本地另有 `.venv/` 依赖环境和 `runs/` 运行目录，均已加入忽略规则。初始 37 个项目文件的清单见初始版本历史；本次新增管道回归测试及真实验收证据。
+原始Phase 1（第一阶段）版本和证据保留在版本历史及原证据目录中，当前增加Phase 2（第二阶段）实现、学习文档和验收记录。

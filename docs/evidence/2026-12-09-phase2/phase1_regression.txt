@@ -1,0 +1,8 @@
+.............................................                            [100%]
+=============================== warnings summary ===============================
+../../../Users/zzc/Projects/agentic-coding-agent/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: 17 warnings
+  /Users/zzc/Projects/agentic-coding-agent/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+45 passed, 17 warnings in 5.51s

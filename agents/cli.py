@@ -1,8 +1,10 @@
-"""命令行入口；只运行显式选择的本地示例，不自动获取远程仓库。"""
+"""统一命令行：两种算法共用任务、沙箱、预算及独立最终裁判。"""
 
 import argparse
+import difflib
 import hashlib
 import importlib.metadata
+import json
 import os
 import sys
 from pathlib import Path
@@ -10,86 +12,160 @@ from uuid import uuid4
 
 from langchain.chat_models import init_chat_model
 
-from agents.react import build_agent
+from agents.runtime import StrategyContext, get_strategy
 from agents.tools import make_tools
+from algorithms.budget import BudgetCallback, ExecutionBudget
+from algorithms.contracts import RunResult
+from algorithms.react import BudgetExceeded
 from configs.settings import Settings
+from evaluation.judge import verify_patch
+from evaluation.task_loader import load_task
 from memory.trajectory import Trajectory
 from sandbox.docker import DockerSandbox
 
 
 def run(settings: Settings, task_dir: Path, output: Path) -> bool:
     output.mkdir(parents=True, exist_ok=False)
-    trace = Trajectory(output / "trajectory.jsonl", model_limit=settings.max_model_calls)
+    trace = Trajectory(output / "trajectory.jsonl")
+    budget = ExecutionBudget(
+        settings.max_model_calls,
+        settings.max_tool_calls,
+        max_total_tokens=settings.max_total_tokens,
+        total_timeout_seconds=settings.total_timeout_seconds,
+    )
+    result: RunResult | None = None
     try:
-        source = (task_dir / "calculator.py").read_text()
-        issue = (task_dir / "issue.txt").read_text()
+        task = load_task(task_dir)
+        effective = Settings.model_validate({**settings.model_dump(), "image": task.image})
         trace.record(
             "run_start",
-            config=settings.model_dump(),
-            task="off_by_one",
-            source_sha256=hashlib.sha256(source.encode()).hexdigest(),
+            config=effective.model_dump(),
+            task=task.task_id,
+            version=task.version,
+            hashes=task.hashes,
+            task_spec_sha256=hashlib.sha256(
+                json.dumps(task.model_dump(), sort_keys=True).encode()
+            ).hexdigest(),
+            resolved_image_digest=None,
             deepagents=importlib.metadata.version("deepagents"),
             langgraph=importlib.metadata.version("langgraph"),
         )
-        with DockerSandbox(settings) as sandbox:
-            seeded = sandbox.operation("seed", path="calculator.py", content=source)
-            if "error" in seeded:
-                raise RuntimeError(seeded["error"])
-            initial = sandbox.run_tests()
+        patched: dict[str, str] = {}
+        with DockerSandbox(effective, isolated_tests=True) as sandbox:
+            sandbox.install_task(task)
+
+            def visible() -> dict:
+                budget.consume_tool(kind="verification")
+                result = sandbox.run_visible_tests()
+                budget.check()
+                trace.record("visible_verification", **result)
+                return result
+
+            initial = visible()
             trace.record("initial_verification", **initial)
-            if initial["exit_code"] != 1:
-                raise RuntimeError("示例必须先复现断言失败（pytest 退出码 1）")
+            if initial["exit_code"] not in (0, 1):
+                raise RuntimeError("初始可见测试无法正常运行")
             model = init_chat_model(
                 settings.model,
                 temperature=0,
                 max_tokens=settings.max_output_tokens,
-                timeout=settings.model_timeout_seconds,
+                timeout=min(settings.model_timeout_seconds, budget.remaining_seconds()),
                 max_retries=0,
             )
-            graph = build_agent(model, make_tools(sandbox), settings)
-            result = graph.invoke(
-                {"messages": [{"role": "user", "content": issue}]},
-                config={
-                    "callbacks": [trace],
-                    "recursion_limit": 4 * (settings.max_model_calls + settings.max_tool_calls),
-                },
+
+            def final() -> dict:
+                nonlocal patched
+                budget.consume_tool(kind="export")
+                patched = sandbox.export_sources()
+                budget.consume_tool(kind="verification")
+                verdict = verify_patch(effective, task, patched)
+                budget.check()
+                trace.record("final_verification", **verdict)
+                return verdict
+
+            context = StrategyContext(
+                task=task,
+                model=model,
+                tools=make_tools(sandbox),
+                settings=effective,
+                budget=budget,
+                callbacks=[trace, BudgetCallback(budget)],
+                trace=trace,
+                verify_visible=visible,
+                verify_final=final,
             )
-            final = sandbox.run_tests()
-            trace.record("final_verification", **final)
-            patched = sandbox.operation("read", path="calculator.py")
-            if "content" in patched:
-                (output / "calculator.py").write_text(patched["content"])
-            passed = final["exit_code"] == 0
+            result = get_strategy(settings.strategy).run(context)
+            if not patched:
+                try:
+                    budget.consume_tool(kind="export")
+                    patched = sandbox.export_sources()
+                except Exception as exc:
+                    trace.record("artifact_skipped", reason=str(exc))
+            for name, content in patched.items():
+                # 路径已通过TaskSpec与沙箱白名单校验；导出文件仅保存不执行。
+                destination = output / name
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                destination.write_text(content)
+            patch = "".join(
+                "".join(
+                    difflib.unified_diff(
+                        task.sources[name].splitlines(True),
+                        content.splitlines(True),
+                        fromfile=f"a/{name}",
+                        tofile=f"b/{name}",
+                    )
+                )
+                for name, content in sorted(patched.items())
+            )
+            if patched:
+                (output / "final.patch").write_text(patch)
+        try:
+            budget.check()
+        except BudgetExceeded as exc:
+            if result.status == "passed":
+                result.status = "budget_exhausted"
+                result.error = str(exc)
+            result.observations.append({"kind": "post_cleanup_budget", "error": str(exc)})
+        result.budget = budget.snapshot()
+        (output / "result.json").write_text(result.model_dump_json(indent=2))
         trace.record(
             "run_end",
-            status="passed" if passed else "failed",
-            final_message=result["messages"][-1].content,
+            status=result.status,
+            budget=result.budget,
+            final_message="最终状态由独立裁判决定",
         )
-        return passed
+        return result.status == "passed"
     except Exception as exc:
-        trace.record(
-            "run_error",
-            error_type=type(exc).__name__,
-            error=str(exc),
-            notes=getattr(exc, "__notes__", []),
-        )
+        failure = {
+            "status": "budget_exhausted" if isinstance(exc, BudgetExceeded) else "error",
+            "error_type": type(exc).__name__,
+            "error": str(exc),
+            "notes": getattr(exc, "__notes__", []),
+            "budget": budget.snapshot(),
+            "algorithm_result": result.model_dump(mode="json") if result is not None else None,
+        }
+        trace.record("run_error", **failure)
+        (output / "result.json").write_text(json.dumps(failure, ensure_ascii=False, indent=2))
         raise
     finally:
         trace.close()
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Phase 1：受限容器中的 ReAct 编码助手")
+    parser = argparse.ArgumentParser(description="受限容器中的 ReAct / 规划后执行编码助手")
     parser.add_argument("--config", type=Path, default=Path("configs/default.toml"))
     parser.add_argument("--task-dir", type=Path, default=Path("evaluation/tasks/off_by_one"))
+    parser.add_argument("--strategy", choices=["react", "plan_execute"], default=None)
     parser.add_argument("--output", type=Path, default=Path("runs") / uuid4().hex)
     args = parser.parse_args()
     try:
         settings = Settings.load(args.config)
+        changes = settings.model_dump()
         if os.environ.get("CODING_AGENT_MODEL"):
-            settings = Settings.model_validate(
-                {**settings.model_dump(), "model": os.environ["CODING_AGENT_MODEL"]}
-            )
+            changes["model"] = os.environ["CODING_AGENT_MODEL"]
+        if args.strategy is not None:
+            changes["strategy"] = args.strategy
+        settings = Settings.model_validate(changes)
         passed = run(settings, args.task_dir, args.output)
         print(f"验收{'通过' if passed else '失败'}；轨迹：{args.output / 'trajectory.jsonl'}")
         sys.exit(0 if passed else 1)

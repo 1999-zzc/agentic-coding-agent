@@ -1,0 +1,40 @@
+{
+  "task_id": "cache_none",
+  "version": "1.0.0",
+  "issue": "Cache 应缓存 None 等假值，避免同一键重复调用加载器。不同实例互不共享缓存。",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "cache.py": "class Cache:\n    def __init__(self):\n        self.values = {}\n\n    def get_or_load(self, key, loader):\n        if not self.values.get(key):\n            self.values[key] = loader()\n        return self.values[key]\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from cache import Cache\n\ndef test_visible():\n    calls=[]\n    def load():\n        calls.append(1)\n        return None\n    cache=Cache()\n    cache.get_or_load('x', load)\n    cache.get_or_load('x', load)\n    assert len(calls) == 1\n"
+  },
+  "final_tests": {
+    "test_final.py": "from cache import Cache\n\ndef test_false_values_and_isolation():\n    for value in [None,0,False,'']:\n        calls=[]\n        def load():\n            calls.append(1)\n            return value\n        cache=Cache()\n        assert cache.get_or_load('x',load) == value\n        assert cache.get_or_load('x',load) == value\n        assert len(calls) == 1\n    other=Cache()\n    assert other.get_or_load('x',lambda:42) == 42\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/cache.py": "ca0335e3d5c7f131c0f62188aefad99f845d1e0c478e28f77af51de401219f4a",
+    "visible_tests/test_visible.py": "ec2ac21512877e3a5262cd2d5b1e95fafad1bad4d2ac54aa1fa1dfcdb5ad4ffe",
+    "final_tests/test_final.py": "455f663cdff3e9d79c34a10f6542276fbacea4be327af097a8c71ddf41102171"
+  }
+}

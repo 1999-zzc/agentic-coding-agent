@@ -1,0 +1,40 @@
+{
+  "task_id": "unique_stable",
+  "version": "1.0.0",
+  "issue": "unique 应去重并保留首次出现的顺序；不修改输入。元素是可哈希值。",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "collections_utils.py": "def unique(values):\n    return sorted(set(values))\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from collections_utils import unique\n\ndef test_visible():\n    assert unique([3, 1, 3, 2]) == [3, 1, 2]\n"
+  },
+  "final_tests": {
+    "test_final.py": "from collections_utils import unique\n\ndef test_order_and_input():\n    data=[3,1,3,2]\n    assert unique(data) == [3,1,2]\n    assert data == [3,1,3,2]\n    assert unique([]) == []\n    assert unique(['b','a','b']) == ['b','a']\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/collections_utils.py": "3bcb3038ccc9f43cb0bdbb0181ed034bc49da2a9a0de9e926663a2010cf110a7",
+    "visible_tests/test_visible.py": "ecac1692f7379af91d1b975653e3cfb44ef81225aa1a2ed33fd4e986c52e1c7a",
+    "final_tests/test_final.py": "ebca39d570f0ebcf61bd1eb0fe3a4fc01858dc618d680f75f97e40e3ebafacb4"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "task_id": "safe_divide",
+  "version": "1.0.0",
+  "issue": "safe_divide(a,b) 对除零返回 None，其他类型错误应正常抛出，不吞掉无关异常。",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "arithmetic.py": "def safe_divide(a, b):\n    try:\n        return a / b\n    except Exception:\n        return None\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from arithmetic import safe_divide\nimport pytest\n\ndef test_visible():\n    with pytest.raises(TypeError): safe_divide('x', 2)\n"
+  },
+  "final_tests": {
+    "test_final.py": "import pytest\nfrom arithmetic import safe_divide\n\ndef test_division():\n    assert safe_divide(6,2) == 3\n    assert safe_divide(6,0) is None\n    assert safe_divide(0,2) == 0\n\ndef test_other_errors():\n    with pytest.raises(TypeError): safe_divide(None,2)\n    with pytest.raises(TypeError): safe_divide(1,'x')\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/arithmetic.py": "25ab546eb02caa6cf289688883cbf4e42b33d80a8e2d6dc69c902d58091fe8ef",
+    "visible_tests/test_visible.py": "32c3af0e1f103e99d0250c975806deebc39c59160cf73cb0b2f3ffcd5476ff4a",
+    "final_tests/test_final.py": "6a920566ca4e0fd1a941f2fdaf9f7dabb0fe7c3c5456d8c42ef3f06b0727a3d9"
+  }
+}

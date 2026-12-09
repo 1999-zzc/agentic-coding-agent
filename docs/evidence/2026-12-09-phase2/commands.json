@@ -1,0 +1,149 @@
+[
+  {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "exit_code": 0,
+    "log": "pytest.txt"
+  },
+  {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/ruff",
+      "check",
+      "."
+    ],
+    "exit_code": 0,
+    "log": "ruff.txt"
+  },
+  {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/ruff",
+      "format",
+      "--check",
+      "."
+    ],
+    "exit_code": 0,
+    "log": "format.txt"
+  },
+  {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/mypy",
+      "agents",
+      "algorithms",
+      "configs",
+      "memory",
+      "sandbox",
+      "evaluation"
+    ],
+    "exit_code": 0,
+    "log": "mypy.txt"
+  },
+  {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "exit_code": 0,
+    "log": "pip_check.txt"
+  },
+  {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "pytest",
+      "tests/test_agent.py",
+      "tests/test_sandbox.py",
+      "tests/test_subprocess.py",
+      "tests/test_runner.py",
+      "tests/test_config_trace.py",
+      "-q",
+      "--tb=short",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "exit_code": 0,
+    "log": "phase1_regression.txt"
+  },
+  {
+    "command": [
+      "docker",
+      "info"
+    ],
+    "exit_code": null,
+    "log": "docker_info.txt",
+    "blocked": "找不到 Docker 命令"
+  },
+  {
+    "command": [
+      "docker",
+      "build",
+      "-f",
+      "sandbox/Dockerfile",
+      "-t",
+      "coding-agent-sandbox:phase1",
+      "."
+    ],
+    "exit_code": null,
+    "log": "docker_build.txt",
+    "blocked": "找不到 Docker 命令"
+  },
+  {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "pytest",
+      "tests/test_docker_integration.py",
+      "tests/test_multifile_docker.py",
+      "-q",
+      "--tb=short",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "exit_code": 1,
+    "log": "docker_integration.txt"
+  },
+  {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "agents.cli",
+      "--strategy",
+      "react",
+      "--output",
+      "runs/phase2-final-environment-react"
+    ],
+    "exit_code": 2,
+    "log": "cli_react.txt"
+  },
+  {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "agents.cli",
+      "--strategy",
+      "plan_execute",
+      "--output",
+      "runs/phase2-final-environment-plan_execute"
+    ],
+    "exit_code": 2,
+    "log": "cli_plan_execute.txt"
+  },
+  {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "agents.cli",
+      "--help"
+    ],
+    "exit_code": 0,
+    "log": "help.txt"
+  }
+]

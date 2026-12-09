@@ -14,8 +14,19 @@ class BudgetExceeded(RuntimeError):
 class ReActBoundary(AgentMiddleware):
     """官方中间件扩展点：模型可见性 + 执行侧允许列表 + 硬调用预算。"""
 
-    def __init__(self, allowed: set[str], model_limit: int, tool_limit: int) -> None:
+    def __init__(
+        self,
+        allowed: set[str],
+        model_limit: int,
+        tool_limit: int,
+        *,
+        budget: Any = None,
+        strict: bool = False,
+    ) -> None:
         self.allowed = allowed
+        self.budget = budget
+        self.strict = strict
+        self.permission_error: RuntimeError | None = None
         self.model_limit = model_limit
         self.tool_limit = tool_limit
         self.model_calls = 0
@@ -24,10 +35,14 @@ class ReActBoundary(AgentMiddleware):
         self._lock = threading.Lock()
 
     def wrap_model_call(self, request: Any, handler: Any) -> Any:
+        if self.permission_error is not None:
+            raise self.permission_error
+        if self.budget is not None:
+            self.budget.check()
         with self._lock:
             if self.tool_exhausted:
                 raise BudgetExceeded("工具调用预算耗尽")
-            if self.model_calls >= self.model_limit:
+            if self.budget is None and self.model_calls >= self.model_limit:
                 raise BudgetExceeded("模型调用预算耗尽")
             self.model_calls += 1
         tools = [t for t in request.tools if getattr(t, "name", None) in self.allowed]
@@ -35,10 +50,14 @@ class ReActBoundary(AgentMiddleware):
 
     def wrap_tool_call(self, request: Any, handler: Any) -> Any:
         call = request.tool_call
+        if self.budget is not None:
+            self.budget.consume_tool()
         if call["name"] not in self.allowed:
+            if self.strict:
+                self.permission_error = RuntimeError(f"工具越权：{call['name']}")
             return ToolMessage(content="禁止调用此工具", tool_call_id=call["id"], status="error")
         with self._lock:
-            if self.tool_calls >= self.tool_limit:
+            if self.budget is None and self.tool_calls >= self.tool_limit:
                 self.tool_exhausted = True
                 raise BudgetExceeded("工具调用预算耗尽")
             self.tool_calls += 1
