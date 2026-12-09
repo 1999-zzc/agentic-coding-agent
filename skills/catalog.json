@@ -1,0 +1,6 @@
+[
+  {"name":"bug-localization","description":"定位 Python 缺陷：结合问题、调用关系及最小复现收集证据。","dependencies":[],"required_tools":["read_source","search_source"],"keywords":["bug","修复","错误","定位"]},
+  {"name":"test-generation","description":"设计边界和回归测试建议；不得改写裁判或授予测试文件写权限。","dependencies":["bug-localization"],"required_tools":["read_source"],"keywords":["test","测试","边界"]},
+  {"name":"regression-analysis","description":"比较可见测试变化，检查修复引入的回归及其证据。","dependencies":["bug-localization"],"required_tools":["read_source","run_tests"],"keywords":["regression","回归","测试"]},
+  {"name":"code-review","description":"审查候选修改的正确性、异常处理及最小化范围。","dependencies":["bug-localization"],"required_tools":["read_source"],"keywords":["review","审查","diff","补丁"]}
+]

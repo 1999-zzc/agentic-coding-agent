@@ -1,0 +1,27 @@
+{
+  "observed_at": "2026-12-09T23:55:48.012439+08:00",
+  "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+  "architecture": "arm64",
+  "python": "3.14.6 (v3.14.6:c63aec69bd5, Jun 10 2026, 08:07:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "packages": {
+    "deepagents": "0.7.41",
+    "langgraph": "1.2.24",
+    "langgraph-checkpoint": "4.3.2",
+    "langchain": "1.5.2",
+    "langchain-core": "1.8.4",
+    "langsmith": "0.16.0",
+    "pydantic": "2.14.4"
+  },
+  "docker_cli": null,
+  "docker_desktop": false,
+  "key_presence_only": {
+    "OPENAI_API_KEY": false,
+    "ANTHROPIC_API_KEY": false,
+    "GOOGLE_API_KEY": false
+  },
+  "provider_requests": 0,
+  "paid_authorization": false,
+  "base_commit": "0a173f3",
+  "working_copy": "/private/tmp/agentic-phase5-20261209",
+  "final_verified_at": "2026-12-10T00:03:57.640650+08:00"
+}

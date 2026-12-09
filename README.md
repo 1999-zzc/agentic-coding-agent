@@ -1,110 +1,142 @@
 # 基于 Deep Agents 的长程任务规划与自我纠错 Coding Agent
 
-用于2027年春招的开源算法项目。当前新增 Phase 4（第四阶段）可复现评测平台，保留前阶段的四种算法与独立记忆开关。平台实现不等于已完成正式对照实验或获得官方基准成绩。各策略共用任务、模型、受限工具、全局预算及新容器最终裁判。
+面向2027年春招的开源学习与简历项目：输入Python（编程语言）缺陷描述，在容器内定位、修复和测试，保存可审计轨迹，并在固定条件下比较策略。
 
-**开发进度：** Phase 1 的基础循环及超时/清理修复已保存历史版本；Phase 2 代码和离线工程验收已完成，真实 Docker（容器引擎）与真实模型端到端验收仍受环境阻塞。Phase 3 已完成离线工程实现与验收，真实容器/模型效果尚未验收；未宣称任意语义验证或算法提升，Phase 4平台已实现离线工程能力；正式模型对照、消融与官方子集实验仍待环境、配置及费用授权，Phase 5尚未启动。
+**当前进度：Phase 5（第五阶段）运行控制与交付工程已实现，真实容器和模型验收仍待完成。** 第一至第四阶段版本与实验记录保留。当前没有真实模型修复率、算法提升或官方基准成绩；新增工程功能默认关闭，不追溯计入历史算法结果。没有企业实习背景或独立个人完成的虚构声明：项目使用Codex（代码开发助手）辅助实现与测试，使用者需按学习资料自行复现、理解并说明贡献。
 
-## macOS 开发配置
+## 系统架构
 
-使用 Python（编程语言）3.11+，推荐在本地隔离环境中安装项目：
+```mermaid
+flowchart TD
+    U[问题描述与固定任务] --> CLI[原单任务CLI / 可选恢复CLI]
+    CLI --> S[策略: ReAct / 规划执行 / 反思 / 自适应重规划]
+    S --> DA[Deep Agents官方模型工具循环]
+    DA --> H[可选Harness: 技能 / 子智能体 / 操作日志 / 检查点]
+    H --> SM[沙箱管理器: 并发槽 / 生命周期 / 状态监控]
+    DA --> D[受限Docker源码与可见测试]
+    SM --> D
+    D --> S
+    S --> J[新建容器中的独立最终裁判]
+    J --> O[结果 / 候选补丁 / 本地轨迹 / 指标]
+    E[固定任务与评测调度] --> CLI
+    O --> E
+```
+
+技术栈：Python 3.11+、Deep Agents（深度智能体框架）0.7.41、LangGraph（图运行时）1.2.24、LangChain（模型应用框架）1.5.2、Pydantic（数据验证）、pytest（测试框架）、Docker（容器引擎）、JSONL（逐行结构化轨迹）及SQLite（本地数据库）。无需前端或微服务。
+
+框架提供模型工具循环、消息状态、技能/子智能体中间件与检查点语义；本项目实现计划合法性、确定性验证、失败分类、独立反思、自适应规则、经验选择、统一预算，以及受限运行与评测适配。它们是可读、可切换的代码模块，不能把提示词描述或框架功能当作自主算法。
+
+## 快速配置与无密钥预检
+
+macOS（操作系统）推荐源码检出后可编辑安装。实际测试环境为Python 3.14.6；Python 3.11及远程持续集成的结果尚未实际确认。顶层技能和任务是源码资源，当前不承诺普通二进制安装包包含全部数据。
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[dev]'
+python -m harness.cli --dry-run --bug '修复范围求和的边界错误' --strategy plan_execute
+python -m evaluation.benchmark --config configs/local_comparison_dev.json --output runs/preflight --dry-run --probe-environment
 ```
 
-本次实际验证环境为 Python 3.14.6；框架接口根据已安装 Deep Agents（深度智能体框架）0.7.41、LangChain（语言模型应用框架）1.5.2、LangGraph（图运行时）1.2.24源码及签名检查。`requirements-lock.txt` 是初始环境依赖快照，不是跨平台哈希锁文件；远程持续集成结果尚未验证。
+预检不请求模型、不构建或拉取镜像。单任务演示打印调用/词元上限和授权指纹，费用缺少价格或输入假设时保留缺失。正式评测入口还要求模型快照、镜像摘要、累计词元目标、费用假设和对应指纹的明确授权。
 
-## 离线工程检查
-
-```bash
-python -m pytest -q
-ruff check .
-ruff format --check .
-mypy agents algorithms configs memory sandbox evaluation
-```
-
-默认不执行不可信目标代码。脚本化模型会运行真实框架状态图，容器存根仅验证接口；均不代表真实模型修复效果。真实容器测试默认跳过，需要显式启用：
+准备真实容器后执行无模型集成测试：
 
 ```bash
 docker info
 docker build -f sandbox/Dockerfile -t coding-agent-sandbox:phase1 .
-RUN_DOCKER_TESTS=1 python -m pytest tests/test_docker_integration.py tests/test_multifile_docker.py -q
+RUN_DOCKER_TESTS=1 python -m pytest -m docker -q
 ```
 
-镜像名称继续兼容原默认配置，但需从当前 Dockerfile（容器镜像构建文件）构建。任务清单可指定镜像引用，实验时应固定镜像摘要，不将可变标签混作同一环境。构建需要下载可信依赖；运行容器无网络、无宿主挂载、非管理员、只读根目录，并保留处理器、内存、进程和命令限制。无 Docker 时明确失败，禁止宿主执行回退。
+当前环境缺少Docker命令与桌面应用，上述容器构建和测试无法通过；禁止回退到宿主执行目标代码。没有配置有效模型和费用授权时也不会进行真实模型演示。`.env.example`（环境变量示例）不会自动加载，密钥只能通过环境提供。
 
-## 两种策略的运行方式
+## 原算法基线与可选演示
 
-真实调用前须具备有效模型密钥、明确模型型号以及费用授权。环境中存在密钥本身不构成授权；本次没有发起付费请求。`.env.example`（环境变量示例）不自动加载，不能提交真实密钥。所选模型服务会收到问题描述和可见源码信息。
+原入口继续兼容，输出目录必须为新目录：
 
 ```bash
-export OPENAI_API_KEY='你的密钥'
-export CODING_AGENT_MODEL='openai:你已获授权使用的模型型号'
-export LANGSMITH_TRACING=false
-
-# 兼容原默认任务与默认react策略
-coding-agent --output runs/react-review
-
-coding-agent --strategy react --task-dir evaluation/dev_tasks/pricing_tax --output runs/pricing-react
-coding-agent --strategy plan_execute --task-dir evaluation/dev_tasks/pricing_tax --output runs/pricing-plan
+coding-agent --strategy react --task-dir evaluation/dev_tasks/pricing_tax --output runs/react
+coding-agent --strategy plan_execute --task-dir evaluation/dev_tasks/pricing_tax --output runs/planning
+coding-agent --strategy plan_reflection --task-dir evaluation/dev_tasks/pricing_tax --output runs/reflection
+coding-agent --strategy adaptive_replanning --memory --memory-strategy relevance --output runs/adaptive
 ```
 
-配置文件默认为 `configs/default.toml`，可用 `--config` 指定；`--strategy` 覆盖配置中的策略，环境变量可覆盖模型。原 `evaluation/tasks/off_by_one` 目录和 `run(settings, task_dir, output)` 入口继续可用，旧裁判文件没有修改。
-
-输出目录必须不存在。成功导出时保存源码、`final.patch`（最终候选补丁）、`result.json`（结构化结果）和 `trajectory.jsonl`（逐行JSON执行轨迹）。失败时保留运行错误或步骤结果；无法导出时记录跳过原因，不伪造补丁。补丁存在不等于已通过验收，必须检查结果状态与独立裁判事件。退出码0表示通过、1表示算法/裁判未通过、2表示配置或运行异常。
-
-## 算法与统一预算
-
-- `react`：官方模型/工具循环，不先建立独立计划。
-- `plan_execute`：模型输出结构化子任务，经过模式、授权和DAG（有向无环图）验证后进入显式状态图。按照依赖执行，步骤失败直接停止；无效计划可有限次修复格式及依赖，不执行失败后重规划。
-- 默认总预算：12次模型调用、24次工具/控制器操作、每次模型输出上限2048个 Token（词元）、全程300秒；规划最多8步，模式修复最多1次。规划、格式修复、多个执行图和框架内部调用都共享同一预算对象。
-- 初始、步骤和最终控制器测试计入工具预算，源码导出也计入；初始化和清理不逐项记为模型工具调用，但计入全程时间。实验必须保持同一口径。
-- `max_total_tokens`（累计词元上限）可选。没有供应商用量时保存缺失；启用上限后缺失用量会停止。用量在响应返回后核对，单次请求可能超额，不能当费用硬上限。
-- 全程期限在调用边界和清理结束后检查；模型请求与容器命令各有超时，尚不是所有在途调用的硬抢占。调用次数则使用共享原子上限，不因创建新执行图而重置。
-
-步骤目标及成功说明是自然语言；确定性门槛为成功工具观察，授权包含修改或测试操作时还需固定可见测试通过。不能把这称作任意语义目标的自动证明。
-
-## 多文件任务与独立裁判
-
-`evaluation/dev_tasks/` 中有10个可控开发任务，覆盖边界、逻辑、异常处理、多文件依赖和回归。`task.json`（任务清单）包含问题、初始源码、可见测试、独立最终测试、固定命令、镜像、版本及完整文件SHA256（摘要）；加载时只读取文本，不在宿主导入目标模块。
-
-当前源码集合固定，不能任意增删文件；测试命令仅支持经过校验的固定pytest（测试框架）模板。工具允许读取可见测试，但不能修改测试或读取最终裁判。最终测试只在新建评测容器注入，仅带入白名单源码，不带入可见测试、缓存或运行产物。验证之后不再给模型隐藏测试反馈。
-
-最终测试与目标Python代码仍在同进程执行，目标可能操纵模块、测试框架或退出行为；新容器不能消除解释器内作弊。Docker共享宿主内核，当前也不是强对抗虚拟化裁判。开发任务测试未实际在Docker中运行前不能称为完整任务验收。
-
-文档入口：[架构](docs/architecture.md)、[Phase 1历史验收](docs/phase1_acceptance.md)、[Phase 2验收](docs/phase2_acceptance.md)、[Phase 2学习文档与18道问答](docs/learning/phase2_planning.md)、[开发任务说明](evaluation/dev_tasks/README.md)。该记录为第二阶段交付入口，第三阶段增量说明见下文。
-
-## 第三阶段策略与独立记忆开关
+真实调用必须先配置已获费用授权的模型与密钥。原配置是 `configs/default.toml`；原入口支持 `CODING_AGENT_MODEL`（模型环境覆盖），可选演示读取明确配置文件。以下演示命令只有用户明确提供当前指纹授权后才执行：
 
 ```bash
-coding-agent --strategy plan_reflection --task-dir evaluation/dev_tasks/pricing_tax --output runs/fixed-reflection
-coding-agent --strategy adaptive_replanning --task-dir evaluation/dev_tasks/pricing_tax --output runs/adaptive
-coding-agent --strategy adaptive_replanning --memory --memory-strategy recent --output runs/recent
-coding-agent --strategy adaptive_replanning --memory --memory-strategy relevance --output runs/relevance
-coding-agent --strategy plan_execute --no-memory --output runs/baseline
+coding-demo --task-dir evaluation/dev_tasks/pricing_tax --strategy adaptive_replanning --skills --multi-agent --dry-run
+# 核对预算及当前指纹后，由使用者明确授权；不能把占位符直接当授权
+coding-demo --task-dir evaluation/dev_tasks/pricing_tax --strategy adaptive_replanning --skills --multi-agent --execute --authorize-model-use <本次预检指纹> --output runs/demo
+# 同一任务/模型/功能/代码/镜像的检查点恢复，再次提供相同配置和明确授权
+coding-demo --task-dir evaluation/dev_tasks/pricing_tax --strategy adaptive_replanning --skills --multi-agent --execute --authorize-model-use <本次预检指纹> --output runs/demo --resume
 ```
 
-真实调用仍须有效模型配置与费用授权。记忆检索默认关闭；纠错尝试可保存在本次运行的 `memory.jsonl`（经验记录），不自动读取其他任务。最近/相关性策略只选择经验附加文本，保留官方会话摘要；前后词元默认明确标估算，关键证据超额则失败，不声称压缩了完整会话。
+`coding-demo`（演示命令）可覆盖公开Bug描述，选择四种策略，显示计划、可见工具反馈、候选差异、测试结果和预算。默认使用本地JSONL，不启用外部跟踪；显式 `--langsmith` 才允许向LangSmith（跟踪服务）发送代码与轨迹，新增该选项会改变恢复身份。界面不展示或声称获得模型隐藏思维链。
 
-`max_attempts`（最大尝试）、`max_reflections`（最大反思）、`max_replans`（最大重规划）、`max_step_retries`（最大临时重试）及剩余预算阈值均在配置中。规则阈值未经性能实验验证；模型与工具、验证、反思、规划和可选分类共享全局预算。环境错误停止，真实工具超时关闭容器后不支持自动重建恢复。隐藏最终裁判是终点，不回流纠错或记忆。
+## 策略与算法流程
 
-文档：[Phase 3验收](docs/phase3_acceptance.md)、[源码学习与25道问答](docs/learning/phase3_reflection_replanning.md)。第三阶段为已保存基线；第四阶段评测说明见下文。
+```mermaid
+flowchart LR
+    P[结构化规划与DAG检查] --> X[授权步骤执行]
+    X --> V[静态与可见测试验证]
+    V -->|通过且有后续| X
+    V -->|全部完成| F[独立最终裁判]
+    V -->|失败且策略允许| C[基于证据分类]
+    C --> R[有界独立反思 / 局部修复 / 重试 / 重规划 / 终止]
+    R --> X
+```
 
-## 第四阶段：默认预检与正式评测授权
+- `react`：官方推理与行动循环；没有独立规划模块。
+- `plan_execute`：结构化子任务、DAG（有向无环图）验证、依赖执行；步骤失败停止。
+- `plan_reflection`：可见验证失败后触发独立反思调用，次数有限。
+- `adaptive_replanning`：按错误、重复签名、进展、依赖和剩余预算作可解释决策；规则阈值属于待实验验证的启发式。
+- 经验选择独立开关，最近/相关性两种策略；默认任务隔离，官方会话摘要保留。
+
+默认预算12次模型、24次工具/控制器操作、每次输出上限2048词元、300秒；规划、反思、子智能体和额外模型调用共享预算。实际用量缺失不补零，词元在响应后核对可能单次超额，不能当费用硬上限。
+
+## 第五阶段运行控制
+
+| 模块 | 行为与边界 |
+| --- | --- |
+| `sandbox/manager.py` | 独立任务/终局租约、1–8进程内并发槽、生命周期与显式状态/OOM（内存耗尽）监控；清理未确认继续占槽 |
+| `sandbox/backend.py` | 实现官方受限沙箱协议；固定测试/语法命令；拒绝自由命令、上传、删除和全量覆写，不宣称透明支持任意后端操作 |
+| `harness/skills.py` | 官方技能发现及渐进加载；四技能、依赖检查、有效步骤权限筛选、全量/按需片段估算 |
+| `harness/subagents.py` | 官方隔离委派；定位/修复/审查/测试角色，只有修复角色可用授权修改工具，委派串行 |
+| `harness/checkpoint.py` | 官方内存检查点语义加本地SQLite持久适配，保存全部通道与待提交写；不是官方SqliteSaver，也不接受不可信检查点导入 |
+| `harness/tools.py` | 参数/权限、请求绑定审批、读取有限重试、修改前后摘要、重复去重及不确定状态停止 |
+| `harness/session.py` | 图、源码快照、操作日志、预算共同恢复；旧所有者容器有界回收后重建，最终隐藏裁判不回流 |
+| `harness/observability.py` | 运行/步骤/工具关联与耗时；本地默认，外部服务显式选择 |
+
+新增功能不会自动在原CLI或冻结的评测矩阵中启用。关闭规划的消融使用明确联合替代，不能单独归因规划。恢复只支持当前同步本地运行，不能宣称任意进程外副作用恰好一次；子智能体内部会话不单独恢复。累计活动时间排除控制器停机时间，容器命令有明确超时；通用工具处理函数不能靠线程取消实现硬抢占。
+
+## 实验、消融与真实证据
+
+40项本地任务按家族划分为开发/独立测试各20项，覆盖8类错误；新增任务的真实容器契约仍待验收。A–E（五种策略组合）每任务重复3次，开发和测试矩阵各300样本；开发消融360样本。失败、超时、预算耗尽和环境故障均保留在全任务分母，同时报告预定义有效环境样本及缺失覆盖。
+
+**没有真实模型对照或消融结果，因此不能声称任何模块提高成功率或节省成本。** 第四阶段389项工程测试通过是历史测试记录，不是修复率。SWE-bench（软件修复基准）只冻结真实5例调试与20例正式子集元信息；无官方成绩，不冒充完整基准。官方默认容器权限与本项目约束冲突，安全适配仍需真实环境验证，见[环境说明](docs/swebench_setup.md)。
+
+[第五阶段验收](docs/phase5_acceptance.md)保存当前真实命令、通过/跳过/失败和阻塞。[第四阶段实验报告](docs/experiments/experiment_report.md)及历史验收文件保持原样，新增工程效果须重新评测，不能补进历史数字。
+
+失败案例包括：无Docker时拒绝宿主回退；模型中断时在途词元标未知；源码与日志不一致时拒绝盲重试；清理失败保留主错误且不提交成功完成标记；只读步骤试图委派写入被拒绝。工程故障注入中的模拟通过不等于真实容器或模型效果。
+
+## 安全、许可与局限
+
+容器无网络、无宿主挂载或Docker Socket（容器引擎套接字）、非管理员、只读根文件系统、移除能力，并限制CPU（处理器）、内存、进程数、输入输出和执行时间。源码白名单与只读测试分离；最终裁判在新环境只注入候选源码和隐藏测试，Agent不能提前读取。技能正文与目标仓库文本不授予权限。
+
+普通Docker仍共享宿主内核，不是绝对安全的强对抗执行环境。候选Python与裁判同进程，仍有解释器/测试作弊风险。官方镜像可能残留隐藏材料，需独立审计；当前官方子集、ARM（处理器架构）兼容性、真实资源耗尽及真实模型恢复均未完成验收。
+
+项目使用MIT（开放源码许可证），依赖包含不同许可证，不能整体称为全部MIT；SWE数据与目标仓库再分发条件仍需核查。[许可清单](docs/licenses.md)记录本地依赖元数据及未核实项。运行文件默认在忽略的 `runs/`，检查点与轨迹不得随意发布。`python scripts/audit_repository.py` 仅作本地模式检查，不能代替人工敏感数据审阅。
+
+## 测试、学习与职业材料
 
 ```bash
-python -m evaluation.benchmark --config configs/local_comparison_dev.json --output runs/eval-preflight --dry-run --probe-environment
-python -m evaluation.swebench_adapter --preflight
+python -m pytest -q -ra
+ruff check .
+ruff format --check .
+mypy agents algorithms configs memory sandbox evaluation harness
+python -m pip check
 ```
 
-默认预检不调用模型，不自动构建或拉取镜像。40项本地任务按家族分为20项开发和20项独立测试；`local_comparison_dev.json` / `local_comparison_test.json` 各预注册A–E、每策略3次，即300个任务执行样本；`local_ablation_dev.json` 为360个样本。不要用独立测试集反复调整策略。
+源码导读为 [01总览](docs/learning/01_project_overview.md) 至 [15面试准备](docs/learning/15_interview_preparation.md)，涵盖框架、循环、规划、反思、重规划、记忆、沙箱、技能、多智能体、恢复、工具、评测与消融；每课结合真实源码和至少15道问答。[120道面试题](docs/career/interview_questions.md)、[简历亮点](docs/career/resume.md)、[1/3/5分钟介绍](docs/career/project_intro.md)明确区分自研、框架复用及辅助开发。
 
-当前示例型号为待配置占位，单价和输入长度假设缺失，不能据此启动付费实验。先填写实际模型/快照、累计词元目标、单价假设，准备固定镜像，再重新预检核对指纹；只有明确获授权后才可使用 `--execute --authorize-paid-run <当前指纹>`。费用估计不是硬上限或真实账单。相同实验再次执行只跳过完整已完成样本，不能称为Agent内部状态恢复。
-
-实际输出为 `results.jsonl`（逐样本）、`metrics.csv`（指标）、`experiment_config.json`（冻结配置）、`failure_analysis.json`（归因）、`trajectory/`、`patches/`、`report.md` 与 `charts/`（图表）；无正式结果时不伪造数据或补丁。失败、超时、预算和环境问题留在全任务分母，同时报告预定义有效环境样本；原始用量、费用缺失保留缺失。
-
-SWE-bench（软件修复基准）接入见[官方环境与安全说明](docs/swebench_setup.md)：已冻结真实5例调试和20例正式子集元信息，采用指定初始提交、合法Git补丁及官方终局判定，不能冒充完整基准成绩。当前Docker、官方依赖与镜像审计未完成，不能宣称完成真实环境调试或ARM（处理器架构）兼容验证；默认阻止有SYS_ADMIN（系统管理能力）冲突的官方容器路径。
-
-文档：[Phase 4验收](docs/phase4_acceptance.md)、[评测学习文档与20道问答](docs/learning/phase4_evaluation.md)、[实验报告](docs/experiments/experiment_report.md)。本阶段停止等待审查及正式实验授权，不进入 Phase 5。
+下一步是最终审查、补齐真实环境与明确费用方案后的实验验收。Phase 6（智能体强化学习与后训练）属于可选未来方向，本次没有启动。

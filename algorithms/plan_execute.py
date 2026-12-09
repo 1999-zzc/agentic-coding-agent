@@ -279,7 +279,7 @@ class PlanExecuteStrategy:
             {"executor": "executor", "final_verification": "final_verification", "end": END},
         )
         graph.add_edge("final_verification", END)
-        return graph.compile()
+        return graph.compile(checkpointer=ctx.checkpointer)
 
     def run(self, ctx: StrategyContext) -> RunResult:
         initial: AgentState = {
@@ -296,7 +296,15 @@ class PlanExecuteStrategy:
         }
         graph = self.build_graph(ctx)
         state = graph.invoke(
-            initial, config={"recursion_limit": 8 * ctx.settings.max_plan_steps + 8}
+            None if ctx.resume else initial,
+            config={
+                "recursion_limit": 8 * ctx.settings.max_plan_steps + 8,
+                **(
+                    {"configurable": {"thread_id": ctx.thread_id}}
+                    if ctx.checkpointer is not None
+                    else {}
+                ),
+            },
         )
         return RunResult(
             task_id=ctx.task.task_id,

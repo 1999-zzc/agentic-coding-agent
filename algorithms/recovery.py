@@ -605,9 +605,16 @@ class RecoveryStrategy:
             "step_files": {},
             "error": None,
         }
-        state = graph.compile().invoke(
-            initial,
-            config={"recursion_limit": 12 * (settings.max_attempts + settings.max_replans) + 20},
+        state = graph.compile(checkpointer=ctx.checkpointer).invoke(
+            None if ctx.resume else initial,
+            config={
+                "recursion_limit": 12 * (settings.max_attempts + settings.max_replans) + 20,
+                **(
+                    {"configurable": {"thread_id": ctx.thread_id}}
+                    if ctx.checkpointer is not None
+                    else {}
+                ),
+            },
         )
         return RunResult(
             task_id=ctx.task.task_id,

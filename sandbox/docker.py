@@ -131,9 +131,18 @@ def evaluation_labels() -> list[str]:
     return ["--label", "org.agentic-coding-agent.eval-job=" + label]
 
 
+def harness_labels(owner: str | None) -> list[str]:
+    if owner is None:
+        return []
+    if not re.fullmatch(r"[0-9a-f]{32}", owner):
+        raise SandboxError("非法运行控制容器所有者标识")
+    return ["--label", "org.agentic-coding-agent.harness-owner=" + owner]
+
+
 class DockerSandbox:
     def __init__(self, settings: Settings, *, isolated_tests: bool = False) -> None:
         self.settings = settings
+        self.harness_owner: str | None = None
         self.isolated_tests = isolated_tests
         self._source_paths: list[str] | None = None
         self._visible_paths: list[str] = []
@@ -166,6 +175,7 @@ class DockerSandbox:
                     "run",
                     "--detach",
                     *evaluation_labels(),
+                    *harness_labels(self.harness_owner),
                     "--rm",
                     "--pull=never",
                     "--name",

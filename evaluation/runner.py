@@ -58,7 +58,15 @@ def prepare_plan(config: ExperimentConfig) -> dict[str, Any]:
     code_root = Path(__file__).resolve().parents[1]
     sources = {
         str(path.relative_to(code_root)): fingerprint(path.read_text())
-        for folder in ("agents", "algorithms", "memory", "sandbox", "evaluation", "configs")
+        for folder in (
+            "agents",
+            "algorithms",
+            "memory",
+            "sandbox",
+            "evaluation",
+            "configs",
+            "harness",
+        )
         for path in (code_root / folder).rglob("*.py")
     }
     image_digests = {}

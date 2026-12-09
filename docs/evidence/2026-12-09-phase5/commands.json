@@ -1,0 +1,170 @@
+{
+  "pytest": {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-ra",
+      "--tb=short"
+    ],
+    "exit_code": 0
+  },
+  "baseline_regression": {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "pytest",
+      "tests/test_ablation_phase4.py",
+      "tests/test_adaptive_policy_phase3.py",
+      "tests/test_agent.py",
+      "tests/test_budget_phase2.py",
+      "tests/test_catalog_phase4.py",
+      "tests/test_classifier_phase3.py",
+      "tests/test_config_trace.py",
+      "tests/test_context_phase3.py",
+      "tests/test_contracts_phase2.py",
+      "tests/test_docker_integration.py",
+      "tests/test_judge_phase2.py",
+      "tests/test_local_benchmark_docker.py",
+      "tests/test_memory_phase3.py",
+      "tests/test_metrics_phase4.py",
+      "tests/test_multifile_docker.py",
+      "tests/test_planning_phase2.py",
+      "tests/test_recovery_phase3.py",
+      "tests/test_reflection_phase3.py",
+      "tests/test_report_phase4.py",
+      "tests/test_runner.py",
+      "tests/test_runner_phase4.py",
+      "tests/test_runtime_phase2.py",
+      "tests/test_sandbox.py",
+      "tests/test_subprocess.py",
+      "tests/test_swebench_phase4.py",
+      "tests/test_tasks_phase2.py",
+      "tests/test_verifier_phase3.py",
+      "-q",
+      "--tb=short"
+    ],
+    "exit_code": 0
+  },
+  "ruff": {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/ruff",
+      "check",
+      "."
+    ],
+    "exit_code": 0
+  },
+  "format": {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/ruff",
+      "format",
+      "--check",
+      "."
+    ],
+    "exit_code": 0
+  },
+  "mypy": {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/mypy",
+      "agents",
+      "algorithms",
+      "configs",
+      "memory",
+      "sandbox",
+      "evaluation",
+      "harness"
+    ],
+    "exit_code": 0
+  },
+  "pip_check": {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "exit_code": 0
+  },
+  "demo_help": {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "harness.cli",
+      "--help"
+    ],
+    "exit_code": 0
+  },
+  "demo_preflight": {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "harness.cli",
+      "--dry-run",
+      "--skills",
+      "--multi-agent"
+    ],
+    "exit_code": 0
+  },
+  "demo_no_authorization": {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "harness.cli",
+      "--execute"
+    ],
+    "exit_code": 2
+  },
+  "secret_audit": {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "scripts/audit_repository.py"
+    ],
+    "exit_code": 0
+  },
+  "docker_info": {
+    "command": [
+      "docker",
+      "info"
+    ],
+    "exit_code": null,
+    "blocked": "FileNotFoundError",
+    "reason": "[Errno 2] No such file or directory: 'docker'"
+  },
+  "docker_build": {
+    "command": [
+      "docker",
+      "build",
+      "-f",
+      "sandbox/Dockerfile",
+      "-t",
+      "coding-agent-sandbox:phase1",
+      "."
+    ],
+    "exit_code": null,
+    "blocked": "FileNotFoundError",
+    "reason": "[Errno 2] No such file or directory: 'docker'"
+  },
+  "docker_integration": {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-m",
+      "docker",
+      "-q",
+      "--tb=short"
+    ],
+    "exit_code": 1
+  },
+  "swe_preflight": {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "evaluation.swebench_adapter",
+      "--preflight"
+    ],
+    "exit_code": 0
+  },
+  "final_scope_note": "最终全量485通过、44跳过；Docker日志保留先前实际44失败、484未选择的原始范围，不伪装重跑。"
+}

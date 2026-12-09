@@ -1,0 +1,29 @@
+Phase 5 沙箱审查历史中间失败（不是最终验收结果）
+日期：2026-12-09
+
+本文件只摘录实际观察到的命令、摘要和错误，不伪装成完整原始标准输出。
+实际命令（工作目录 /private/tmp/agentic-phase5-20261209）：
+/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python -m pytest tests/test_harness_sandbox.py tests/test_sandbox.py tests/test_subprocess.py -q
+
+第一次运行：2 failed, 56 passed, 1 skipped, 17 warnings in 5.64s。
+失败测试：
+- test_backend_official_protocol_read_edit_and_async_share_boundary
+- test_backend_denies_permissions_upload_delete_and_timeout_changes
+
+第一项实际错误摘录：
+assert backend.read("/workspace/app.py").file_data["content"] == "x = 1\\n"
+TypeError: 'NoneType' object is not subscriptable
+
+第二项实际观察：download_files 的成功标记为 [False, False]，预期 [True, False]。
+
+随后实际诊断：直接打印 backend.read("/workspace/app.py") 返回：
+ReadResult(error='ReadResult window must satisfy 1 <= start_line <= end_line, got start_line=0, end_line=1', file_data=None, total_lines=None, start_line=None, end_line=None, next_offset=None, no_lines_requested=False)
+
+原因与修复：读取实际安装 Deep Agents 0.7.41 的 ReadResult.__post_init__，确认输入 offset 使用零基，返回的 start_line/end_line 使用一基；空窗口及不请求行窗口不能携带无效分页元数据。按官方真实契约修复，并新增分页边界测试。
+
+修复并新增3项用例后，同一专项命令结果：
+61 passed, 1 skipped, 17 warnings in 5.47s。
+跳过项：需要显式真实 Docker 沙箱验收。
+
+ruff check/format 三个新文件通过；mypy 两个新模块通过。
+本记录不是实际 Docker 验收、真实模型结果、性能实验或官方基准成绩。

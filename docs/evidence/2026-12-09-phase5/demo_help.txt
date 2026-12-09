@@ -1,0 +1,28 @@
+usage: python -m harness.cli [-h] [--config CONFIG] [--task-dir TASK_DIR]
+                             [--bug BUG]
+                             [--strategy {react,plan_execute,plan_reflection,adaptive_replanning}]
+                             [--output OUTPUT] [--resume] [--skills]
+                             [--skill-mode {on_demand,full}] [--multi-agent]
+                             [--langsmith] [--approve CALL_ID=DIGEST]
+                             [--dry-run] [--execute]
+                             [--authorize-model-use AUTHORIZE_MODEL_USE]
+
+可恢复编码助手；默认不调用模型
+
+options:
+  -h, --help            show this help message and exit
+  --config CONFIG
+  --task-dir TASK_DIR
+  --bug BUG             覆盖公开Bug描述，不改变测试或初始源码
+  --strategy {react,plan_execute,plan_reflection,adaptive_replanning}
+  --output OUTPUT
+  --resume
+  --skills
+  --skill-mode {on_demand,full}
+  --multi-agent
+  --langsmith           显式允许第三方跟踪代码与轨迹
+  --approve CALL_ID=DIGEST
+  --dry-run
+  --execute
+  --authorize-model-use AUTHORIZE_MODEL_USE
+                        预检显示的授权指纹；仅表示单次演示费用授权

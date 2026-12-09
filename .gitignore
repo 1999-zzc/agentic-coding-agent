@@ -8,3 +8,9 @@ __pycache__/
 runs/
 .env
 .DS_Store
+
+# 本地检查点可能包含代码与轨迹，不进入版本库
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm

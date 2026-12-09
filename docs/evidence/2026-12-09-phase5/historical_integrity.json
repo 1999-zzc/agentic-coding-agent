@@ -1,0 +1,19 @@
+{
+  "base_commit": "0a173f3",
+  "paths_unchanged": [
+    "docs/phase1_acceptance.md",
+    "docs/phase2_acceptance.md",
+    "docs/phase3_acceptance.md",
+    "docs/phase4_acceptance.md",
+    "docs/experiments",
+    "evaluation/dev_tasks",
+    "evaluation/local_tasks",
+    "evaluation/tasks",
+    "docs/evidence/2026-11-24",
+    "docs/evidence/2026-12-09-phase2",
+    "docs/evidence/2026-12-09-phase3",
+    "docs/evidence/2026-12-09-phase4"
+  ],
+  "git_diff_exit_code": 0,
+  "new_features_not_historical_algorithm_results": true
+}

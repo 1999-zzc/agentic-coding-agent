@@ -1,0 +1,62 @@
+{
+  "kind": "estimated_skill_fragments_only",
+  "provider_requests": 0,
+  "method": "ceil(UTF8字节/4)，排除系统包装、工具历史与其他会话",
+  "query": "review",
+  "events": {
+    "full": [
+      {
+        "kind": "skills_selected",
+        "mode": "full",
+        "selected": [
+          "bug-localization",
+          "test-generation",
+          "regression-analysis",
+          "code-review"
+        ],
+        "count_kind": "estimated_utf8_bytes_div4_skill_fragment_only",
+        "all_authorized_body_tokens_estimate": 685,
+        "context_tokens_before_estimate": 0,
+        "context_tokens_after_estimate": 761,
+        "context_scope": "unique_skill_fragments_excluding_tool_history_and_system_wrapper",
+        "document_sha256": {
+          "bug-localization": "259346ade3367f277c447cc7104a3b02caf17287be1e0c45c38d3e621e3513a6",
+          "test-generation": "a20914a9ee5cb9887fd7d42e684864d0e4c06e410d7b128d2e9b4badbaff2772",
+          "regression-analysis": "5a797f1e8f85295e696e8c39da81f10ff0f7862524402a31b682ee806303d460",
+          "code-review": "6664f1a41337e710bf47156ee1ee07ea9731951126fdba1754b4dfbb821a6ab5"
+        }
+      }
+    ],
+    "on_demand": [
+      {
+        "kind": "skills_selected",
+        "mode": "on_demand",
+        "selected": [
+          "bug-localization",
+          "code-review"
+        ],
+        "count_kind": "estimated_utf8_bytes_div4_skill_fragment_only",
+        "all_authorized_body_tokens_estimate": 685,
+        "context_tokens_before_estimate": 0,
+        "context_tokens_after_estimate": 37,
+        "context_scope": "unique_skill_fragments_excluding_tool_history_and_system_wrapper",
+        "document_sha256": {
+          "bug-localization": "259346ade3367f277c447cc7104a3b02caf17287be1e0c45c38d3e621e3513a6",
+          "code-review": "6664f1a41337e710bf47156ee1ee07ea9731951126fdba1754b4dfbb821a6ab5"
+        }
+      },
+      {
+        "kind": "skill_loaded",
+        "skill": "code-review",
+        "dependencies": [
+          "bug-localization"
+        ],
+        "context_tokens_before_estimate": 37,
+        "context_tokens_after_estimate": 371,
+        "returned_fragment_tokens_estimate": 334,
+        "count_kind": "estimated_utf8_bytes_div4_skill_fragment_only",
+        "context_scope": "unique_skill_fragments_excluding_tool_history_and_system_wrapper"
+      }
+    ]
+  }
+}

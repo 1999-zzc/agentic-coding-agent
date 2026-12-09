@@ -1,0 +1,21 @@
+{
+  "mode": "dry_run",
+  "task_id": "off_by_one",
+  "strategy": "react",
+  "harness": {
+    "skills": true,
+    "skill_mode": "on_demand",
+    "multi_agent": true,
+    "max_sandboxes": 1,
+    "console": true,
+    "external_tracing": false
+  },
+  "model_calls_limit": 12,
+  "tool_calls_limit": 24,
+  "configured_output_tokens_limit": 24576,
+  "total_tokens_target": null,
+  "cost_usd_estimate": null,
+  "cost_missing_reason": "未提供供应商价格与输入长度；不是费用硬上限",
+  "authorization_fingerprint": "7b8c8516783e97f9802f7c053e263aea3bb4bd673b8bb06eb132e9074a973e5c",
+  "provider_requests": 0
+}
