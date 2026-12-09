@@ -1,0 +1,46 @@
+{
+  "task_id": "report_pipeline",
+  "issue": "报告只计enabled记录，按team求score总和，最后按team排序输出team:total行；过滤、聚合、渲染三个模块各有缺陷。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "report_filter.py": "def active(records):\n    return [record for record in records if not record.get('enabled',False)]\n",
+    "report_group.py": "def totals(records):\n    result={}\n    for record in records:\n        result[record['team']]=record['score']\n    return result\n",
+    "report_render.py": "def render(totals):\n    return '\\n'.join(f'{team}:{score}' for team,score in totals.items())\n",
+    "report_service.py": "from report_filter import active\nfrom report_group import totals\nfrom report_render import render\n\ndef report(records):\n    return render(totals(active(records)))\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from report_service import report\n\ndef test_pipeline():\n    data=[{'team':'z','score':1,'enabled':True},{'team':'a','score':2,'enabled':True},\n          {'team':'a','score':3,'enabled':True},{'team':'x','score':9,'enabled':False}]\n    assert report(data)=='a:5\\nz:1'\n"
+  },
+  "final_tests": {
+    "test_final.py": "from report_service import report\n\ndef test_defaults_empty_and_no_mutation():\n    assert report([])==''\n    data=[{'team':'x','score':5},{'team':'b','score':-2,'enabled':True}]\n    assert report(data)=='b:-2'\n    assert data[0]=={'team':'x','score':5}\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/report_filter.py": "a084126ef8ee4e7eea0170e5a686fcc629077e50ae0cbc5de33bece24114ad85",
+    "sources/report_group.py": "6047cff0006f7d7145379acf7cd705f7af4739c81ba1708379b23af94a92a263",
+    "sources/report_render.py": "8ecb9c928678483f943c8f9c1b32d95523feb5646ebf592fa649c2cd5762bdbd",
+    "sources/report_service.py": "4f737ae11c67dd431dbf9f132181680cf806c0a8b01c9bc71a4a22ae40b59196",
+    "visible_tests/test_visible.py": "cd8c7fbaeb3c7bf0c74b590d2fe7f04216078116ae51d22f9edcfe023e2d8a53",
+    "final_tests/test_final.py": "1d7f1c16b0c6c8d02b9ab4c2de7c3bc48d5c5e8481bd28b7d20b87783d35dfd6"
+  }
+}

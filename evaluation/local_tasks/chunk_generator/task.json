@@ -1,0 +1,40 @@
+{
+  "task_id": "chunk_generator",
+  "issue": "chunks按正整数size切片，保留最后不足一块的数据；不得跳过元素，不能修改输入。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "chunking.py": "def chunks(values, size):\n    if not isinstance(size,int) or isinstance(size,bool) or size <= 0:\n        raise ValueError('positive size required')\n    for index in range(0,len(values),size+1):\n        yield values[index:index+size]\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from chunking import chunks\n\ndef test_no_gap():\n    assert list(chunks([0,1,2,3,4],2))==[[0,1],[2,3],[4]]\n"
+  },
+  "final_tests": {
+    "test_final.py": "import pytest\nfrom chunking import chunks\n\ndef test_edges_and_validation():\n    items=[1,2]\n    assert list(chunks(items,3))==[[1,2]]\n    assert list(chunks([],2))==[]\n    assert items==[1,2]\n    for size in [0,-1,True,1.2]:\n        with pytest.raises(ValueError): list(chunks(items,size))\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/chunking.py": "d4749815ea19bf40d4fad21bb41900b74562c1e4d6ae91066d94e0b77b3d8c06",
+    "visible_tests/test_visible.py": "81f197e97811595c0ba8adbdef5384eeb08713257dc418324552c9936ba76597",
+    "final_tests/test_final.py": "4f168f3d4ca3bfe989b8675d5d7b294fcf1ae5adf280bcc5c02ed5aeee39b8d9"
+  }
+}

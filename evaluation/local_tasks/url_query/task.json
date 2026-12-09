@@ -1,0 +1,40 @@
+{
+  "task_id": "url_query",
+  "issue": "encode_query以urlencode编码字典；列表值必须展开为重复键，空列表不产生参数。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "query.py": "from urllib.parse import urlencode\n\ndef encode_query(parameters):\n    return urlencode(parameters)\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from urllib.parse import parse_qs\nfrom query import encode_query\n\ndef test_sequence_values():\n    assert parse_qs(encode_query({'tag':['a','b'],'q':'x y'}))=={'tag':['a','b'],'q':['x y']}\n"
+  },
+  "final_tests": {
+    "test_final.py": "from urllib.parse import parse_qs\nfrom query import encode_query\n\ndef test_empty_and_unicode():\n    assert encode_query({})==''\n    assert parse_qs(encode_query({'tag':[],'name':'中'}))=={'name':['中']}\n    assert parse_qs(encode_query({'zero':0}))=={'zero':['0']}\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/query.py": "426b41d43b00c2f0899c7774ad112db42840112712e22a75602372c35ff226eb",
+    "visible_tests/test_visible.py": "974989c34dd82ac000c090e83f9d1a4189de3a1174c524ddf36fbb906edd78b5",
+    "final_tests/test_final.py": "a41855446f40955d600ccb2c729719969727073363524b053a44028ce7ffc2b5"
+  }
+}

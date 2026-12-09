@@ -1,0 +1,40 @@
+{
+  "task_id": "exception_chain",
+  "issue": "parse_count将数字文本转为非负整数；无效文本抛DomainError且显式保留ValueError为__cause__，负数也抛DomainError。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "counts.py": "class DomainError(ValueError):\n    pass\n\ndef parse_count(text):\n    try:\n        value=int(text)\n    except ValueError:\n        raise DomainError('invalid count') from None\n    if value < 0:\n        raise DomainError('negative count')\n    return value\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "import pytest\nfrom counts import parse_count, DomainError\n\ndef test_cause():\n    with pytest.raises(DomainError) as error: parse_count('bad')\n    assert isinstance(error.value.__cause__,ValueError)\n"
+  },
+  "final_tests": {
+    "test_final.py": "import pytest\nfrom counts import parse_count, DomainError\n\ndef test_positive_zero_and_negative():\n    assert parse_count('0')==0\n    assert parse_count(' 12 ')==12\n    with pytest.raises(DomainError): parse_count('-1')\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/counts.py": "639fef0ef658c7e467ac4bb69a64c2f7d0844c87bafbe0d52c5a24b38a2a4956",
+    "visible_tests/test_visible.py": "11b740a8b4ef1004c204e786031e1b62a8993b54ed8c5a6a69a00c277f84edfe",
+    "final_tests/test_final.py": "1213d07ae617cdcdb2b0e491a1de8290191ae8fb36f55ae598b7bfb651421ed1"
+  }
+}

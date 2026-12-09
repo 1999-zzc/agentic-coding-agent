@@ -1,0 +1,16 @@
+{
+  "ready": false,
+  "blockers": [
+    "官方5.0.2创建SYS_ADMIN容器，与本项目隔离基线冲突；需独立隔离VM或安全流程适配验收",
+    "官方实例镜像的隐藏材料尚未在真实Docker中审计",
+    "未找到Docker命令，禁止宿主执行目标代码",
+    "未提供固定版本官方评测源码目录",
+    "未安装官方swebench依赖"
+  ],
+  "docker": null,
+  "official_commit": "490635b2e9e775dca1e1d6b40ce9dbcff91e780f",
+  "dataset_revision": "78f471bf655a3137b2e8a75af1501690ec009ec3",
+  "platform": "darwin",
+  "machine": "arm64",
+  "arm_note": "ARM为官方实验支持，实际兼容性须通过任务镜像构建验证"
+}

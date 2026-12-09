@@ -1,0 +1,40 @@
+{
+  "task_id": "utf8_length",
+  "issue": "fits_utf8按UTF8字节而非字符判断文本是否在limit字节以内；负limit抛ValueError。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "text_limits.py": "def fits_utf8(text, limit):\n    if limit < 0:\n        raise ValueError('negative limit')\n    return len(text) <= limit\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from text_limits import fits_utf8\n\ndef test_multibyte():\n    assert fits_utf8('中',2) is False\n"
+  },
+  "final_tests": {
+    "test_final.py": "import pytest\nfrom text_limits import fits_utf8\n\ndef test_exact_empty_and_emoji():\n    assert fits_utf8('中',3) is True\n    assert fits_utf8('',0) is True\n    assert fits_utf8('a',0) is False\n    assert fits_utf8('🙂',3) is False\n    with pytest.raises(ValueError): fits_utf8('x',-1)\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/text_limits.py": "6dab2f8f20cf1791f5266abe73dc5f90c65f328ad52ca1e7c241826d29b3bafb",
+    "visible_tests/test_visible.py": "9f45efa6ab38824dcb76e33bda49d7ea06e9ffcd488ca39e8e3c277984d65f47",
+    "final_tests/test_final.py": "e190fccb59acf1c553857994e0ae0b96b422a9dbe2f636365bba18af58bb7c49"
+  }
+}

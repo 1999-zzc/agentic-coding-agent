@@ -1,0 +1,40 @@
+{
+  "task_id": "context_cleanup",
+  "issue": "opened是contextmanager，进入记录open，退出无论成功或异常都记录close，不吞掉业务异常。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "lifecycle.py": "from contextlib import contextmanager\n\n@contextmanager\ndef opened(events):\n    events.append('open')\n    yield events\n    events.append('close')\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "import pytest\nfrom lifecycle import opened\n\ndef test_exception_cleanup():\n    events=[]\n    with pytest.raises(ValueError):\n        with opened(events): raise ValueError('body')\n    assert events==['open','close']\n"
+  },
+  "final_tests": {
+    "test_final.py": "from lifecycle import opened\n\ndef test_normal_and_separate():\n    a,b=[],[]\n    with opened(a) as handle:\n        assert handle is a\n        a.append('body')\n    with opened(b): pass\n    assert a==['open','body','close']\n    assert b==['open','close']\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/lifecycle.py": "0cd30ab180634735494490b96fd7c4f5766bf4e0f3ee67f1f8f0eb6f0735d620",
+    "visible_tests/test_visible.py": "e6607c9df423994ed2ed2431c5a219698cbca32ab2f872b1c4ad9061b6128b4d",
+    "final_tests/test_final.py": "372abf8e4d5225a086c008c61a04fd612964b26e7db2762387e91e5c85812b9f"
+  }
+}

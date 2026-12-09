@@ -1,0 +1,40 @@
+{
+  "task_id": "linked_cycle",
+  "issue": "has_cycle按节点身份检测单链表环；无环、空链应返回False，相同value不是环。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "linked.py": "class Node:\n    def __init__(self,value,next=None):\n        self.value=value\n        self.next=next\n\ndef has_cycle(head):\n    slow=fast=head\n    while fast is not None and fast.next is not None:\n        slow=slow.next\n        fast=fast.next.next\n        if slow.value == fast.value if fast is not None else False:\n            return True\n    return False\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from linked import Node, has_cycle\n\ndef test_equal_values_are_not_identity():\n    head=Node(1,Node(1,Node(1)))\n    assert has_cycle(head) is False\n"
+  },
+  "final_tests": {
+    "test_final.py": "from linked import Node, has_cycle\n\ndef test_cycles_and_empty():\n    assert has_cycle(None) is False\n    a=Node(1); a.next=a\n    assert has_cycle(a) is True\n    a,b,c=Node(1),Node(2),Node(3)\n    a.next=b; b.next=c; c.next=b\n    assert has_cycle(a) is True\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/linked.py": "a3069ddad14610e8fdd458afb38ac3c2fe9e571d35b5020d45eb06ccb2b32c4b",
+    "visible_tests/test_visible.py": "df02d0539e40700f1bcd25aa79327bea4777d7128acd6a33c3cf4a7319bf4502",
+    "final_tests/test_final.py": "be2f21227064c5078bd1b89d22c02f092e252d1fb0336e6bd298e098f2df36a1"
+  }
+}

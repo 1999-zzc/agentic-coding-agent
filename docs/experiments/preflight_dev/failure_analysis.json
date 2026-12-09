@@ -1,0 +1,5 @@
+{
+  "failure_denominator": "全部未确认解决的任务记录，环境故障也保留；缺失原因单列unknown",
+  "groups": {},
+  "environment_faults": []
+}

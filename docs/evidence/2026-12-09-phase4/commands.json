@@ -1,0 +1,128 @@
+{
+  "pytest": {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-ra"
+    ],
+    "exit_code": 0
+  },
+  "ruff": {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/ruff",
+      "check",
+      "."
+    ],
+    "exit_code": 0
+  },
+  "format": {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/ruff",
+      "format",
+      "--check",
+      "."
+    ],
+    "exit_code": 0
+  },
+  "mypy": {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/mypy",
+      "agents",
+      "algorithms",
+      "configs",
+      "memory",
+      "sandbox",
+      "evaluation"
+    ],
+    "exit_code": 0
+  },
+  "pip_check": {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "exit_code": 0
+  },
+  "help": {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "evaluation.benchmark",
+      "--help"
+    ],
+    "exit_code": 0
+  },
+  "docker_info": {
+    "command": [
+      "docker",
+      "info"
+    ],
+    "exit_code": null,
+    "blocked": "FileNotFoundError",
+    "reason": "[Errno 2] No such file or directory: 'docker'"
+  },
+  "docker_build": {
+    "command": [
+      "docker",
+      "build",
+      "-f",
+      "sandbox/Dockerfile",
+      "-t",
+      "coding-agent-sandbox:phase1",
+      "."
+    ],
+    "exit_code": null,
+    "blocked": "FileNotFoundError",
+    "reason": "[Errno 2] No such file or directory: 'docker'"
+  },
+  "docker_integration": {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-m",
+      "docker",
+      "-q",
+      "--tb=short"
+    ],
+    "exit_code": 1
+  },
+  "swe_preflight": {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "evaluation.swebench_adapter",
+      "--preflight"
+    ],
+    "exit_code": 0
+  },
+  "dry_run": {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "evaluation.benchmark",
+      "--config",
+      "configs/local_comparison_dev.json",
+      "--output",
+      "docs/experiments/preflight_dev",
+      "--dry-run",
+      "--probe-environment"
+    ],
+    "exit_code": 0
+  },
+  "review_regression_failure": {
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-ra"
+    ],
+    "exit_code": 1,
+    "note": "新增回归用例揭示超时主错误被工作进程退出信息覆盖；已修复并重跑，最终结果见pytest.txt。"
+  }
+}

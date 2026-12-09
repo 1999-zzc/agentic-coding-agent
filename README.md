@@ -1,8 +1,8 @@
 # 基于 Deep Agents 的长程任务规划与自我纠错 Coding Agent
 
-用于2027年春招的开源算法项目。当前已实现 Phase 3（第三阶段）的可见反馈验证、独立反思、自适应重规划和经验选择，同时保留 ReAct（推理与行动）及 Plan-and-Execute（规划后执行）基线。两者共用任务、模型、受限工具、全局预算及新容器最终裁判。
+用于2027年春招的开源算法项目。当前新增 Phase 4（第四阶段）可复现评测平台，保留前阶段的四种算法与独立记忆开关。平台实现不等于已完成正式对照实验或获得官方基准成绩。各策略共用任务、模型、受限工具、全局预算及新容器最终裁判。
 
-**开发进度：** Phase 1 的基础循环及超时/清理修复已保存历史版本；Phase 2 代码和离线工程验收已完成，真实 Docker（容器引擎）与真实模型端到端验收仍受环境阻塞。Phase 3 已完成离线工程实现与验收，真实容器/模型效果尚未验收；未宣称任意语义验证或算法提升，Phase 4 尚未启动。
+**开发进度：** Phase 1 的基础循环及超时/清理修复已保存历史版本；Phase 2 代码和离线工程验收已完成，真实 Docker（容器引擎）与真实模型端到端验收仍受环境阻塞。Phase 3 已完成离线工程实现与验收，真实容器/模型效果尚未验收；未宣称任意语义验证或算法提升，Phase 4平台已实现离线工程能力；正式模型对照、消融与官方子集实验仍待环境、配置及费用授权，Phase 5尚未启动。
 
 ## macOS 开发配置
 
@@ -90,4 +90,21 @@ coding-agent --strategy plan_execute --no-memory --output runs/baseline
 
 `max_attempts`（最大尝试）、`max_reflections`（最大反思）、`max_replans`（最大重规划）、`max_step_retries`（最大临时重试）及剩余预算阈值均在配置中。规则阈值未经性能实验验证；模型与工具、验证、反思、规划和可选分类共享全局预算。环境错误停止，真实工具超时关闭容器后不支持自动重建恢复。隐藏最终裁判是终点，不回流纠错或记忆。
 
-文档：[Phase 3验收](docs/phase3_acceptance.md)、[源码学习与25道问答](docs/learning/phase3_reflection_replanning.md)。本阶段结束后等待审查，不进入 Phase 4。
+文档：[Phase 3验收](docs/phase3_acceptance.md)、[源码学习与25道问答](docs/learning/phase3_reflection_replanning.md)。第三阶段为已保存基线；第四阶段评测说明见下文。
+
+## 第四阶段：默认预检与正式评测授权
+
+```bash
+python -m evaluation.benchmark --config configs/local_comparison_dev.json --output runs/eval-preflight --dry-run --probe-environment
+python -m evaluation.swebench_adapter --preflight
+```
+
+默认预检不调用模型，不自动构建或拉取镜像。40项本地任务按家族分为20项开发和20项独立测试；`local_comparison_dev.json` / `local_comparison_test.json` 各预注册A–E、每策略3次，即300个任务执行样本；`local_ablation_dev.json` 为360个样本。不要用独立测试集反复调整策略。
+
+当前示例型号为待配置占位，单价和输入长度假设缺失，不能据此启动付费实验。先填写实际模型/快照、累计词元目标、单价假设，准备固定镜像，再重新预检核对指纹；只有明确获授权后才可使用 `--execute --authorize-paid-run <当前指纹>`。费用估计不是硬上限或真实账单。相同实验再次执行只跳过完整已完成样本，不能称为Agent内部状态恢复。
+
+实际输出为 `results.jsonl`（逐样本）、`metrics.csv`（指标）、`experiment_config.json`（冻结配置）、`failure_analysis.json`（归因）、`trajectory/`、`patches/`、`report.md` 与 `charts/`（图表）；无正式结果时不伪造数据或补丁。失败、超时、预算和环境问题留在全任务分母，同时报告预定义有效环境样本；原始用量、费用缺失保留缺失。
+
+SWE-bench（软件修复基准）接入见[官方环境与安全说明](docs/swebench_setup.md)：已冻结真实5例调试和20例正式子集元信息，采用指定初始提交、合法Git补丁及官方终局判定，不能冒充完整基准成绩。当前Docker、官方依赖与镜像审计未完成，不能宣称完成真实环境调试或ARM（处理器架构）兼容验证；默认阻止有SYS_ADMIN（系统管理能力）冲突的官方容器路径。
+
+文档：[Phase 4验收](docs/phase4_acceptance.md)、[评测学习文档与20道问答](docs/learning/phase4_evaluation.md)、[实验报告](docs/experiments/experiment_report.md)。本阶段停止等待审查及正式实验授权，不进入 Phase 5。

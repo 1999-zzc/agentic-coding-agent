@@ -1,0 +1,14 @@
+{
+  "fingerprint": "e0b3e6ba45d788b3f05e6dedf069264c7b37590b2c8eff1a4f7745bdd2c36016",
+  "task_count": 20,
+  "job_count": 300,
+  "model_calls_limit": 3600,
+  "tool_calls_limit": 7200,
+  "output_tokens_limit": 7372800,
+  "total_tokens_target": null,
+  "input_tokens_per_call_assumption": null,
+  "cost_usd_scenario_estimate": null,
+  "cost_is_hard_cap": false,
+  "missing_cost_reason": "需要用户提供型号对应单价及输入词元估计"
+}
+仅预检；正式付费评测尚未获授权，不调用模型。

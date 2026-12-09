@@ -1,0 +1,40 @@
+{
+  "task_id": "partition_stable",
+  "issue": "partition按传入谓词分为匹配与不匹配两组；保持原顺序，不修改输入。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "partitioning.py": "def partition(values, predicate):\n    yes, no = [], []\n    for value in values:\n        if predicate(value):\n            yes.insert(0, value)\n        else:\n            no.append(value)\n    return yes, no\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from partitioning import partition\n\ndef test_stable():\n    assert partition([1,2,3,4],lambda n:n%2==0)==([2,4],[1,3])\n"
+  },
+  "final_tests": {
+    "test_final.py": "from partitioning import partition\n\ndef test_duplicates_and_empty():\n    values=[2,2,1,0]\n    assert partition(values,lambda x:x>0)==([2,2,1],[0])\n    assert values==[2,2,1,0]\n    assert partition([],bool)==([],[])\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/partitioning.py": "1e392f3de5deb9aa919d84822791587842cf4da5798f2dc2956506134f25a465",
+    "visible_tests/test_visible.py": "92da1c194f8ce251c23877ef359f92d9a6a6609c100e0f06bf88fafedbacfa15",
+    "final_tests/test_final.py": "a4dde3bed3a122eb6f99f8a931f24792619566aa5142b52644f60c656848286d"
+  }
+}

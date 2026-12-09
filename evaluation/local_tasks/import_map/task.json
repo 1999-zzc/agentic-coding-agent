@@ -1,0 +1,42 @@
+{
+  "task_id": "import_map",
+  "issue": "模块注册表应按提供名称映射handler；reject重复名称及空白名称，names返回排序副本，不改变注册顺序。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "module_names.py": "def validate_name(name):\n    if not isinstance(name,str) or not name.strip():\n        raise ValueError('name required')\n",
+    "registry.py": "from module_names import validate_name\n\nclass Registry:\n    def __init__(self):\n        self.handlers={}\n    def add(self,name,handler):\n        validate_name(name)\n        self.handlers[name]=handler\n    def names(self):\n        return list(self.handlers)\n    def get(self,name):\n        return self.handlers[name]\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "import pytest\nfrom registry import Registry\n\ndef test_duplicate_and_order():\n    r=Registry(); r.add('z',1); r.add('a',2)\n    assert r.names()==['a','z']\n    with pytest.raises(ValueError): r.add('a',3)\n"
+  },
+  "final_tests": {
+    "test_final.py": "import pytest\nfrom registry import Registry\n\ndef test_isolation_and_copy():\n    r=Registry(); r.add('b',5)\n    result=r.names(); result.append('other')\n    assert r.names()==['b'] and r.get('b')==5\n    assert Registry().names()==[]\n    with pytest.raises(ValueError): r.add(' ',1)\n    with pytest.raises(KeyError): r.get('missing')\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/module_names.py": "abeda6ced8b88fa54fe278c72004126dfe216135e57f6e8c918310b9ef074be3",
+    "sources/registry.py": "7c2bc77787e52509df54a0f8ddad4230538cfca1ae57c0338f6b3d7ac5f4c22d",
+    "visible_tests/test_visible.py": "ebc59a189798eb02c0fc6c2119a4c2516bc085081f55ac657ed4290b114f8729",
+    "final_tests/test_final.py": "478b830893b6aceac4124d329382cd482cc46c1c517f8fb7f027fbdb46469dcd"
+  }
+}

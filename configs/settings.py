@@ -27,6 +27,7 @@ class Settings(BaseModel):
     context_token_budget: int = Field(default=2048, ge=64, le=32000)
     cross_task_memory: bool = False
     failure_llm_enabled: bool = False
+    local_failure_rules_enabled: bool = True
     max_plan_steps: int = Field(default=8, ge=1, le=30)
     plan_repair_attempts: int = Field(default=1, ge=0, le=3)
     max_total_tokens: int | None = Field(default=None, ge=1)

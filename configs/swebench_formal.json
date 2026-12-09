@@ -1,0 +1,160 @@
+{
+  "benchmark": "swebench_subset",
+  "dataset": "SWE-bench/SWE-bench_Verified",
+  "dataset_revision": "78f471bf655a3137b2e8a75af1501690ec009ec3",
+  "official_commit": "490635b2e9e775dca1e1d6b40ce9dbcff91e780f",
+  "metadata_source": "https://datasets-server.huggingface.co/rows?dataset=SWE-bench%2FSWE-bench_Verified&config=default&split=test&offset=0&length=25",
+  "metadata_observed_at": "2026-12-09",
+  "public_snapshot_sha256": "6d67426e0b286774bf7c9a7bf3ce1d6e398268ca9d92f19e78f53a9bde1b394d",
+  "revision_note": "HF metadata API核实数据集commit；rows API不支持指定revision，正式运行必须用固定revision重新下载并逐实例比较repo/base_commit/image，不能把此快照当作可执行裁判数据。",
+  "selection_rule": "服务器前25条公开元数据按instance_id排序；前5调试、后20正式；未读取patch/test_patch/裁判标签或执行结果。",
+  "scope_note": "仅25例工程子集，Astropy占多数；不能作为完整SWE-bench成绩或代表性采样。",
+  "status": "metadata_frozen_not_executed",
+  "repetitions": 3,
+  "requires_paid_authorization": true,
+  "subset": "formal",
+  "instance_ids": [
+    "astropy__astropy-13579",
+    "astropy__astropy-13977",
+    "astropy__astropy-14096",
+    "astropy__astropy-14182",
+    "astropy__astropy-14309",
+    "astropy__astropy-14365",
+    "astropy__astropy-14369",
+    "astropy__astropy-14508",
+    "astropy__astropy-14539",
+    "astropy__astropy-14598",
+    "astropy__astropy-14995",
+    "astropy__astropy-7166",
+    "astropy__astropy-7336",
+    "astropy__astropy-7606",
+    "astropy__astropy-7671",
+    "astropy__astropy-8707",
+    "astropy__astropy-8872",
+    "django__django-10097",
+    "django__django-10554",
+    "django__django-10880"
+  ],
+  "instances": [
+    {
+      "instance_id": "astropy__astropy-13579",
+      "repo": "astropy/astropy",
+      "base_commit": "0df94ff7097961e92fd7812036a24b145bc13ca8",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-13579:latest"
+    },
+    {
+      "instance_id": "astropy__astropy-13977",
+      "repo": "astropy/astropy",
+      "base_commit": "5250b2442501e6c671c6b380536f1edb352602d1",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-13977:latest"
+    },
+    {
+      "instance_id": "astropy__astropy-14096",
+      "repo": "astropy/astropy",
+      "base_commit": "1a4462d72eb03f30dc83a879b1dd57aac8b2c18b",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-14096:latest"
+    },
+    {
+      "instance_id": "astropy__astropy-14182",
+      "repo": "astropy/astropy",
+      "base_commit": "a5917978be39d13cd90b517e1de4e7a539ffaa48",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-14182:latest"
+    },
+    {
+      "instance_id": "astropy__astropy-14309",
+      "repo": "astropy/astropy",
+      "base_commit": "cdb66059a2feb44ee49021874605ba90801f9986",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-14309:latest"
+    },
+    {
+      "instance_id": "astropy__astropy-14365",
+      "repo": "astropy/astropy",
+      "base_commit": "7269fa3e33e8d02485a647da91a5a2a60a06af61",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-14365:latest"
+    },
+    {
+      "instance_id": "astropy__astropy-14369",
+      "repo": "astropy/astropy",
+      "base_commit": "fa4e8d1cd279acf9b24560813c8652494ccd5922",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-14369:latest"
+    },
+    {
+      "instance_id": "astropy__astropy-14508",
+      "repo": "astropy/astropy",
+      "base_commit": "a3f4ae6cd24d5ecdf49f213d77b3513dd509a06c",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-14508:latest"
+    },
+    {
+      "instance_id": "astropy__astropy-14539",
+      "repo": "astropy/astropy",
+      "base_commit": "c0a24c1dc957a3b565294213f435fefb2ec99714",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-14539:latest"
+    },
+    {
+      "instance_id": "astropy__astropy-14598",
+      "repo": "astropy/astropy",
+      "base_commit": "80c3854a5f4f4a6ab86c03d9db7854767fcd83c1",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-14598:latest"
+    },
+    {
+      "instance_id": "astropy__astropy-14995",
+      "repo": "astropy/astropy",
+      "base_commit": "b16c7d12ccbc7b2d20364b89fb44285bcbfede54",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-14995:latest"
+    },
+    {
+      "instance_id": "astropy__astropy-7166",
+      "repo": "astropy/astropy",
+      "base_commit": "26d147868f8a891a6009a25cd6a8576d2e1bd747",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-7166:latest"
+    },
+    {
+      "instance_id": "astropy__astropy-7336",
+      "repo": "astropy/astropy",
+      "base_commit": "732d89c2940156bdc0e200bb36dc38b5e424bcba",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-7336:latest"
+    },
+    {
+      "instance_id": "astropy__astropy-7606",
+      "repo": "astropy/astropy",
+      "base_commit": "3cedd79e6c121910220f8e6df77c54a0b344ea94",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-7606:latest"
+    },
+    {
+      "instance_id": "astropy__astropy-7671",
+      "repo": "astropy/astropy",
+      "base_commit": "a7141cd90019b62688d507ae056298507678c058",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-7671:latest"
+    },
+    {
+      "instance_id": "astropy__astropy-8707",
+      "repo": "astropy/astropy",
+      "base_commit": "a85a0747c54bac75e9c3b2fe436b105ea029d6cf",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-8707:latest"
+    },
+    {
+      "instance_id": "astropy__astropy-8872",
+      "repo": "astropy/astropy",
+      "base_commit": "b750a0e6ee76fb6b8a099a4d16ec51977be46bf6",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-8872:latest"
+    },
+    {
+      "instance_id": "django__django-10097",
+      "repo": "django/django",
+      "base_commit": "b9cf764be62e77b4777b3a75ec256f6209a57671",
+      "image": "swebench/sweb.eval.x86_64.django_1776_django-10097:latest"
+    },
+    {
+      "instance_id": "django__django-10554",
+      "repo": "django/django",
+      "base_commit": "14d026cccb144c6877294ba4cd4e03ebf0842498",
+      "image": "swebench/sweb.eval.x86_64.django_1776_django-10554:latest"
+    },
+    {
+      "instance_id": "django__django-10880",
+      "repo": "django/django",
+      "base_commit": "838e432e3e5519c5383d12018e6c78f8ec7833c1",
+      "image": "swebench/sweb.eval.x86_64.django_1776_django-10880:latest"
+    }
+  ]
+}

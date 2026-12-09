@@ -1,0 +1,110 @@
+{
+  "experiment_id": "local_comparison_test",
+  "benchmark": "local",
+  "split": "test",
+  "tasks": [
+    "evaluation/local_tasks/bfs_shortest/task.json",
+    "evaluation/local_tasks/cart_discount/task.json",
+    "evaluation/local_tasks/chunk_generator/task.json",
+    "evaluation/local_tasks/context_cleanup/task.json",
+    "evaluation/local_tasks/csv_quoted/task.json",
+    "evaluation/local_tasks/event_replay/task.json",
+    "evaluation/local_tasks/exception_chain/task.json",
+    "evaluation/local_tasks/filesystem_paths/task.json",
+    "evaluation/local_tasks/import_map/task.json",
+    "evaluation/local_tasks/linked_cycle/task.json",
+    "evaluation/local_tasks/lru_touch/task.json",
+    "evaluation/local_tasks/mail_routing/task.json",
+    "evaluation/local_tasks/nested_lookup/task.json",
+    "evaluation/local_tasks/partition_stable/task.json",
+    "evaluation/local_tasks/report_pipeline/task.json",
+    "evaluation/local_tasks/running_mean/task.json",
+    "evaluation/local_tasks/stack_min/task.json",
+    "evaluation/local_tasks/timezone_epoch/task.json",
+    "evaluation/local_tasks/url_query/task.json",
+    "evaluation/local_tasks/utf8_length/task.json"
+  ],
+  "variants": [
+    {
+      "name": "A_react",
+      "strategy": "react",
+      "overrides": {
+        "memory_enabled": false
+      },
+      "rationale": "ReAct（推理与行动）基线，无独立规划或反思。"
+    },
+    {
+      "name": "B_plan_execute",
+      "strategy": "plan_execute",
+      "overrides": {
+        "memory_enabled": false
+      },
+      "rationale": "显式规划后执行，步骤失败停止。"
+    },
+    {
+      "name": "C_plan_reflection",
+      "strategy": "plan_reflection",
+      "overrides": {
+        "memory_enabled": false
+      },
+      "rationale": "规划与固定失败后独立反思。"
+    },
+    {
+      "name": "D_adaptive_replanning",
+      "strategy": "adaptive_replanning",
+      "overrides": {
+        "memory_enabled": false
+      },
+      "rationale": "规划、反思及自适应动作规则。"
+    },
+    {
+      "name": "E_context_optimized",
+      "strategy": "adaptive_replanning",
+      "overrides": {
+        "memory_enabled": true,
+        "memory_strategy": "relevance"
+      },
+      "rationale": "完整策略，相关性经验选择开启。"
+    }
+  ],
+  "settings": {
+    "model": "openai:configure-authorized-model",
+    "strategy": "react",
+    "max_reflections": 2,
+    "max_replans": 2,
+    "max_attempts": 8,
+    "max_step_retries": 1,
+    "repeated_failure_threshold": 2,
+    "min_remaining_model_calls": 2,
+    "min_remaining_tool_calls": 2,
+    "min_remaining_seconds": 1.0,
+    "min_remaining_total_tokens": 1,
+    "memory_enabled": false,
+    "memory_strategy": "recent",
+    "context_token_budget": 2048,
+    "cross_task_memory": false,
+    "failure_llm_enabled": false,
+    "local_failure_rules_enabled": true,
+    "max_plan_steps": 8,
+    "plan_repair_attempts": 1,
+    "max_total_tokens": null,
+    "total_timeout_seconds": 300,
+    "max_model_calls": 12,
+    "max_tool_calls": 24,
+    "max_output_tokens": 2048,
+    "model_timeout_seconds": 60,
+    "command_timeout_seconds": 15,
+    "image": "coding-agent-sandbox:phase1",
+    "cpus": 1.0,
+    "memory_mb": 256,
+    "pids_limit": 64
+  },
+  "repeats": 3,
+  "workers": 1,
+  "task_timeout_seconds": 300,
+  "seed": 20261209,
+  "input_tokens_per_call_estimate": null,
+  "input_usd_per_million_estimate": null,
+  "output_usd_per_million_estimate": null,
+  "model_version": null
+}

@@ -400,7 +400,13 @@ class RecoveryStrategy:
                 progress = feedback.get("progress", {})
                 decision = policy.decide(
                     DecisionInput(
-                        failure_type=classification.failure_type,
+                        failure_type=(
+                            classification.failure_type
+                            if settings.local_failure_rules_enabled
+                            or classification.failure_type
+                            not in {"syntax_error", "assertion_failure", "logic_error"}
+                            else "unknown"
+                        ),
                         current_step=current,
                         consecutive_failures=state["consecutive"] + 1,
                         signature=signature,

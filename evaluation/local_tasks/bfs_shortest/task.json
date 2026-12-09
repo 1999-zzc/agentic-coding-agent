@@ -1,0 +1,40 @@
+{
+  "task_id": "bfs_shortest",
+  "issue": "无权有向图的shortest_distance返回最少边数；不可达返回None，起点等于终点返回0。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "graph_search.py": "def shortest_distance(graph, start, goal):\n    queue=[(start,0)]\n    seen={start}\n    while queue:\n        node,distance=queue.pop()\n        if node==goal:\n            return distance\n        for neighbor in graph.get(node,[]):\n            if neighbor not in seen:\n                seen.add(neighbor)\n                queue.append((neighbor,distance+1))\n    return None\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from graph_search import shortest_distance\n\ndef test_shortest_not_depth_first():\n    graph={'s':['a','b'],'a':['t'],'b':['c'],'c':['d'],'d':['t']}\n    assert shortest_distance(graph,'s','t')==2\n"
+  },
+  "final_tests": {
+    "test_final.py": "from graph_search import shortest_distance\n\ndef test_cycle_missing_and_identity():\n    graph={'a':['b'],'b':['a','c']}\n    assert shortest_distance(graph,'a','c')==2\n    assert shortest_distance(graph,'a','z') is None\n    assert shortest_distance({},'x','x')==0\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/graph_search.py": "3fbeaf47195dd0fad16b388bea1e18c2b2008d3b98928ab50f5d3710d14bf60c",
+    "visible_tests/test_visible.py": "ac31a55240b1b33476bbdc5adcc481d20443685609001829b31bd0202fceaad7",
+    "final_tests/test_final.py": "ed20cee07beac8e34588fc150b35b9728a5eaf373a57b3cbba2f2d3c2a9439f3"
+  }
+}

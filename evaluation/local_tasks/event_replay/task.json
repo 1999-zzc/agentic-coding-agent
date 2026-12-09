@@ -1,0 +1,44 @@
+{
+  "task_id": "event_replay",
+  "issue": "事件回放按timestamp升序，重复id只处理第一次，add增加remove减少非负quantity；非法操作或负数抛ValueError，不修改事件列表。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "event_validation.py": "def validate(event):\n    if event['operation'] not in {'add','remove'} or event['quantity'] <= 0:\n        raise ValueError('invalid event')\n",
+    "event_order.py": "def ordered(events):\n    return sorted(events,key=lambda event:event['timestamp'],reverse=True)\n",
+    "event_replay.py": "from event_validation import validate\nfrom event_order import ordered\n\ndef replay(events):\n    total=0\n    seen=set()\n    for event in ordered(events):\n        validate(event)\n        if event['id'] in seen:\n            continue\n        seen.add(event['id'])\n        total += event['quantity']\n    return total\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from event_replay import replay\n\ndef test_order_dedup_sign_zero():\n    data=[{'id':'a','timestamp':2,'operation':'add','quantity':9},\n          {'id':'a','timestamp':1,'operation':'add','quantity':5},\n          {'id':'b','timestamp':3,'operation':'remove','quantity':2}]\n    assert replay(data)==3\n    assert replay([{'id':'z','timestamp':0,'operation':'add','quantity':0}])==0\n"
+  },
+  "final_tests": {
+    "test_final.py": "import pytest\nfrom event_replay import replay\n\ndef test_empty_negative_and_input():\n    assert replay([])==0\n    data=[{'id':'x','timestamp':1,'operation':'remove','quantity':3}]\n    assert replay(data)==-3 and data[0]['quantity']==3\n    for op,qty in [('multiply',1),('add',-1)]:\n        with pytest.raises(ValueError): replay([{'id':'x','timestamp':0,'operation':op,'quantity':qty}])\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/event_validation.py": "d5a9f078fc213647a92af17bf42e2c2fe6d6fb20412cb150c99fcdbae4802e6d",
+    "sources/event_order.py": "0f52465109a5924f2e2fb484c419369779265634aa4aae10aedb9da00ed19299",
+    "sources/event_replay.py": "4e016d3e34731608f60c0d04ed8f28c7619fb01310f52282d0e512f5c603f9b8",
+    "visible_tests/test_visible.py": "919a05ef2de8870dbf19944cdcccbaaeeee26d8fc4fa8b1930eab824733df343",
+    "final_tests/test_final.py": "858362990340d3d6d2983178e51b19d4d7e27b8b1b31bd9659504a69c6943df9"
+  }
+}

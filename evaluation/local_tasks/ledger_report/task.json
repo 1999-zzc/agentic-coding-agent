@@ -1,0 +1,44 @@
+{
+  "task_id": "ledger_report",
+  "issue": "账本报告需校验正整数分值、借记扣减/贷记增加余额，按id排序稳定输出，不修改输入。当前验证、余额与呈现模块各有缺陷。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "ledger_validation.py": "def validate(entry):\n    if entry['kind'] not in {'credit','debit'}:\n        raise ValueError('invalid kind')\n    amount=entry['amount']\n    if not isinstance(amount,int) or isinstance(amount,bool) or amount < 0:\n        raise ValueError('positive cents required')\n",
+    "ledger_balance.py": "from ledger_validation import validate\n\ndef balance(entries):\n    total=0\n    for entry in entries:\n        validate(entry)\n        total += entry['amount']\n    return total\n",
+    "ledger_report.py": "from ledger_balance import balance\n\ndef report(entries):\n    return {'balance':balance(entries),'ids':[entry['id'] for entry in entries]}\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "import pytest\nfrom ledger_report import report\n\ndef test_three_module_contract():\n    data=[{'id':'b','kind':'credit','amount':10},{'id':'a','kind':'debit','amount':3}]\n    assert report(data)=={'balance':7,'ids':['a','b']}\n    with pytest.raises(ValueError): report([{'id':'z','kind':'credit','amount':0}])\n"
+  },
+  "final_tests": {
+    "test_final.py": "import pytest\nfrom ledger_report import report\n\ndef test_empty_and_input_unchanged():\n    assert report([])=={'balance':0,'ids':[]}\n    data=[{'id':'y','kind':'debit','amount':2},{'id':'x','kind':'debit','amount':1}]\n    assert report(data)=={'balance':-3,'ids':['x','y']}\n    assert [e['id'] for e in data]==['y','x']\n\n@pytest.mark.parametrize('amount',[0,-1,True,1.1])\ndef test_amount(amount):\n    with pytest.raises(ValueError): report([{'id':'a','kind':'credit','amount':amount}])\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/ledger_validation.py": "0a1bc0548c05598cc758e0a266c0dd43ec8f30d0efc31f11eb3f4e4511af9d56",
+    "sources/ledger_balance.py": "67abdcd6a31f9275da099171bd95446528b2c8332aa6acdf95ed8a644e87f151",
+    "sources/ledger_report.py": "6c9c5c1abbf7d7a9b3edd0f6c376519d89e728af8b5c639b1d377fccbf7c1aee",
+    "visible_tests/test_visible.py": "00996f386adde883f77676c73ae00bbc52aafe392bc7dd77e115480c551171b0",
+    "final_tests/test_final.py": "368fc6112e9577c5d096ad50412f07ea7b345f869136f69311e63a74df59cc9f"
+  }
+}

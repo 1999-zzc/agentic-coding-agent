@@ -1,0 +1,65 @@
+........................................................................ [ 16%]
+..............................................................s.......ss [ 33%]
+ssssssssssssssssssssssssssss..........................................ss [ 50%]
+sssssssss............................................................... [ 66%]
+..............................F......................................... [ 83%]
+..................................................................s..... [100%]
+=================================== FAILURES ===================================
+____ test_worker_timeout_sends_termination_and_cleanup_is_always_attempted _____
+
+tmp_path = PosixPath('/private/var/folders/lc/p2d8_y3d1rd8xk9rr65044qw0000gn/T/pytest-of-zzc/pytest-59/test_worker_timeout_sends_term0')
+
+    def test_worker_timeout_sends_termination_and_cleanup_is_always_attempted(tmp_path):
+        import subprocess
+
+        from evaluation import runner
+
+        cfg = config(task_timeout_seconds=1)
+        plan = prepare_plan(cfg)
+        job = {"key": "a" * 64, "task": plan["tasks"][0], "variant": cfg.variants[0], "repeat": 0}
+
+        class Process:
+            pid = 123456
+            returncode = -15
+
+            def __init__(self):
+                self.calls = 0
+
+            def wait(self, timeout):
+                self.calls += 1
+                if self.calls == 1:
+                    raise subprocess.TimeoutExpired("fixture", timeout)
+                return -15
+
+        with (
+            patch.object(runner.subprocess, "Popen", return_value=Process()),
+            patch.object(runner.os, "killpg") as kill,
+            patch.object(
+                runner, "_cleanup_containers", side_effect=SandboxError("fixture cleanup")
+            ) as cleanup,
+        ):
+            result = execute_job(job, cfg, tmp_path)
+        assert result.status == "timeout"
+        assert result.environment_valid and not result.resolved
+        kill.assert_called_once()
+        cleanup.assert_called_once_with(result.metadata["container_label"])
+        assert result.metadata["container_label"] != job["key"]
+>       assert "任务墙钟期限到达" in result.error_message
+E       AssertionError: assert '任务墙钟期限到达' in '工作进程退出码 -15，未产生结构化结果；资源回收失败：fixture cleanup'
+E        +  where '工作进程退出码 -15，未产生结构化结果；资源回收失败：fixture cleanup' = EvaluationRecord(key='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', task_id='off_by_one', task_ve...3986691d57a7', 'failure_evidence': ['执行反馈包含明确超时证据', '工作进程退出码 -15，未产生结构化结果；资源回收失败：fixture cleanup'], 'family_id': None}).error_message
+
+tests/test_runner_phase4.py:204: AssertionError
+=============================== warnings summary ===============================
+../../../Users/zzc/Projects/agentic-coding-agent/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: 17 warnings
+  /Users/zzc/Projects/agentic-coding-agent/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_docker_integration.py:12: 设置 RUN_DOCKER_TESTS=1 启用真实容器验收
+SKIPPED [30] tests/test_local_benchmark_docker.py:205: 新任务契约仅允许真实Docker验收
+SKIPPED [10] tests/test_multifile_docker.py:46: 显式启用真实 Docker 验收
+SKIPPED [1] tests/test_multifile_docker.py:66: 显式启用真实 Docker 验收
+SKIPPED [1] tests/test_verifier_phase3.py:202: 静态检查真实容器验收需显式启用
+FAILED tests/test_runner_phase4.py::test_worker_timeout_sends_termination_and_cleanup_is_always_attempted
+1 failed, 388 passed, 43 skipped, 17 warnings in 7.87s

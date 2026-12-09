@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import selectors
 import shutil
 import signal
@@ -121,6 +122,15 @@ def bounded_run(argv: list[str], timeout: int, payload: str | None = None) -> tu
                 raise SandboxError(message)
 
 
+def evaluation_labels() -> list[str]:
+    label = os.environ.get("CODING_AGENT_EVAL_JOB_ID")
+    if not label:
+        return []
+    if not re.fullmatch(r"[0-9a-f]{64}", label):
+        raise SandboxError("非法评测容器标签")
+    return ["--label", "org.agentic-coding-agent.eval-job=" + label]
+
+
 class DockerSandbox:
     def __init__(self, settings: Settings, *, isolated_tests: bool = False) -> None:
         self.settings = settings
@@ -155,6 +165,7 @@ class DockerSandbox:
                 [
                     "run",
                     "--detach",
+                    *evaluation_labels(),
                     "--rm",
                     "--pull=never",
                     "--name",

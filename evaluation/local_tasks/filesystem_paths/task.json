@@ -1,0 +1,40 @@
+{
+  "task_id": "filesystem_paths",
+  "issue": "has_extension使用PurePosixPath最终suffix、不区分大小写；目录中的点或无扩展名不能误判，不访问真实文件系统。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "path_types.py": "from pathlib import PurePosixPath\n\ndef has_extension(name,extension):\n    suffix=extension if extension.startswith('.') else '.'+extension\n    return suffix.lower() in str(PurePosixPath(name)).lower()\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from path_types import has_extension\n\ndef test_final_suffix_only():\n    assert has_extension('folder.py/readme','py') is False\n    assert has_extension('name.py.backup','py') is False\n"
+  },
+  "final_tests": {
+    "test_final.py": "from path_types import has_extension\n\ndef test_case_and_dotfiles():\n    assert has_extension('src/FILE.PY','.py') is True\n    assert has_extension('README','md') is False\n    assert has_extension('.env','env') is False\n    assert has_extension('archive.tar.gz','gz') is True\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/path_types.py": "d1b2a73e9c3a092a92c02edcc930e8a7048fd74865451095858f1b36556c89bb",
+    "visible_tests/test_visible.py": "f3ffbbc71e9fdab42a730875206d9aa888a4dc2f2458445844bcb48d60c22b6d",
+    "final_tests/test_final.py": "fd7a1e93165dee14711180db9768f9f12f9ae4162f5c9fdf74de6a43f5080b57"
+  }
+}

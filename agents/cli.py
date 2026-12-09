@@ -6,6 +6,7 @@ import hashlib
 import importlib.metadata
 import json
 import os
+import re
 import sys
 from pathlib import Path
 from uuid import uuid4
@@ -36,6 +37,11 @@ def run(settings: Settings, task_dir: Path, output: Path) -> bool:
     result: RunResult | None = None
     try:
         task = load_task(task_dir)
+        frozen_image = os.environ.get("CODING_AGENT_EVAL_IMAGE_DIGEST")
+        if frozen_image:
+            if not re.fullmatch(r"sha256:[0-9a-f]{64}", frozen_image):
+                raise ValueError("非法评测镜像摘要")
+            task = task.model_copy(update={"image": frozen_image})
         effective = Settings.model_validate({**settings.model_dump(), "image": task.image})
         trace.record(
             "run_start",

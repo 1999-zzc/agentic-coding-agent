@@ -1,0 +1,44 @@
+{
+  "task_id": "workflow_batch",
+  "issue": "批处理必须拒绝bool及非整数、将每项乘2、不同调用结果互不污染。验证、转换、批处理三个模块都需要修复。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "batch_validation.py": "def validate(value):\n    if not isinstance(value,int):\n        raise ValueError('integer required')\n",
+    "batch_transform.py": "from batch_validation import validate\n\ndef transform(value):\n    validate(value)\n    return value + 2\n",
+    "batch_workflow.py": "from batch_transform import transform\n\ndef run_batch(values, output=[]):\n    for value in values:\n        output.append(transform(value))\n    return output\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "import pytest\nfrom batch_workflow import run_batch\n\ndef test_pipeline():\n    assert run_batch([3])==[6]\n    assert run_batch([1])==[2]\n    with pytest.raises(ValueError): run_batch([True])\n"
+  },
+  "final_tests": {
+    "test_final.py": "import pytest\nfrom batch_workflow import run_batch\n\ndef test_clean_calls_and_empty():\n    assert run_batch([])==[]\n    a=run_batch([-2,0,4]); assert a==[-4,0,8]\n    assert run_batch([5])==[10]\n    assert a==[-4,0,8]\n    with pytest.raises(ValueError): run_batch(['2'])\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/batch_validation.py": "1db40ceab9e15105e648c3b5391ad04590badb28e86be74766d92be98c37ed3d",
+    "sources/batch_transform.py": "2c5976d9c4336ac0925ae803a6eefd63f88efc52992eb9dd7c27a447f3b3de12",
+    "sources/batch_workflow.py": "5e08babe3204a9979e40893dd9f431bfefdc089049dcea6c06211860e88aa9d9",
+    "visible_tests/test_visible.py": "3c64cce59f1c5bac1674589da257f65617c42279bbb4ac9ab5794f1fe298dde5",
+    "final_tests/test_final.py": "c22ee9ad2c0d2debfec6cd293afc9578f2b61fbef1d490ba295d21a229a6e898"
+  }
+}

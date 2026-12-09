@@ -1,0 +1,532 @@
+{
+  "config": {
+    "experiment_id": "local_comparison_dev",
+    "tasks": [
+      "evaluation/local_tasks/binary_search_first/task.json",
+      "evaluation/local_tasks/bounded_retry/task.json",
+      "evaluation/dev_tasks/cache_none/task.json",
+      "evaluation/dev_tasks/clamp_bounds/task.json",
+      "evaluation/local_tasks/config_overlay/task.json",
+      "evaluation/local_tasks/env_flag/task.json",
+      "evaluation/local_tasks/group_records/task.json",
+      "evaluation/dev_tasks/inclusive_sum/task.json",
+      "evaluation/local_tasks/inventory_reservation/task.json",
+      "evaluation/local_tasks/json_optional/task.json",
+      "evaluation/local_tasks/ledger_report/task.json",
+      "evaluation/dev_tasks/median_even/task.json",
+      "evaluation/local_tasks/merge_intervals/task.json",
+      "evaluation/dev_tasks/pagination/task.json",
+      "evaluation/dev_tasks/parse_port/task.json",
+      "evaluation/dev_tasks/pricing_tax/task.json",
+      "evaluation/dev_tasks/safe_divide/task.json",
+      "evaluation/dev_tasks/slug_service/task.json",
+      "evaluation/dev_tasks/unique_stable/task.json",
+      "evaluation/local_tasks/workflow_batch/task.json"
+    ],
+    "variants": [
+      {
+        "name": "A_react",
+        "strategy": "react",
+        "overrides": {
+          "memory_enabled": false
+        },
+        "rationale": "ReAct（推理与行动）基线，无独立规划或反思。"
+      },
+      {
+        "name": "B_plan_execute",
+        "strategy": "plan_execute",
+        "overrides": {
+          "memory_enabled": false
+        },
+        "rationale": "显式规划后执行，步骤失败停止。"
+      },
+      {
+        "name": "C_plan_reflection",
+        "strategy": "plan_reflection",
+        "overrides": {
+          "memory_enabled": false
+        },
+        "rationale": "规划与固定失败后独立反思。"
+      },
+      {
+        "name": "D_adaptive_replanning",
+        "strategy": "adaptive_replanning",
+        "overrides": {
+          "memory_enabled": false
+        },
+        "rationale": "规划、反思及自适应动作规则。"
+      },
+      {
+        "name": "E_context_optimized",
+        "strategy": "adaptive_replanning",
+        "overrides": {
+          "memory_enabled": true,
+          "memory_strategy": "relevance"
+        },
+        "rationale": "完整策略，相关性经验选择开启。"
+      }
+    ],
+    "settings": {
+      "model": "openai:configure-authorized-model",
+      "strategy": "react",
+      "max_reflections": 2,
+      "max_replans": 2,
+      "max_attempts": 8,
+      "max_step_retries": 1,
+      "repeated_failure_threshold": 2,
+      "min_remaining_model_calls": 2,
+      "min_remaining_tool_calls": 2,
+      "min_remaining_seconds": 1.0,
+      "min_remaining_total_tokens": 1,
+      "memory_enabled": false,
+      "memory_strategy": "recent",
+      "context_token_budget": 2048,
+      "cross_task_memory": false,
+      "failure_llm_enabled": false,
+      "local_failure_rules_enabled": true,
+      "max_plan_steps": 8,
+      "plan_repair_attempts": 1,
+      "max_total_tokens": null,
+      "total_timeout_seconds": 300,
+      "max_model_calls": 12,
+      "max_tool_calls": 24,
+      "max_output_tokens": 2048,
+      "model_timeout_seconds": 60,
+      "command_timeout_seconds": 15,
+      "image": "coding-agent-sandbox:phase1",
+      "cpus": 1.0,
+      "memory_mb": 256,
+      "pids_limit": 64
+    },
+    "swe_instance_ids": [],
+    "swe_dataset_revision": null,
+    "swe_official_checkout": null,
+    "swe_repositories": {},
+    "swe_source_paths": {},
+    "swe_visible_commands": {},
+    "swe_task_repo": null,
+    "swe_image_audit_path": null,
+    "model_version": null,
+    "repeats": 3,
+    "workers": 1,
+    "task_timeout_seconds": 300,
+    "seed": 20261209,
+    "split": "dev",
+    "benchmark": "local",
+    "recovery_rule": "post_initial_visible_test_failure",
+    "valid_sample_rule": "exclude_setup_environment_faults",
+    "input_tokens_per_call_estimate": null,
+    "input_usd_per_million_estimate": null,
+    "output_usd_per_million_estimate": null
+  },
+  "tasks": [
+    {
+      "path": "/private/tmp/agentic-phase4-20261209/evaluation/local_tasks/binary_search_first/task.json",
+      "task_id": "binary_search_first",
+      "version": "1.0.0",
+      "task_hash": "7c15bfabfbecc06ec16c1fb955af32e6fef1251a59a04da95960c35159da399f",
+      "image": "coding-agent-sandbox:phase1",
+      "catalog": {
+        "task_id": "binary_search_first",
+        "family": "binary_search_first",
+        "split": "dev",
+        "category": "边界问题",
+        "difficulty": "medium",
+        "source": "self_authored",
+        "author": "agentic-coding-agent contributors",
+        "version": "1.0.0",
+        "manifest_sha256": "1949a8f31cfd6b41e87972ad26d48ec20b62a7de3215337038b227ac0ffdc550",
+        "test_rule": "可见行为复现；独立最终测试覆盖边界、错误输入及不变性；固定pytest模板"
+      }
+    },
+    {
+      "path": "/private/tmp/agentic-phase4-20261209/evaluation/local_tasks/bounded_retry/task.json",
+      "task_id": "bounded_retry",
+      "version": "1.0.0",
+      "task_hash": "84e245d4994e9b0211b54ec1a19b6ae1c1b2465c4e36753e73ea1c58982667e3",
+      "image": "coding-agent-sandbox:phase1",
+      "catalog": {
+        "task_id": "bounded_retry",
+        "family": "bounded_retry",
+        "split": "dev",
+        "category": "异常处理",
+        "difficulty": "medium",
+        "source": "self_authored",
+        "author": "agentic-coding-agent contributors",
+        "version": "1.0.0",
+        "manifest_sha256": "9ddcf99892fc53fa111d668e884703a17b49ef23aa42dae7b78897fae81b56db",
+        "test_rule": "可见行为复现；独立最终测试覆盖边界、错误输入及不变性；固定pytest模板"
+      }
+    },
+    {
+      "path": "/private/tmp/agentic-phase4-20261209/evaluation/dev_tasks/cache_none/task.json",
+      "task_id": "cache_none",
+      "version": "1.0.0",
+      "task_hash": "f01f465cda4652007d77040550e0ff409b2af9e26e1a65964253ae1a4bd9a879",
+      "image": "coding-agent-sandbox:phase1",
+      "catalog": {
+        "task_id": "cache_none",
+        "family": "legacy_cache_none",
+        "split": "dev",
+        "category": "回归问题",
+        "difficulty": "medium",
+        "source": "self_authored_phase2",
+        "author": "agentic-coding-agent contributors",
+        "version": "1.0.0",
+        "manifest_sha256": "eed3ffbdea44512b6a586314e96624ee18dd2eb2be0d460abf5cab0b87cbf6ac",
+        "test_rule": "保留第二阶段原可见与独立裁判测试；固定pytest模板"
+      }
+    },
+    {
+      "path": "/private/tmp/agentic-phase4-20261209/evaluation/dev_tasks/clamp_bounds/task.json",
+      "task_id": "clamp_bounds",
+      "version": "1.0.0",
+      "task_hash": "c8d3a2ad47d5363a6cf685d18ab3d30e78edad9aa45a2fd32e844fcac8fa4772",
+      "image": "coding-agent-sandbox:phase1",
+      "catalog": {
+        "task_id": "clamp_bounds",
+        "family": "legacy_clamp_bounds",
+        "split": "dev",
+        "category": "逻辑错误",
+        "difficulty": "easy",
+        "source": "self_authored_phase2",
+        "author": "agentic-coding-agent contributors",
+        "version": "1.0.0",
+        "manifest_sha256": "f17e860a71640bacde2381d4b86423cb46079eadb04f0ce7a27d0d49b8dbebf0",
+        "test_rule": "保留第二阶段原可见与独立裁判测试；固定pytest模板"
+      }
+    },
+    {
+      "path": "/private/tmp/agentic-phase4-20261209/evaluation/local_tasks/config_overlay/task.json",
+      "task_id": "config_overlay",
+      "version": "1.0.0",
+      "task_hash": "d697aeacc32c47409830567af7ad2ef0cea4b3512779d7bf02bb887fc5884bfd",
+      "image": "coding-agent-sandbox:phase1",
+      "catalog": {
+        "task_id": "config_overlay",
+        "family": "config_overlay",
+        "split": "dev",
+        "category": "多文件依赖",
+        "difficulty": "medium",
+        "source": "self_authored",
+        "author": "agentic-coding-agent contributors",
+        "version": "1.0.0",
+        "manifest_sha256": "b860c00578752fea0b9d8e33169816c9063ae41ea6d61e8a21597020039cc5e1",
+        "test_rule": "可见行为复现；独立最终测试覆盖边界、错误输入及不变性；固定pytest模板"
+      }
+    },
+    {
+      "path": "/private/tmp/agentic-phase4-20261209/evaluation/local_tasks/env_flag/task.json",
+      "task_id": "env_flag",
+      "version": "1.0.0",
+      "task_hash": "4e3ce03c64d560b986bb18b184aa47d65d059c1325a8675764bc4ac7fb977b23",
+      "image": "coding-agent-sandbox:phase1",
+      "catalog": {
+        "task_id": "env_flag",
+        "family": "env_flag",
+        "split": "dev",
+        "category": "API 使用错误",
+        "difficulty": "easy",
+        "source": "self_authored",
+        "author": "agentic-coding-agent contributors",
+        "version": "1.0.0",
+        "manifest_sha256": "fa65b4e422c5ca627b0e190938a0c9faa1fb6ac6953cdf5f6fbdf84bceede079",
+        "test_rule": "可见行为复现；独立最终测试覆盖边界、错误输入及不变性；固定pytest模板"
+      }
+    },
+    {
+      "path": "/private/tmp/agentic-phase4-20261209/evaluation/local_tasks/group_records/task.json",
+      "task_id": "group_records",
+      "version": "1.0.0",
+      "task_hash": "81ad7b66c935ca086ba4d6a866b3e3ec51c31dfb4afefe17da7082d51fb430b7",
+      "image": "coding-agent-sandbox:phase1",
+      "catalog": {
+        "task_id": "group_records",
+        "family": "group_records",
+        "split": "dev",
+        "category": "数据结构错误",
+        "difficulty": "easy",
+        "source": "self_authored",
+        "author": "agentic-coding-agent contributors",
+        "version": "1.0.0",
+        "manifest_sha256": "d94aec10d2cbc8669c9ce38743af81d160991b4019d4449e19a55d96cadce4d6",
+        "test_rule": "可见行为复现；独立最终测试覆盖边界、错误输入及不变性；固定pytest模板"
+      }
+    },
+    {
+      "path": "/private/tmp/agentic-phase4-20261209/evaluation/dev_tasks/inclusive_sum/task.json",
+      "task_id": "inclusive_sum",
+      "version": "1.0.0",
+      "task_hash": "56602a212895c3c2b3eda5a42d9ca6b1c4347b1afd2a429a2d4b5f07a34b3c95",
+      "image": "coding-agent-sandbox:phase1",
+      "catalog": {
+        "task_id": "inclusive_sum",
+        "family": "legacy_inclusive_sum",
+        "split": "dev",
+        "category": "边界问题",
+        "difficulty": "easy",
+        "source": "self_authored_phase2",
+        "author": "agentic-coding-agent contributors",
+        "version": "1.0.0",
+        "manifest_sha256": "a1534abdd2f4e7f3be8c213808b1c7ee1f2fd7a56673e2ca1cdf3d267fba41b6",
+        "test_rule": "保留第二阶段原可见与独立裁判测试；固定pytest模板"
+      }
+    },
+    {
+      "path": "/private/tmp/agentic-phase4-20261209/evaluation/local_tasks/inventory_reservation/task.json",
+      "task_id": "inventory_reservation",
+      "version": "1.0.0",
+      "task_hash": "38181a706dd4c94f49a8bcfe03676dc825c5f04ed576c016c7401b9b0b56130e",
+      "image": "coding-agent-sandbox:phase1",
+      "catalog": {
+        "task_id": "inventory_reservation",
+        "family": "inventory_reservation",
+        "split": "dev",
+        "category": "多文件依赖",
+        "difficulty": "medium",
+        "source": "self_authored",
+        "author": "agentic-coding-agent contributors",
+        "version": "1.0.0",
+        "manifest_sha256": "2fcfc1a968b2076215d2e398aa4452ca58f181f2bc77432fec6d758664de9c31",
+        "test_rule": "可见行为复现；独立最终测试覆盖边界、错误输入及不变性；固定pytest模板"
+      }
+    },
+    {
+      "path": "/private/tmp/agentic-phase4-20261209/evaluation/local_tasks/json_optional/task.json",
+      "task_id": "json_optional",
+      "version": "1.0.0",
+      "task_hash": "a727fc16d42c8355a2de778be8c6fc938061cfa9a25fcfc3de2caf0f1ff82651",
+      "image": "coding-agent-sandbox:phase1",
+      "catalog": {
+        "task_id": "json_optional",
+        "family": "json_optional",
+        "split": "dev",
+        "category": "API 使用错误",
+        "difficulty": "easy",
+        "source": "self_authored",
+        "author": "agentic-coding-agent contributors",
+        "version": "1.0.0",
+        "manifest_sha256": "f7c3d6181b2d2cea7c8fb6d46362dacdac816f861bb843b9c498da325c3dcb1c",
+        "test_rule": "可见行为复现；独立最终测试覆盖边界、错误输入及不变性；固定pytest模板"
+      }
+    },
+    {
+      "path": "/private/tmp/agentic-phase4-20261209/evaluation/local_tasks/ledger_report/task.json",
+      "task_id": "ledger_report",
+      "version": "1.0.0",
+      "task_hash": "3f1fd64b2b298bacadce37a5b0dbec3b2aaf0947d456592f396dad1900e31b29",
+      "image": "coding-agent-sandbox:phase1",
+      "catalog": {
+        "task_id": "ledger_report",
+        "family": "ledger_report",
+        "split": "dev",
+        "category": "长程修复任务",
+        "difficulty": "hard",
+        "source": "self_authored",
+        "author": "agentic-coding-agent contributors",
+        "version": "1.0.0",
+        "manifest_sha256": "62cd3748d3a8f8e39ed82d8d05e15c1dc9c87cd521bdb88b0f584d68f6f32a6c",
+        "test_rule": "可见行为复现；独立最终测试覆盖边界、错误输入及不变性；固定pytest模板"
+      }
+    },
+    {
+      "path": "/private/tmp/agentic-phase4-20261209/evaluation/dev_tasks/median_even/task.json",
+      "task_id": "median_even",
+      "version": "1.0.0",
+      "task_hash": "8424b143a4e4321cc528683b91ad6372e2260968448f07f67feee10a6e9e734f",
+      "image": "coding-agent-sandbox:phase1",
+      "catalog": {
+        "task_id": "median_even",
+        "family": "legacy_median_even",
+        "split": "dev",
+        "category": "边界问题",
+        "difficulty": "easy",
+        "source": "self_authored_phase2",
+        "author": "agentic-coding-agent contributors",
+        "version": "1.0.0",
+        "manifest_sha256": "9aa1d81982535112774900bb8911ed7c451e4a9d82f89354d72e90df49cf946d",
+        "test_rule": "保留第二阶段原可见与独立裁判测试；固定pytest模板"
+      }
+    },
+    {
+      "path": "/private/tmp/agentic-phase4-20261209/evaluation/local_tasks/merge_intervals/task.json",
+      "task_id": "merge_intervals",
+      "version": "1.0.0",
+      "task_hash": "76800dcc7fc1b28420d17b298dd6ed8ef186b180117786bed06ef853c13bd6f3",
+      "image": "coding-agent-sandbox:phase1",
+      "catalog": {
+        "task_id": "merge_intervals",
+        "family": "merge_intervals",
+        "split": "dev",
+        "category": "逻辑错误",
+        "difficulty": "medium",
+        "source": "self_authored",
+        "author": "agentic-coding-agent contributors",
+        "version": "1.0.0",
+        "manifest_sha256": "0a83f36118e97185bf682ccae2400f8e37014b7ac8f728ab273da62db9444d9f",
+        "test_rule": "可见行为复现；独立最终测试覆盖边界、错误输入及不变性；固定pytest模板"
+      }
+    },
+    {
+      "path": "/private/tmp/agentic-phase4-20261209/evaluation/dev_tasks/pagination/task.json",
+      "task_id": "pagination",
+      "version": "1.0.0",
+      "task_hash": "c7db38be1692e0ee732e983011c907b0065da27ae0eb00e5d4f12116bc8942df",
+      "image": "coding-agent-sandbox:phase1",
+      "catalog": {
+        "task_id": "pagination",
+        "family": "legacy_pagination",
+        "split": "dev",
+        "category": "边界问题",
+        "difficulty": "easy",
+        "source": "self_authored_phase2",
+        "author": "agentic-coding-agent contributors",
+        "version": "1.0.0",
+        "manifest_sha256": "1f6bf1c47cd66249a4c9620f904512b3f3b135c9c964dc385c3f60fcc4394666",
+        "test_rule": "保留第二阶段原可见与独立裁判测试；固定pytest模板"
+      }
+    },
+    {
+      "path": "/private/tmp/agentic-phase4-20261209/evaluation/dev_tasks/parse_port/task.json",
+      "task_id": "parse_port",
+      "version": "1.0.0",
+      "task_hash": "8c904507dee793a17a4df700f221ca892d3d7668702fa29678ca6fc595a813b2",
+      "image": "coding-agent-sandbox:phase1",
+      "catalog": {
+        "task_id": "parse_port",
+        "family": "legacy_parse_port",
+        "split": "dev",
+        "category": "异常处理",
+        "difficulty": "easy",
+        "source": "self_authored_phase2",
+        "author": "agentic-coding-agent contributors",
+        "version": "1.0.0",
+        "manifest_sha256": "a7bf1970c9bc9ca954bd0f30313467fd27482e17ab64c12d848b7b4819a906db",
+        "test_rule": "保留第二阶段原可见与独立裁判测试；固定pytest模板"
+      }
+    },
+    {
+      "path": "/private/tmp/agentic-phase4-20261209/evaluation/dev_tasks/pricing_tax/task.json",
+      "task_id": "pricing_tax",
+      "version": "1.0.0",
+      "task_hash": "e5cb82f90e5bea388f9eb91f9a4bab6c369f5505f5d224d024c371f46f264d42",
+      "image": "coding-agent-sandbox:phase1",
+      "catalog": {
+        "task_id": "pricing_tax",
+        "family": "legacy_pricing_tax",
+        "split": "dev",
+        "category": "多文件依赖",
+        "difficulty": "medium",
+        "source": "self_authored_phase2",
+        "author": "agentic-coding-agent contributors",
+        "version": "1.0.0",
+        "manifest_sha256": "f4125b41b47b267b84552c210eeaeda969bbaca2080dd30d7da968e0ab3fb9fa",
+        "test_rule": "保留第二阶段原可见与独立裁判测试；固定pytest模板"
+      }
+    },
+    {
+      "path": "/private/tmp/agentic-phase4-20261209/evaluation/dev_tasks/safe_divide/task.json",
+      "task_id": "safe_divide",
+      "version": "1.0.0",
+      "task_hash": "caef3a813bf19f6316b74990233f89176329387edba1cb798ae51d7eba108f61",
+      "image": "coding-agent-sandbox:phase1",
+      "catalog": {
+        "task_id": "safe_divide",
+        "family": "legacy_safe_divide",
+        "split": "dev",
+        "category": "异常处理",
+        "difficulty": "easy",
+        "source": "self_authored_phase2",
+        "author": "agentic-coding-agent contributors",
+        "version": "1.0.0",
+        "manifest_sha256": "5ad7fadf4ce08dfbe1e8645d84756e0042c3ce5572acfc72449eeda176944987",
+        "test_rule": "保留第二阶段原可见与独立裁判测试；固定pytest模板"
+      }
+    },
+    {
+      "path": "/private/tmp/agentic-phase4-20261209/evaluation/dev_tasks/slug_service/task.json",
+      "task_id": "slug_service",
+      "version": "1.0.0",
+      "task_hash": "47bd5859d1326dc5da86ddaedbe8d4426e395fee5d29028dbcadd5c5f783ca65",
+      "image": "coding-agent-sandbox:phase1",
+      "catalog": {
+        "task_id": "slug_service",
+        "family": "legacy_slug_service",
+        "split": "dev",
+        "category": "多文件依赖",
+        "difficulty": "medium",
+        "source": "self_authored_phase2",
+        "author": "agentic-coding-agent contributors",
+        "version": "1.0.0",
+        "manifest_sha256": "43739cb210b47659e9c7622d7ab1f24f58ae1691c32f1eb059bf4c4e713d6dce",
+        "test_rule": "保留第二阶段原可见与独立裁判测试；固定pytest模板"
+      }
+    },
+    {
+      "path": "/private/tmp/agentic-phase4-20261209/evaluation/dev_tasks/unique_stable/task.json",
+      "task_id": "unique_stable",
+      "version": "1.0.0",
+      "task_hash": "2d2bc6b550ef94743fb0fb4797c4864262ac7fbe489725a1c73f3327d327e958",
+      "image": "coding-agent-sandbox:phase1",
+      "catalog": {
+        "task_id": "unique_stable",
+        "family": "legacy_unique_stable",
+        "split": "dev",
+        "category": "回归问题",
+        "difficulty": "easy",
+        "source": "self_authored_phase2",
+        "author": "agentic-coding-agent contributors",
+        "version": "1.0.0",
+        "manifest_sha256": "bc668b18b0d2ae3ade53f9b8cf0243f9f052eb37ba05e7df66ca04b3a64205b3",
+        "test_rule": "保留第二阶段原可见与独立裁判测试；固定pytest模板"
+      }
+    },
+    {
+      "path": "/private/tmp/agentic-phase4-20261209/evaluation/local_tasks/workflow_batch/task.json",
+      "task_id": "workflow_batch",
+      "version": "1.0.0",
+      "task_hash": "6efffc4dd28550a65a15306be95ed4aaa0324f567feaab853dc1ea66a7f43874",
+      "image": "coding-agent-sandbox:phase1",
+      "catalog": {
+        "task_id": "workflow_batch",
+        "family": "workflow_batch",
+        "split": "dev",
+        "category": "长程修复任务",
+        "difficulty": "hard",
+        "source": "self_authored",
+        "author": "agentic-coding-agent contributors",
+        "version": "1.0.0",
+        "manifest_sha256": "f18bb026729c75955173cc4c70ee5d48b3bc4532356ebe613960c3edf2ec9969",
+        "test_rule": "可见行为复现；独立最终测试覆盖边界、错误输入及不变性；固定pytest模板"
+      }
+    }
+  ],
+  "implementation_hash": "2eaf23f0fa97c269c819dc97c11724a6118744e0e40c1cd6cc4ead61a76ebaf5",
+  "runtime_versions": {
+    "deepagents": "0.7.41",
+    "langgraph": "1.2.24",
+    "langchain": "1.5.2",
+    "langchain-core": "1.8.4",
+    "langchain-openai": "1.8.5",
+    "pydantic": "2.14.4"
+  },
+  "python_version": "3.14.6 (v3.14.6:c63aec69bd5, Jun 10 2026, 08:07:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "image_digests": {
+    "coding-agent-sandbox:phase1": null
+  },
+  "supplemental_input_hashes": {},
+  "fingerprint": "e0b3e6ba45d788b3f05e6dedf069264c7b37590b2c8eff1a4f7745bdd2c36016",
+  "dry_run": true,
+  "forecast": {
+    "task_count": 20,
+    "job_count": 300,
+    "model_calls_limit": 3600,
+    "tool_calls_limit": 7200,
+    "output_tokens_limit": 7372800,
+    "total_tokens_target": null,
+    "input_tokens_per_call_assumption": null,
+    "cost_usd_scenario_estimate": null,
+    "cost_is_hard_cap": false,
+    "missing_cost_reason": "需要用户提供型号对应单价及输入词元估计"
+  }
+}

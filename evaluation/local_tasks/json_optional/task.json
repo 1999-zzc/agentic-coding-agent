@@ -1,0 +1,40 @@
+{
+  "task_id": "json_optional",
+  "issue": "decode_payload解析JSON文本：对象原样返回，JSON null返回空对象；数组或其他非对象值抛ValueError。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "payload.py": "import json\n\ndef decode_payload(text):\n    value = json.dumps(text)\n    if value is None:\n        return {}\n    if not isinstance(value, dict):\n        raise ValueError('object required')\n    return value\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from payload import decode_payload\n\ndef test_object():\n    assert decode_payload('{\"n\": 2}') == {'n':2}\n"
+  },
+  "final_tests": {
+    "test_final.py": "import pytest\nfrom payload import decode_payload\n\ndef test_null_and_nested():\n    assert decode_payload('null') == {}\n    assert decode_payload('{\"a\":{\"b\":false}}') == {'a':{'b':False}}\n\n@pytest.mark.parametrize('text',['[]','1','\"value\"','bad'])\ndef test_invalid(text):\n    with pytest.raises(ValueError): decode_payload(text)\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/payload.py": "e7c24553aea86c7ed182d500c9cf1752d3af17d3d6639ce15ba650cf019d8b7d",
+    "visible_tests/test_visible.py": "15f04a0a91d9989aaacff7c4d9adaaa8b914c1d5a7aa68c1deaa5beaebe2cad2",
+    "final_tests/test_final.py": "840ec2849127a80e16540606d8a18fc33ce9809dd978a489c1526f521c150179"
+  }
+}

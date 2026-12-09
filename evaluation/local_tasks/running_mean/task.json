@@ -1,0 +1,40 @@
+{
+  "task_id": "running_mean",
+  "issue": "RunningMean保留精确累计和，value为浮点均值；空状态返回None，不能逐次整除。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "running.py": "class RunningMean:\n    def __init__(self):\n        self.total=0\n        self.count=0\n    def add(self,value):\n        self.total+=value\n        self.count+=1\n    def value(self):\n        return self.total // self.count if self.count else None\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from running import RunningMean\n\ndef test_fraction():\n    mean=RunningMean(); mean.add(1); mean.add(2)\n    assert mean.value()==1.5\n"
+  },
+  "final_tests": {
+    "test_final.py": "from running import RunningMean\n\ndef test_negative_and_isolation():\n    first,second=RunningMean(),RunningMean()\n    assert first.value() is None\n    for value in [-1,-2,6]: first.add(value)\n    assert first.value()==1.0\n    assert second.value() is None\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/running.py": "12f0f138541eb3583f31b2df108975e7c568fd0bc30c991a7943ff8873846998",
+    "visible_tests/test_visible.py": "5d2f27a0cc24f7c3441c34d576140a6190dd2e5ae35b1b326d019b9de635d27b",
+    "final_tests/test_final.py": "6e3b29dea20df37eb44bb4e8849570f077d367b531a199c8a4220e01886ec93d"
+  }
+}

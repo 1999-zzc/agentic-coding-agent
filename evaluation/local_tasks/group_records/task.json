@@ -1,0 +1,40 @@
+{
+  "task_id": "group_records",
+  "issue": "按记录的team分组；各组列表独立，保持组内输入顺序，不改变记录。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "grouping.py": "def group_by_team(records):\n    groups = dict.fromkeys((item['team'] for item in records), [])\n    for item in records:\n        groups[item['team']].append(item['name'])\n    return groups\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from grouping import group_by_team\n\ndef test_groups_independent():\n    assert group_by_team([{'team':'a','name':'Ada'},{'team':'b','name':'Bob'}]) == {'a':['Ada'],'b':['Bob']}\n"
+  },
+  "final_tests": {
+    "test_final.py": "from grouping import group_by_team\n\ndef test_order_and_empty():\n    data=[{'team':'a','name':'x'},{'team':'a','name':'y'},{'team':'b','name':'z'}]\n    result=group_by_team(data)\n    assert result == {'a':['x','y'],'b':['z']}\n    result['a'].append('later')\n    assert result['b'] == ['z']\n    assert group_by_team([]) == {}\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/grouping.py": "53a9d61c5e536bc01a9565e083ab1263dd28e34a0a7b08c3e30d793bc4997686",
+    "visible_tests/test_visible.py": "5dcabb7b10bf0fe6a3bdd408c2d24c1f1e9a3d124a804b205e0f52582c9645c0",
+    "final_tests/test_final.py": "6e0d360b7bb9b8877d3e7b2f9bc1444f2cedd28d227a0dce245b676b95ceaedd"
+  }
+}

@@ -1,0 +1,19 @@
+........................................................................ [ 16%]
+..............................................................s.......ss [ 33%]
+ssssssssssssssssssssssssssss..........................................ss [ 50%]
+sssssssss............................................................... [ 66%]
+........................................................................ [ 83%]
+..................................................................s..... [100%]
+=============================== warnings summary ===============================
+../../../Users/zzc/Projects/agentic-coding-agent/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: 17 warnings
+  /Users/zzc/Projects/agentic-coding-agent/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_docker_integration.py:12: 设置 RUN_DOCKER_TESTS=1 启用真实容器验收
+SKIPPED [30] tests/test_local_benchmark_docker.py:205: 新任务契约仅允许真实Docker验收
+SKIPPED [10] tests/test_multifile_docker.py:46: 显式启用真实 Docker 验收
+SKIPPED [1] tests/test_multifile_docker.py:66: 显式启用真实 Docker 验收
+SKIPPED [1] tests/test_verifier_phase3.py:202: 静态检查真实容器验收需显式启用
+389 passed, 43 skipped, 17 warnings in 7.86s

@@ -1,0 +1,25 @@
+{
+  "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+  "architecture": "arm64",
+  "python": "3.14.6 (v3.14.6:c63aec69bd5, Jun 10 2026, 08:07:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "docker_cli": null,
+  "docker_desktop": false,
+  "packages": {
+    "deepagents": "0.7.41",
+    "langgraph": "1.2.24",
+    "langchain": "1.5.2",
+    "langchain-core": "1.8.4",
+    "pydantic": "2.14.4",
+    "swebench": null,
+    "datasets": null
+  },
+  "source_base_commit": "b4b2b5d",
+  "provider_key_presence_only": {
+    "OPENAI_API_KEY": false,
+    "ANTHROPIC_API_KEY": false,
+    "GOOGLE_API_KEY": false
+  },
+  "provider_requests": 0,
+  "paid_authorization": false,
+  "test_interpreter_note": "复用原仓库已安装框架环境；项目模块从本次工作副本加载，不升级原环境。"
+}

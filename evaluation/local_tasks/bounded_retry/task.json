@@ -1,0 +1,40 @@
+{
+  "task_id": "bounded_retry",
+  "issue": "retry只重试TransientError，最多attempts次；成功立即返回，最终保留原TransientError，不重试其他异常。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "retrying.py": "class TransientError(Exception):\n    pass\n\ndef retry(operation, attempts):\n    if attempts < 1:\n        raise ValueError('positive attempts required')\n    for attempt in range(attempts):\n        try:\n            return operation()\n        except Exception:\n            if attempt == attempts - 1:\n                raise\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "import pytest\nfrom retrying import retry\n\ndef test_nontransient_not_retried():\n    calls=[]\n    def bad():\n        calls.append(1)\n        raise ValueError('bad')\n    with pytest.raises(ValueError): retry(bad,3)\n    assert len(calls) == 1\n"
+  },
+  "final_tests": {
+    "test_final.py": "import pytest\nfrom retrying import retry, TransientError\n\ndef test_transient_then_ok():\n    calls=[]\n    def work():\n        calls.append(1)\n        if len(calls)<2: raise TransientError('later')\n        return 9\n    assert retry(work,3)==9\n    assert len(calls)==2\n\ndef test_limit_and_original():\n    error=TransientError('always')\n    def bad(): raise error\n    with pytest.raises(TransientError) as caught: retry(bad,2)\n    assert caught.value is error\n    with pytest.raises(ValueError): retry(bad,0)\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/retrying.py": "6601113dc84289c1580527d2cf074af22abb86185c5cebc87850231bb522c37c",
+    "visible_tests/test_visible.py": "bcff7bd93b3ac1725dff38050df56f44aee25c15d2364b4f2a3929ea11ea9481",
+    "final_tests/test_final.py": "18f8abb74e8e305b5d6d30d81850d2a6fcb5480cbe46ee44a87d10c7835e8be8"
+  }
+}

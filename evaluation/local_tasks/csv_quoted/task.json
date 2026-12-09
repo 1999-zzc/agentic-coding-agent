@@ -1,0 +1,40 @@
+{
+  "task_id": "csv_quoted",
+  "issue": "parse_row解析单行CSV，正确保留引号内逗号与转义双引号，不读取真实文件。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "csv_row.py": "def parse_row(text):\n    return text.split(',')\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from csv_row import parse_row\n\ndef test_quoted_comma():\n    assert parse_row('a,\"b,c\",d')==['a','b,c','d']\n"
+  },
+  "final_tests": {
+    "test_final.py": "from csv_row import parse_row\n\ndef test_quotes_empty_and_unicode():\n    assert parse_row('\"a\"\"b\",,中')==['a\"b','','中']\n    assert parse_row('plain')==['plain']\n    assert parse_row(',')==['','']\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/csv_row.py": "7eb539f29963697c6d8826fa444d99f4962ae5b4b4c3192aa6078c6ed41a220a",
+    "visible_tests/test_visible.py": "803feb38376de9fd25b4ef778120c8a08b64b56e69be247203361471323d1092",
+    "final_tests/test_final.py": "af25f2524de2f52efb0939a2c53a8783f58cebc1eee75a61bb04f2c3e4475997"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "task_id": "cart_discount",
+  "issue": "购物车总额先按数量计算小计，再按百分比折扣，Decimal四舍五入到两位；拒绝负价格、数量与无效折扣。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "cart_validation.py": "def validate(price,quantity,discount):\n    if price < 0 or quantity < 0 or not 0 <= discount <= 100:\n        raise ValueError('invalid cart')\n",
+    "cart_money.py": "from decimal import Decimal, ROUND_HALF_UP\n\ndef discounted(price,quantity,discount):\n    return (Decimal(str(price)) * quantity - Decimal(str(discount))).quantize(Decimal('0.01'),rounding=ROUND_HALF_UP)\n",
+    "cart.py": "from cart_validation import validate\nfrom cart_money import discounted\n\ndef total(price,quantity,discount=0):\n    validate(price,quantity,discount)\n    return discounted(price,quantity,discount)\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from decimal import Decimal\nfrom cart import total\n\ndef test_percent_after_quantity():\n    assert total('10.00',3,20)==Decimal('24.00')\n"
+  },
+  "final_tests": {
+    "test_final.py": "import pytest\nfrom decimal import Decimal\nfrom cart import total\n\ndef test_rounding_zero_and_validation():\n    assert total(1.005,1)==Decimal('1.01')\n    assert total(5,0,10)==Decimal('0.00')\n    assert total(9,3,100)==Decimal('0.00')\n    for args in [(-1,1,0),(1,-1,0),(1,1,101)]:\n        with pytest.raises(ValueError): total(*args)\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/cart_validation.py": "df4ba52f6f4d3cce23b6919ef5f5a1bc57669d2598b2d74291c4ad43168fc319",
+    "sources/cart_money.py": "045ca8513ab85f36bac7c21ba2d4b7f34037c0cd4dbdd49f0458878d15e4f31e",
+    "sources/cart.py": "0912b61fabc3fe55a10aad9ff6062f5340286560d528671d98b9ae6e31ffa566",
+    "visible_tests/test_visible.py": "ca8730fd4e1b3d86e21b7a507905ff6cb05f9930ae54c16f44749cd5d0765af5",
+    "final_tests/test_final.py": "a1e6af2c4a262feb13b36c236f437fa456b9ed84debf6049b4defa7f9228c328"
+  }
+}

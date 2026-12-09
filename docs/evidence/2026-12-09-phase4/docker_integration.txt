@@ -1,0 +1,354 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                              [100%]
+=================================== FAILURES ===================================
+_______________________ test_bug_reproduce_fix_and_pass ________________________
+tests/test_docker_integration.py:18: in test_bug_reproduce_fix_and_pass
+    with DockerSandbox(Settings(model="test")) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+__ test_new_local_task_then_controller_reference_in_fresh_judge[bfs_shortest] __
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+_ test_new_local_task_then_controller_reference_in_fresh_judge[binary_search_first] _
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+_ test_new_local_task_then_controller_reference_in_fresh_judge[bounded_retry] __
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+_ test_new_local_task_then_controller_reference_in_fresh_judge[cart_discount] __
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+_ test_new_local_task_then_controller_reference_in_fresh_judge[chunk_generator] _
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+_ test_new_local_task_then_controller_reference_in_fresh_judge[config_overlay] _
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+_ test_new_local_task_then_controller_reference_in_fresh_judge[context_cleanup] _
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+___ test_new_local_task_then_controller_reference_in_fresh_judge[csv_quoted] ___
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+____ test_new_local_task_then_controller_reference_in_fresh_judge[env_flag] ____
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+__ test_new_local_task_then_controller_reference_in_fresh_judge[event_replay] __
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+_ test_new_local_task_then_controller_reference_in_fresh_judge[exception_chain] _
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+_ test_new_local_task_then_controller_reference_in_fresh_judge[filesystem_paths] _
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+_ test_new_local_task_then_controller_reference_in_fresh_judge[group_records] __
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+___ test_new_local_task_then_controller_reference_in_fresh_judge[import_map] ___
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+_ test_new_local_task_then_controller_reference_in_fresh_judge[inventory_reservation] _
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+_ test_new_local_task_then_controller_reference_in_fresh_judge[json_optional] __
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+_ test_new_local_task_then_controller_reference_in_fresh_judge[ledger_report] __
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+__ test_new_local_task_then_controller_reference_in_fresh_judge[linked_cycle] __
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+___ test_new_local_task_then_controller_reference_in_fresh_judge[lru_touch] ____
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+__ test_new_local_task_then_controller_reference_in_fresh_judge[mail_routing] __
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+_ test_new_local_task_then_controller_reference_in_fresh_judge[merge_intervals] _
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+_ test_new_local_task_then_controller_reference_in_fresh_judge[nested_lookup] __
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+_ test_new_local_task_then_controller_reference_in_fresh_judge[partition_stable] _
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+_ test_new_local_task_then_controller_reference_in_fresh_judge[report_pipeline] _
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+__ test_new_local_task_then_controller_reference_in_fresh_judge[running_mean] __
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+___ test_new_local_task_then_controller_reference_in_fresh_judge[stack_min] ____
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+_ test_new_local_task_then_controller_reference_in_fresh_judge[timezone_epoch] _
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+___ test_new_local_task_then_controller_reference_in_fresh_judge[url_query] ____
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+__ test_new_local_task_then_controller_reference_in_fresh_judge[utf8_length] ___
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+_ test_new_local_task_then_controller_reference_in_fresh_judge[workflow_batch] _
+tests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+__________ test_task_bug_then_known_patch_in_fresh_judge[cache_none] ___________
+tests/test_multifile_docker.py:50: in test_task_bug_then_known_patch_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+_________ test_task_bug_then_known_patch_in_fresh_judge[clamp_bounds] __________
+tests/test_multifile_docker.py:50: in test_task_bug_then_known_patch_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+_________ test_task_bug_then_known_patch_in_fresh_judge[inclusive_sum] _________
+tests/test_multifile_docker.py:50: in test_task_bug_then_known_patch_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+__________ test_task_bug_then_known_patch_in_fresh_judge[median_even] __________
+tests/test_multifile_docker.py:50: in test_task_bug_then_known_patch_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+__________ test_task_bug_then_known_patch_in_fresh_judge[pagination] ___________
+tests/test_multifile_docker.py:50: in test_task_bug_then_known_patch_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+__________ test_task_bug_then_known_patch_in_fresh_judge[parse_port] ___________
+tests/test_multifile_docker.py:50: in test_task_bug_then_known_patch_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+__________ test_task_bug_then_known_patch_in_fresh_judge[pricing_tax] __________
+tests/test_multifile_docker.py:50: in test_task_bug_then_known_patch_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+__________ test_task_bug_then_known_patch_in_fresh_judge[safe_divide] __________
+tests/test_multifile_docker.py:50: in test_task_bug_then_known_patch_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+_________ test_task_bug_then_known_patch_in_fresh_judge[slug_service] __________
+tests/test_multifile_docker.py:50: in test_task_bug_then_known_patch_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+_________ test_task_bug_then_known_patch_in_fresh_judge[unique_stable] _________
+tests/test_multifile_docker.py:50: in test_task_bug_then_known_patch_in_fresh_judge
+    with DockerSandbox(settings, isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+_____________ test_testfiles_are_root_owned_and_final_tests_absent _____________
+tests/test_multifile_docker.py:82: in test_testfiles_are_root_owned_and_final_tests_absent
+    with DockerSandbox(Settings(model="test"), isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+__ test_container_static_check_never_executes_source_and_reports_syntax_error __
+tests/test_verifier_phase3.py:216: in test_container_static_check_never_executes_source_and_reports_syntax_error
+    with DockerSandbox(Settings(model="test"), isolated_tests=True) as sandbox:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sandbox/docker.py:159: in __enter__
+    raise SandboxError("未找到 Docker；禁止回退到宿主机执行")
+E   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行
+=============================== warnings summary ===============================
+../../../Users/zzc/Projects/agentic-coding-agent/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: 17 warnings
+  /Users/zzc/Projects/agentic-coding-agent/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_docker_integration.py::test_bug_reproduce_fix_and_pass - sa...
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[bfs_shortest]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[binary_search_first]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[bounded_retry]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[cart_discount]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[chunk_generator]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[config_overlay]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[context_cleanup]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[csv_quoted]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[env_flag]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[event_replay]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[exception_chain]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[filesystem_paths]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[group_records]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[import_map]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[inventory_reservation]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[json_optional]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[ledger_report]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[linked_cycle]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[lru_touch]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[mail_routing]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[merge_intervals]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[nested_lookup]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[partition_stable]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[report_pipeline]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[running_mean]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[stack_min]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[timezone_epoch]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[url_query]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[utf8_length]
+FAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[workflow_batch]
+FAILED tests/test_multifile_docker.py::test_task_bug_then_known_patch_in_fresh_judge[cache_none]
+FAILED tests/test_multifile_docker.py::test_task_bug_then_known_patch_in_fresh_judge[clamp_bounds]
+FAILED tests/test_multifile_docker.py::test_task_bug_then_known_patch_in_fresh_judge[inclusive_sum]
+FAILED tests/test_multifile_docker.py::test_task_bug_then_known_patch_in_fresh_judge[median_even]
+FAILED tests/test_multifile_docker.py::test_task_bug_then_known_patch_in_fresh_judge[pagination]
+FAILED tests/test_multifile_docker.py::test_task_bug_then_known_patch_in_fresh_judge[parse_port]
+FAILED tests/test_multifile_docker.py::test_task_bug_then_known_patch_in_fresh_judge[pricing_tax]
+FAILED tests/test_multifile_docker.py::test_task_bug_then_known_patch_in_fresh_judge[safe_divide]
+FAILED tests/test_multifile_docker.py::test_task_bug_then_known_patch_in_fresh_judge[slug_service]
+FAILED tests/test_multifile_docker.py::test_task_bug_then_known_patch_in_fresh_judge[unique_stable]
+FAILED tests/test_multifile_docker.py::test_testfiles_are_root_owned_and_final_tests_absent
+FAILED tests/test_verifier_phase3.py::test_container_static_check_never_executes_source_and_reports_syntax_error
+43 failed, 389 deselected, 17 warnings in 0.34s

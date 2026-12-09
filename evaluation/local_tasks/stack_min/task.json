@@ -1,0 +1,40 @@
+{
+  "task_id": "stack_min",
+  "issue": "MinStack支持重复最小值；pop返回栈顶，minimum返回当前最小值，空栈两者都抛IndexError。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "min_stack.py": "class MinStack:\n    def __init__(self):\n        self.values=[]\n        self.mins=[]\n    def push(self,value):\n        self.values.append(value)\n        if not self.mins or value < self.mins[-1]: self.mins.append(value)\n    def pop(self):\n        value=self.values.pop()\n        if value==self.mins[-1]: self.mins.pop()\n        return value\n    def minimum(self):\n        return self.mins[-1]\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from min_stack import MinStack\n\ndef test_duplicate_min_survives_pop():\n    stack=MinStack(); stack.push(1); stack.push(1); stack.pop()\n    assert stack.minimum()==1\n"
+  },
+  "final_tests": {
+    "test_final.py": "import pytest\nfrom min_stack import MinStack\n\ndef test_interleaving_and_empty():\n    stack=MinStack()\n    for value in [3,2,4,-1]: stack.push(value)\n    assert stack.minimum()==-1 and stack.pop()==-1\n    assert stack.minimum()==2 and stack.pop()==4\n    assert stack.pop()==2 and stack.minimum()==3\n    assert stack.pop()==3\n    with pytest.raises(IndexError): stack.pop()\n    with pytest.raises(IndexError): stack.minimum()\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/min_stack.py": "c99836eb71df9dfbd68c11fd036cbd12a3c61abdd317669c32c3a6ccb2ce70ce",
+    "visible_tests/test_visible.py": "90e318df99bc80c5b99e6728535426850ac350abff9491a4acc82b1bb4952672",
+    "final_tests/test_final.py": "bc0026fcf0d2daeaa92a82738dab192559844870310a1ab0d39c486211d08e1a"
+  }
+}

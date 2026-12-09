@@ -1,0 +1,55 @@
+{
+  "benchmark": "swebench_subset",
+  "dataset": "SWE-bench/SWE-bench_Verified",
+  "dataset_revision": "78f471bf655a3137b2e8a75af1501690ec009ec3",
+  "official_commit": "490635b2e9e775dca1e1d6b40ce9dbcff91e780f",
+  "metadata_source": "https://datasets-server.huggingface.co/rows?dataset=SWE-bench%2FSWE-bench_Verified&config=default&split=test&offset=0&length=25",
+  "metadata_observed_at": "2026-12-09",
+  "public_snapshot_sha256": "6d67426e0b286774bf7c9a7bf3ce1d6e398268ca9d92f19e78f53a9bde1b394d",
+  "revision_note": "HF metadata API核实数据集commit；rows API不支持指定revision，正式运行必须用固定revision重新下载并逐实例比较repo/base_commit/image，不能把此快照当作可执行裁判数据。",
+  "selection_rule": "服务器前25条公开元数据按instance_id排序；前5调试、后20正式；未读取patch/test_patch/裁判标签或执行结果。",
+  "scope_note": "仅25例工程子集，Astropy占多数；不能作为完整SWE-bench成绩或代表性采样。",
+  "status": "metadata_frozen_not_executed",
+  "repetitions": 3,
+  "requires_paid_authorization": true,
+  "subset": "debug",
+  "instance_ids": [
+    "astropy__astropy-12907",
+    "astropy__astropy-13033",
+    "astropy__astropy-13236",
+    "astropy__astropy-13398",
+    "astropy__astropy-13453"
+  ],
+  "instances": [
+    {
+      "instance_id": "astropy__astropy-12907",
+      "repo": "astropy/astropy",
+      "base_commit": "d16bfe05a744909de4b27f5875fe0d4ed41ce607",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-12907:latest"
+    },
+    {
+      "instance_id": "astropy__astropy-13033",
+      "repo": "astropy/astropy",
+      "base_commit": "298ccb478e6bf092953bca67a3d29dc6c35f6752",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-13033:latest"
+    },
+    {
+      "instance_id": "astropy__astropy-13236",
+      "repo": "astropy/astropy",
+      "base_commit": "6ed769d58d89380ebaa1ef52b300691eefda8928",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-13236:latest"
+    },
+    {
+      "instance_id": "astropy__astropy-13398",
+      "repo": "astropy/astropy",
+      "base_commit": "6500928dc0e57be8f06d1162eacc3ba5e2eff692",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-13398:latest"
+    },
+    {
+      "instance_id": "astropy__astropy-13453",
+      "repo": "astropy/astropy",
+      "base_commit": "19cc80471739bcb67b7e8099246b391c355023ee",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-13453:latest"
+    }
+  ]
+}

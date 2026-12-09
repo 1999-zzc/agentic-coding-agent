@@ -111,3 +111,17 @@ START → planner → executor → step_verification → next_step
 `ContextSelector` 提供最近历史与相关性选择，优先保留失败证据、完整测试标识、路径和完成步骤。默认词元计数是字节启发式估算，并标记估算；预算只约束经验附加文本，不冒充整个会话或供应商账单。关键区超额明确失败。Deep Agents（深度智能体框架）原有摘要中间件继续负责完整会话，不新增模型摘要流程。
 
 调用链：`CLI → StrategyContext → RecoveryStrategy → Planner → DeepAgents步骤执行 → Verifier → FailureClassifier → AdaptivePolicy → ReflectionEngine/恢复动作 → 独立最终裁判 → END`。尝试与决策保存于结构化结果及轨迹，经验落入 `memory.jsonl`（逐行JSON）；阶段预算前后记录额外调用成本，缺失词元保留缺失。当前仍无真实容器与模型效果证据，保留响应后词元核对、边界时间检查及同进程裁判局限。详见 `docs/learning/phase3_reflection_replanning.md`。
+
+# Phase 4（第四阶段）统一评测与官方子集适配
+
+新增评测层复用原策略、预算和裁判，原单任务入口继续可用。`evaluation/contracts.py` 将共享执行条件与算法变体分离；变体不能修改模型、预算、工具和沙箱资源。`catalog.py` 管理40项任务的家族分区、来源、难度与摘要；开发/独立测试各20项，原10项开发任务不改写。
+
+`benchmark.py → prepare_plan → run_experiment → execute_job → evaluation.worker → agents.cli或SWE适配 → EvaluationRecord → metrics/report`。默认只预检，冻结任务/实现/模型配置和已存在镜像摘要；正式运行必须补齐快照版本、累计词元目标、费用假设以及对应指纹的明确授权。所有估计与实际用量分开，未知费用不能补成真实成本。
+
+每个任务、变体、重复编号有唯一key；受控并发在独立可信进程调度目标容器。样本使用全新输出和初始环境，超时先发终止信号并等待有限清理，再强杀；按唯一标签回收容器。原子样本文件与可重建JSONL（逐行JSON）索引支持已完成任务跳过，配置/身份/产物摘要漂移拒绝恢复，不恢复Agent（智能体）内部状态。清理错误单独保存，不能覆盖原始失败。
+
+`metrics.py` 保留失败、超时、预算和环境故障的全任务分母，另报预定义有效环境集合；缺失指标单列覆盖率。重复先按任务聚合，配对按任务/版本/重复编号并检查任务摘要，任务簇重采样区间不当作无条件显著性结论。`ablation.py` 预注册A–E比较及五项消融，规划依赖导致的联合替代明确记录；局部分类开关只关闭特定动作映射，不移除环境/预算/权限安全规则。
+
+`report.py` 输出指标表、失败分析、配对/分层分析、报告及观测图表，工程夹具不能冒充正式数据。无正式样本时指标缺失、不生成结果图表并明确数据不足，不提供虚构成功率。
+
+`SWEInstance` 仅公开问题和仓库身份；原始答案、隐藏测试及判据留在控制器。适配器固定官方代码/数据版本，恢复真实初始Git提交，导出容器内合法补丁，终局复用官方脚本和F2P/P2P（失败转通过及原通过保持通过）判定。已核查官方通用容器存在SYS_ADMIN（系统管理能力）冲突，默认阻止直接路径；严格安全适配及镜像隐藏材料审计仍需真实环境验收。统一调度中官方子集独立标记，不能用自建TaskSpec成绩代替官方判定。真实5+20实例仅冻结元信息，尚无官方成绩。详见 `docs/swebench_setup.md` 与 `docs/learning/phase4_evaluation.md`。

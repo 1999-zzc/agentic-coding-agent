@@ -1,0 +1,40 @@
+{
+  "task_id": "nested_lookup",
+  "issue": "lookup按键序列查嵌套dict；仅缺失或非dict路径返回default，存在的None/False/0必须保留。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "lookup.py": "def lookup(mapping, keys, default=None):\n    current=mapping\n    for key in keys:\n        if not isinstance(current,dict) or key not in current:\n            return default\n        current=current[key]\n    return current or default\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from lookup import lookup\n\ndef test_falsy_present():\n    assert lookup({'a':{'b':0}},['a','b'],9)==0\n"
+  },
+  "final_tests": {
+    "test_final.py": "from lookup import lookup\n\ndef test_none_false_and_missing():\n    assert lookup({'a':None},['a'],'fallback') is None\n    assert lookup({'a':False},['a'],True) is False\n    assert lookup({'a':1},['a','b'],7)==7\n    assert lookup({},['missing'],7)==7\n    value={'x':1}; assert lookup(value,[]) is value\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/lookup.py": "9d2fe5566b149074443bdeadfb3df29060daf529056aacb3700b37ef29e59023",
+    "visible_tests/test_visible.py": "5dd9e90bcbb264d47d68fd3703e983217b35c205194d5b60fc6e8974415420ea",
+    "final_tests/test_final.py": "6b734e6d0cdb8171b61035064a5e47226bcecc0985567d4472b4ec95f5fe9237"
+  }
+}

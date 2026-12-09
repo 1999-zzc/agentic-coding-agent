@@ -1,0 +1,16 @@
+usage: python -m evaluation.benchmark [-h] --config CONFIG --output OUTPUT
+                                      [--dry-run] [--execute]
+                                      [--authorize-paid-run AUTHORIZE_PAID_RUN]
+                                      [--probe-environment] [--report-only]
+
+可复现智能体评测：默认无密钥预检
+
+options:
+  -h, --help            show this help message and exit
+  --config CONFIG
+  --output OUTPUT
+  --dry-run
+  --execute
+  --authorize-paid-run AUTHORIZE_PAID_RUN
+  --probe-environment
+  --report-only

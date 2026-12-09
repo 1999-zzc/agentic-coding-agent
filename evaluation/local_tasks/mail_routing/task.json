@@ -1,0 +1,42 @@
+{
+  "task_id": "mail_routing",
+  "issue": "路由以邮件最后一个@后的域名查找，不区分大小写，去掉地址周围空白；没有@或域名为空必须ValueError。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "mail_address.py": "def domain_of(address):\n    cleaned=address.strip()\n    if '@' not in cleaned or not cleaned.rsplit('@',1)[1]:\n        raise ValueError('invalid address')\n    return cleaned.split('@',1)[1]\n",
+    "mail_router.py": "from mail_address import domain_of\n\ndef route(address,routes):\n    return routes.get(domain_of(address))\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from mail_router import route\n\ndef test_domain_normalization():\n    assert route(' user@EXAMPLE.COM ',{'example.com':'primary'})=='primary'\n"
+  },
+  "final_tests": {
+    "test_final.py": "import pytest\nfrom mail_router import route\n\ndef test_last_separator_missing_and_errors():\n    assert route('quoted@local@example.org',{'example.org':'ok'})=='ok'\n    assert route('user@unknown',{}) is None\n    for address in ['invalid','user@']:\n        with pytest.raises(ValueError): route(address,{})\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/mail_address.py": "9739ee0f87667141a7a74330dc9621de112e7f2bf8bcd29de6ddf2e0128d58bb",
+    "sources/mail_router.py": "32c68eb7f17ca22516cb1ec81b639e249ba9bcd09eba1d2f50953d6ac72b6dcb",
+    "visible_tests/test_visible.py": "f175128a5221c9b507dd2eda07eaad85a1667a48e01471ad736a2b9f86a7536f",
+    "final_tests/test_final.py": "28d4d63a0e555d7ca6eec9de3ef4d939a3645c0f58ebbf0ec60a4f69db917873"
+  }
+}

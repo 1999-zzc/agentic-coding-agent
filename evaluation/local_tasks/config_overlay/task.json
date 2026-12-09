@@ -1,0 +1,42 @@
+{
+  "task_id": "config_overlay",
+  "issue": "配置合并保留默认嵌套字典且不修改输入，override的None表示忽略；只需一层嵌套合并。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "copying.py": "def copy_defaults(defaults):\n    return dict(defaults)\n",
+    "configuration.py": "from copying import copy_defaults\n\ndef overlay(defaults, overrides):\n    result=copy_defaults(defaults)\n    for key,value in overrides.items():\n        if isinstance(value,dict) and isinstance(result.get(key),dict):\n            result[key].update(value)\n        else:\n            result[key]=value\n    return result\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from configuration import overlay\n\ndef test_independent_and_none():\n    defaults={'db':{'host':'a','port':1},'debug':False}\n    assert overlay(defaults,{'db':{'port':2},'debug':None}) == {'db':{'host':'a','port':2},'debug':False}\n    assert defaults['db']['port'] == 1\n"
+  },
+  "final_tests": {
+    "test_final.py": "from configuration import overlay\n\ndef test_new_fields_and_repeated_calls():\n    defaults={'nested':{'x':1}}\n    override={'nested':{'y':2},'new':3}\n    assert overlay(defaults,override)=={'nested':{'x':1,'y':2},'new':3}\n    assert defaults=={'nested':{'x':1}}\n    assert override=={'nested':{'y':2},'new':3}\n    assert overlay(defaults,{})==defaults\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/copying.py": "2b2598e1902c620eb4f932a111b2b97133d8f2e2130f8747895001b727676ed7",
+    "sources/configuration.py": "9e634d0aa8a2e0442c33a6a481c0ba657b8a08bc8d0283395566918b4e167086",
+    "visible_tests/test_visible.py": "c38c765b47a743de3358661aaee4215ec9e5ee12f49aba68219ff1d9b198439a",
+    "final_tests/test_final.py": "25ae5cce1b647bfc723ea79be49283a042b2dd5926d9455ef2dbd88250ff95d5"
+  }
+}

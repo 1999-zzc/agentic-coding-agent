@@ -1,0 +1,40 @@
+{
+  "task_id": "lru_touch",
+  "issue": "LRUCache.get应更新最近使用顺序，容量达到上限时淘汰最久未访问项；缺失返回None。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "lru.py": "from collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self,capacity):\n        if capacity < 1: raise ValueError('positive capacity')\n        self.capacity=capacity\n        self.data=OrderedDict()\n    def put(self,key,value):\n        self.data[key]=value\n        self.data.move_to_end(key)\n        if len(self.data)>self.capacity: self.data.popitem(last=False)\n    def get(self,key):\n        return self.data.get(key)\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from lru import LRUCache\n\ndef test_read_updates_recent():\n    cache=LRUCache(2); cache.put('a',1); cache.put('b',2)\n    assert cache.get('a')==1\n    cache.put('c',3)\n    assert cache.get('b') is None and cache.get('a')==1\n"
+  },
+  "final_tests": {
+    "test_final.py": "import pytest\nfrom lru import LRUCache\n\ndef test_update_falsy_and_capacity():\n    cache=LRUCache(1); cache.put('x',0)\n    assert cache.get('x')==0\n    cache.put('x',False); assert cache.get('x') is False\n    cache.put('z',None); assert cache.get('x') is None\n    with pytest.raises(ValueError): LRUCache(0)\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/lru.py": "4291c6409811462c2eac352ebf6cb56d6b1dd121069ea55924cb1c8ad5fb0ffb",
+    "visible_tests/test_visible.py": "4fbae9eabffd9fb5e09abb67a153a17037b51caf2e1b7f89064cd2bbb951fe21",
+    "final_tests/test_final.py": "aae2563980ceb3a2aa17528195d75c98f27ad93481b68ee826a407c9e0e0c2cb"
+  }
+}

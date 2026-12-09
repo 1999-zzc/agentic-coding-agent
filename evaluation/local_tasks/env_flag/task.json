@@ -1,0 +1,40 @@
+{
+  "task_id": "env_flag",
+  "issue": "parse_flag不读取真实环境，只解析传入字符串；true/1/yes为真，false/0/no为空为假，忽略大小写空白，其他值抛ValueError。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "flags.py": "def parse_flag(value):\n    normalized = value.strip().lower()\n    if normalized not in {'true','1','yes','false','0','no',''}:\n        raise ValueError('invalid flag')\n    return bool(normalized)\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "from flags import parse_flag\n\ndef test_false_word():\n    assert parse_flag('false') is False\n"
+  },
+  "final_tests": {
+    "test_final.py": "import pytest\nfrom flags import parse_flag\n\n@pytest.mark.parametrize('value',[' TRUE ','1','Yes'])\ndef test_true(value): assert parse_flag(value) is True\n\n@pytest.mark.parametrize('value',[' FALSE ','0','No',''])\ndef test_false(value): assert parse_flag(value) is False\n\ndef test_invalid():\n    with pytest.raises(ValueError): parse_flag('sometimes')\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/flags.py": "88284d287f279068cb51d7802976de10bf8bb45beda0048a1ab192b3391ba827",
+    "visible_tests/test_visible.py": "af5a2431dc462d6d4935a0d1128746c1adf9bed4d4e66215d019ce2ecb55d6ca",
+    "final_tests/test_final.py": "6f2ec38b3361648fc6e75fd38b767360b35ac92ffb82ee32280b88a8754738bd"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "kind": "environment_probe",
+  "provider_requests": 0,
+  "tasks": [
+    {
+      "task_id": "binary_search_first",
+      "status": "blocked",
+      "reason": "未找到Docker"
+    },
+    {
+      "task_id": "bounded_retry",
+      "status": "blocked",
+      "reason": "未找到Docker"
+    },
+    {
+      "task_id": "cache_none",
+      "status": "blocked",
+      "reason": "未找到Docker"
+    },
+    {
+      "task_id": "clamp_bounds",
+      "status": "blocked",
+      "reason": "未找到Docker"
+    },
+    {
+      "task_id": "config_overlay",
+      "status": "blocked",
+      "reason": "未找到Docker"
+    }
+  ],
+  "not_model_evaluation": true
+}

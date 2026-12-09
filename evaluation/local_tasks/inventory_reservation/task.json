@@ -1,0 +1,42 @@
+{
+  "task_id": "inventory_reservation",
+  "issue": "reserve需校验正整数数量，库存足够时扣减并返回新库存；失败不改变库存对象，返回total_remaining应统计剩余数量。",
+  "version": "1.0.0",
+  "image": "coding-agent-sandbox:phase1",
+  "sources": {
+    "validation.py": "def validate_quantity(quantity):\n    if not isinstance(quantity, int) or isinstance(quantity, bool) or quantity < 0:\n        raise ValueError('positive integer required')\n",
+    "inventory.py": "from validation import validate_quantity\n\ndef reserve(stock, sku, quantity):\n    validate_quantity(quantity)\n    if stock.get(sku, 0) < quantity:\n        raise ValueError('insufficient stock')\n    result = dict(stock)\n    result[sku] += quantity\n    return result\n\ndef total_remaining(stock):\n    return sum(stock.values())\n"
+  },
+  "visible_tests": {
+    "test_visible.py": "import pytest\nfrom inventory import reserve\n\ndef test_reserve():\n    assert reserve({'x':5},'x',2) == {'x':3}\n    with pytest.raises(ValueError): reserve({'x':5},'x',0)\n"
+  },
+  "final_tests": {
+    "test_final.py": "import pytest\nfrom inventory import reserve, total_remaining\n\ndef test_atomic_and_total():\n    before={'x':5,'y':2}\n    assert total_remaining(reserve(before,'x',5)) == 2\n    assert before == {'x':5,'y':2}\n    with pytest.raises(ValueError): reserve(before,'x',6)\n    with pytest.raises(ValueError): reserve(before,'unknown',1)\n    for value in [True,1.5,-1]:\n        with pytest.raises(ValueError): reserve(before,'x',value)\n"
+  },
+  "visible_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/visible"
+  ],
+  "final_command": [
+    "python",
+    "-I",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "/judge"
+  ],
+  "hashes": {
+    "sources/validation.py": "c3d6ad114f2646b9e99064d3273b6c681f8a59b9c5c1f681566932539eb87e77",
+    "sources/inventory.py": "686f101bb0cd212e199a1c8b7d79172f94aa647769f230609dac8e20ee0b2a99",
+    "visible_tests/test_visible.py": "8c3cd6fa0b4093205247308f2d19f86e621ce191a84dac8abfb709f92a610592",
+    "final_tests/test_final.py": "0f546c8330e2e21dcc4eca2fa0dd2ac674cdae94da064a3aa11c88297d0882de"
+  }
+}

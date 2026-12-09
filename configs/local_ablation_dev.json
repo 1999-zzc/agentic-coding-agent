@@ -1,0 +1,123 @@
+{
+  "experiment_id": "local_ablation_dev",
+  "benchmark": "local",
+  "split": "dev",
+  "tasks": [
+    "evaluation/local_tasks/binary_search_first/task.json",
+    "evaluation/local_tasks/bounded_retry/task.json",
+    "evaluation/dev_tasks/cache_none/task.json",
+    "evaluation/dev_tasks/clamp_bounds/task.json",
+    "evaluation/local_tasks/config_overlay/task.json",
+    "evaluation/local_tasks/env_flag/task.json",
+    "evaluation/local_tasks/group_records/task.json",
+    "evaluation/dev_tasks/inclusive_sum/task.json",
+    "evaluation/local_tasks/inventory_reservation/task.json",
+    "evaluation/local_tasks/json_optional/task.json",
+    "evaluation/local_tasks/ledger_report/task.json",
+    "evaluation/dev_tasks/median_even/task.json",
+    "evaluation/local_tasks/merge_intervals/task.json",
+    "evaluation/dev_tasks/pagination/task.json",
+    "evaluation/dev_tasks/parse_port/task.json",
+    "evaluation/dev_tasks/pricing_tax/task.json",
+    "evaluation/dev_tasks/safe_divide/task.json",
+    "evaluation/dev_tasks/slug_service/task.json",
+    "evaluation/dev_tasks/unique_stable/task.json",
+    "evaluation/local_tasks/workflow_batch/task.json"
+  ],
+  "variants": [
+    {
+      "name": "E_context_optimized",
+      "strategy": "adaptive_replanning",
+      "overrides": {
+        "memory_enabled": true,
+        "memory_strategy": "relevance"
+      },
+      "rationale": "完整策略，相关性经验选择开启。"
+    },
+    {
+      "name": "without_planning",
+      "strategy": "react",
+      "overrides": {
+        "memory_enabled": false
+      },
+      "rationale": "联合替代：无任务DAG（有向无环图）时步骤反思、重规划与步骤经验回写无适用状态，退回ReAct（推理与行动）基线；不能单独归因于规划模块。"
+    },
+    {
+      "name": "without_reflection",
+      "strategy": "adaptive_replanning",
+      "overrides": {
+        "memory_enabled": true,
+        "memory_strategy": "relevance",
+        "max_reflections": 0
+      },
+      "rationale": "保留规划、规则恢复和上下文，关闭独立反思调用。"
+    },
+    {
+      "name": "without_adaptive",
+      "strategy": "plan_reflection",
+      "overrides": {
+        "memory_enabled": true,
+        "memory_strategy": "relevance"
+      },
+      "rationale": "以固定失败后反思/重试替代自适应规则；不进行动态重规划。"
+    },
+    {
+      "name": "without_local_classification",
+      "strategy": "adaptive_replanning",
+      "overrides": {
+        "memory_enabled": true,
+        "memory_strategy": "relevance",
+        "local_failure_rules_enabled": false
+      },
+      "rationale": "仅关闭局部语法/断言/逻辑类型的专属动作映射，环境、权限、预算、重复失败与依赖失效安全规则保留。"
+    },
+    {
+      "name": "without_context",
+      "strategy": "adaptive_replanning",
+      "overrides": {
+        "memory_enabled": false
+      },
+      "rationale": "保留完整纠错，关闭经验上下文检索选择。"
+    }
+  ],
+  "settings": {
+    "model": "openai:configure-authorized-model",
+    "strategy": "react",
+    "max_reflections": 2,
+    "max_replans": 2,
+    "max_attempts": 8,
+    "max_step_retries": 1,
+    "repeated_failure_threshold": 2,
+    "min_remaining_model_calls": 2,
+    "min_remaining_tool_calls": 2,
+    "min_remaining_seconds": 1.0,
+    "min_remaining_total_tokens": 1,
+    "memory_enabled": false,
+    "memory_strategy": "recent",
+    "context_token_budget": 2048,
+    "cross_task_memory": false,
+    "failure_llm_enabled": false,
+    "local_failure_rules_enabled": true,
+    "max_plan_steps": 8,
+    "plan_repair_attempts": 1,
+    "max_total_tokens": null,
+    "total_timeout_seconds": 300,
+    "max_model_calls": 12,
+    "max_tool_calls": 24,
+    "max_output_tokens": 2048,
+    "model_timeout_seconds": 60,
+    "command_timeout_seconds": 15,
+    "image": "coding-agent-sandbox:phase1",
+    "cpus": 1.0,
+    "memory_mb": 256,
+    "pids_limit": 64
+  },
+  "repeats": 3,
+  "workers": 1,
+  "task_timeout_seconds": 300,
+  "seed": 20261209,
+  "input_tokens_per_call_estimate": null,
+  "input_usd_per_million_estimate": null,
+  "output_usd_per_million_estimate": null,
+  "model_version": null
+}
