@@ -1,0 +1,52 @@
+{
+  "hardware": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.14.6",
+    "memory_bytes": 17179869184,
+    "cpu_cores": 10,
+    "chip": "Apple M5",
+    "gpu_cores": 8,
+    "docker": null,
+    "torch_mps_available": null,
+    "torch_cuda_available": null,
+    "paid_resources_started": false,
+    "dependencies": {
+      "installed": {
+        "torch": null,
+        "transformers": null,
+        "peft": null,
+        "accelerate": null,
+        "datasets": null,
+        "trl": null
+      },
+      "required": {
+        "torch": "2.9.0",
+        "transformers": "4.57.1",
+        "peft": "0.17.1",
+        "accelerate": "1.10.1",
+        "datasets": "4.3.0",
+        "trl": "0.24.0"
+      },
+      "blockers": [
+        "缺少训练依赖torch==2.9.0",
+        "缺少训练依赖transformers==4.57.1",
+        "缺少训练依赖peft==0.17.1",
+        "缺少训练依赖accelerate==1.10.1",
+        "缺少训练依赖datasets==4.3.0",
+        "缺少训练依赖trl==0.24.0"
+      ]
+    },
+    "probe_errors": []
+  },
+  "estimate": {
+    "kind": "formula_estimate_not_measurement",
+    "base_bytes": 3006529536,
+    "lora_adam_bytes": 18350080,
+    "activation_gib_assumption": 4,
+    "subtotal_gib": 6.817138671875,
+    "excludes": "OS、缓存、内存碎片、框架工作区；不保证适配或训练耗时",
+    "training_seconds_estimate": null,
+    "cost_estimate": null
+  }
+}

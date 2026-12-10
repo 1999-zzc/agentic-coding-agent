@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "trajectory": "runs/environment-check/trajectory.jsonl",
+      "task_path": "evaluation/tasks/off_by_one",
+      "sha256": "f3f92dc4212ec0ba53cc37610379e538f04dba9c2b1499e6c0a5f190582a01cd",
+      "family": "legacy_off_by_one",
+      "split": "train",
+      "origin": "real_agent",
+      "authorized": true,
+      "rights_reference": "用户2026-12-10 Phase6请求；仓库自有历史环境失败记录，仅提取可见事件"
+    },
+    {
+      "trajectory": "runs/phase1-review-2026-11-24/trajectory.jsonl",
+      "task_path": "evaluation/tasks/off_by_one",
+      "sha256": "6e6ef352208cf6608d698d18d09cedf03c00a63c8585b3eeab89dd89162704f2",
+      "family": "legacy_off_by_one",
+      "split": "train",
+      "origin": "real_agent",
+      "authorized": true,
+      "rights_reference": "用户2026-12-10 Phase6请求；仓库自有历史环境失败记录，仅提取可见事件"
+    }
+  ]
+}

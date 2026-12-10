@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+    "-m",
+    "training.cli",
+    "prepare",
+    "--manifest",
+    "training/configs/local_environment_sources.json",
+    "--source-root",
+    "/Users/zzc/Projects/agentic-coding-agent",
+    "--output",
+    "/private/tmp/agentic-phase6-data-audit-20261210",
+    "--execute"
+  ],
+  "exit_code": 0,
+  "real_training_actions": 0,
+  "weights_updated": false,
+  "private_dataset_path": "/private/tmp/agentic-phase6-data-audit-20261210"
+}

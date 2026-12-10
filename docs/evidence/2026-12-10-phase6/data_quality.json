@@ -1,0 +1,11 @@
+{
+  "sources": 2,
+  "duplicate_episodes": 1,
+  "empty_trajectories": 1,
+  "invalid_actions": 0,
+  "duplicate_actions": 0,
+  "rejected": [],
+  "episodes": 1,
+  "transitions": 0,
+  "trainable": false
+}

@@ -2,7 +2,7 @@
 
 面向2027年春招的开源学习与简历项目：输入Python（编程语言）缺陷描述，在容器内定位、修复和测试，保存可审计轨迹，并在固定条件下比较策略。
 
-**当前进度：Phase 5（第五阶段）运行控制与交付工程已实现，真实容器和模型验收仍待完成。** 第一至第四阶段版本与实验记录保留。当前没有真实模型修复率、算法提升或官方基准成绩；新增工程功能默认关闭，不追溯计入历史算法结果。没有企业实习背景或独立个人完成的虚构声明：项目使用Codex（代码开发助手）辅助实现与测试，使用者需按学习资料自行复现、理解并说明贡献。
+**当前进度：Phase 6（第六阶段）独立后训练研究代码与离线验证已交付；未执行真实模型训练，容器与模型端到端验收仍受阻。** 第一至第四阶段版本与实验记录保留。当前没有真实模型修复率、算法提升或官方基准成绩；新增工程功能默认关闭，不追溯计入历史算法结果。没有企业实习背景或独立个人完成的虚构声明：项目使用Codex（代码开发助手）辅助实现与测试，使用者需按学习资料自行复现、理解并说明贡献。
 
 ## 系统架构
 
@@ -133,10 +133,24 @@ flowchart LR
 python -m pytest -q -ra
 ruff check .
 ruff format --check .
-mypy agents algorithms configs memory sandbox evaluation harness
+mypy agents algorithms configs memory sandbox evaluation harness training
 python -m pip check
 ```
 
 源码导读为 [01总览](docs/learning/01_project_overview.md) 至 [15面试准备](docs/learning/15_interview_preparation.md)，涵盖框架、循环、规划、反思、重规划、记忆、沙箱、技能、多智能体、恢复、工具、评测与消融；每课结合真实源码和至少15道问答。[120道面试题](docs/career/interview_questions.md)、[简历亮点](docs/career/resume.md)、[1/3/5分钟介绍](docs/career/project_intro.md)明确区分自研、框架复用及辅助开发。
 
-下一步是最终审查、补齐真实环境与明确费用方案后的实验验收。Phase 6（智能体强化学习与后训练）属于可选未来方向，本次没有启动。
+下一步是最终仓库审查，以及补齐真实环境与明确费用方案后的实验验收；不自动租用设备或执行付费模型调用。
+
+## 可选后训练研究
+
+独立 `training/`（训练模块）提供授权可见轨迹转换、分区/去重/质量检查、真实可见测试奖励、动作SFT（监督微调）、LoRA（低秩适配）、单工具决策GRPO（组相对策略优化）和独立测试协议，不改变原策略/任务/历史实验。固定Qwen3-0.6B（开源小模型）修订，按本地安全权重加载；模型/观察不计动作损失，拒绝隐藏思维链和最终裁判输入。
+
+当前Mac（苹果电脑）为Apple M5、16GiB统一内存、10个处理器核心和8个图形核心；训练依赖/权重未安装，MPS（苹果图形后端）可用性缺失，不能宣称已训练。两份真实历史日志只有环境错误，去重后1条空轨迹、0个动作，不具备训练数据条件。单动作强化学习代码不是完整多轮智能体强化学习；SFT与GRPO为相同基础模型的独立分支，没有已经训练的SFT/GRPO模型或改进数字。
+
+```bash
+python -m training.cli hardware
+python -m training.cli sft
+python -m training.cli grpo --config training/configs/grpo_smoke.json --task-ids pricing_tax
+```
+
+默认预检，无下载和付费请求。[训练指南](training/README.md)、[第六阶段学习](docs/learning/phase6_agentic_rl.md)及[验收证据](docs/phase6_acceptance.md)说明实际API（接口）依据、Linux（操作系统）单设备准备、资源估算与局限。当前全量离线测试553项通过、46项跳过；这不是模型效果指标。

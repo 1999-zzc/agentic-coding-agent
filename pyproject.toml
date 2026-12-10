@@ -4,27 +4,30 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentic-coding-agent"
-version = "0.5.0"
-description = "基于 Deep Agents 的长程任务规划与自我纠错 Coding Agent：Phase 5"
+version = "0.6.0"
+description = "基于 Deep Agents 的长程任务规划与自我纠错 Coding Agent：Phase 6"
 requires-python = ">=3.11"
 dependencies = ["deepagents==0.7.41", "langgraph==1.2.24", "langchain==1.5.2", "langchain-openai==1.8.5", "pydantic>=2.7,<3"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "pytest-timeout>=2,<3", "ruff>=0.11", "mypy>=1.15"]
 
+training = ["torch==2.9.0", "transformers==4.57.1", "peft==0.17.1", "accelerate==1.10.1", "datasets==4.3.0", "trl==0.24.0"]
+
 [project.scripts]
 coding-agent = "agents.cli:main"
 coding-eval = "evaluation.benchmark:main"
 coding-demo = "harness.cli:main"
+coding-train = "training.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["agents*", "algorithms*", "memory*", "sandbox*", "evaluation*", "configs*", "harness*"]
+include = ["agents*", "algorithms*", "memory*", "sandbox*", "evaluation*", "configs*", "harness*", "training*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
 timeout = 60
-markers = ["docker: 需要显式启用及可用的 Docker 镜像"]
+markers = ["training: 显式启用的真实框架CPU引擎验收", "docker: 需要显式启用及可用的 Docker 镜像"]
 
 [tool.ruff]
 line-length = 100

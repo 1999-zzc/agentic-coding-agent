@@ -147,3 +147,13 @@ START → planner → executor → step_verification → next_step
 `LocalObserver`（本地观察器）关联运行、步骤、模型/工具调用与耗时、沙箱启动、失败和恢复事件。默认禁用第三方跟踪，即使环境启用也使用局部关闭上下文；显式选项才开启LangSmith（跟踪平台）。数据仍可能含代码和问题，分享前需审阅。普通容器共享内核，同进程裁判、依赖/数据许可与真实模型验收的限制继续保留。
 
 运行控制增加的工具前后快照导出也计入同一工具预算，初始化校验与可见测试后的快照同样计次；只读安全重试额外计次。控制器数据库写入和容器生命周期不计模型工具调用，但计活动时间。新增工程协议的成本不能直接混入旧算法结果。
+
+# Phase 6（第六阶段）独立后训练研究
+
+`training.cli → data.build_dataset → convert_events → contracts.Episode → reward.score_episode → data.write_dataset`构成授权可见数据链。只提取模型工具调用与匹配的工具返回；隐藏裁判、模型文本/隐藏思考不进入观察。控制器终止状态、可见测试证据、来源摘要、家族/分区独立保存，拒绝改标测试任务、重复或歧义调用。来源收据不是数字签名，输入目录须可信，仍需人工许可复核。
+
+`cli sft → data.read_episodes → sft.examples/validate_splits → tokenize_example → local_components → 官方Trainer + PEFT → 实际训练清单`。掩码仅保留动作和结束词元损失，超长拒绝；冻结模型修订、LoRA（低秩适配）、随机种子及步数。`cli grpo → validate_rl_tasks → 官方GRPOTrainer → reward闭包 → rollout.run_candidate → 新Docker → 可见测试 → group relative loss`。同任务两候选各执行一个受限动作，环境故障中止；参考KL（相对熵）和裁剪由固定TRL（强化学习库）执行，独立纯函数只用于数学核对，不冒充优化器。SFT和GRPO分别从同基础模型初始化，非连续SFT后强化学习，也不是完整多轮环境训练。
+
+`cli evaluate/env-evaluate → inference.LocalPolicy → evaluate.metrics`分别支持离线动作格式/示范一致性和固定测试任务单动作独立终局成功率。只接受实际trained（已训练）且权重摘要匹配的适配器；失败全计分母，未知用量保留缺失。原编码智能体四策略与评测条件未修改，后训练实验结果不能补入旧算法成绩。
+
+API（接口）依据为Transformers 4.57.1（模型训练库）的Trainer/TrainingArguments、PEFT 0.17.1（参数高效微调库）的LoraConfig，以及TRL 0.24.0（强化学习库）的GRPOTrainer/GRPOConfig固定源码；详见第六阶段学习文档。训练依赖/权重/真实动作数据缺失，未运行这些训练API，未报告损失或模型效果。16GiB本机只核查硬件，不声称内存估计证明能训练。

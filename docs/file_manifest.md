@@ -1,6 +1,6 @@
 # 当前项目文件清单
 
-2026-12-10 Phase 5（第五阶段）更新，共 282 个项目与证据文件；不含依赖环境、缓存和私有运行目录。原有 `AGENTS.md` 用户修改保留且不纳入本阶段提交。
+2026-12-10 Phase 6（第六阶段）更新，共 318 个项目与证据文件；不含依赖、权重、缓存和私有运行数据。原有 `AGENTS.md` 用户修改保留且不纳入阶段提交。
 
 ```text
 .dockerignore
@@ -123,6 +123,14 @@ docs/evidence/2026-12-09-phase5/sandbox_review_history.txt
 docs/evidence/2026-12-09-phase5/secret_audit.txt
 docs/evidence/2026-12-09-phase5/skills_context_estimates.json
 docs/evidence/2026-12-09-phase5/swe_preflight.txt
+docs/evidence/2026-12-10-phase6/commands.json
+docs/evidence/2026-12-10-phase6/data_audit.txt
+docs/evidence/2026-12-10-phase6/data_command.json
+docs/evidence/2026-12-10-phase6/data_quality.json
+docs/evidence/2026-12-10-phase6/data_receipt.json
+docs/evidence/2026-12-10-phase6/hardware.json
+docs/evidence/2026-12-10-phase6/historical_integrity.json
+docs/evidence/2026-12-10-phase6/phase5_regression.json
 docs/experiments/experiment_report.md
 docs/experiments/preflight_dev/environment_probe.json
 docs/experiments/preflight_dev/experiment_config.json
@@ -155,6 +163,7 @@ docs/learning/15_interview_preparation.md
 docs/learning/phase2_planning.md
 docs/learning/phase3_reflection_replanning.md
 docs/learning/phase4_evaluation.md
+docs/learning/phase6_agentic_rl.md
 docs/licenses.md
 docs/next_steps.md
 docs/phase1_acceptance.md
@@ -162,6 +171,7 @@ docs/phase2_acceptance.md
 docs/phase3_acceptance.md
 docs/phase4_acceptance.md
 docs/phase5_acceptance.md
+docs/phase6_acceptance.md
 docs/swebench_setup.md
 evaluation/__init__.py
 evaluation/ablation.py
@@ -284,5 +294,31 @@ tests/test_subprocess.py
 tests/test_swebench_phase4.py
 tests/test_tasks_phase2.py
 tests/test_tool_executor_phase5.py
+tests/test_training_data.py
+tests/test_training_engine.py
+tests/test_training_evaluate.py
+tests/test_training_grpo.py
+tests/test_training_reward.py
+tests/test_training_rollout.py
+tests/test_training_sft.py
 tests/test_verifier_phase3.py
+training/README.md
+training/__init__.py
+training/artifacts.py
+training/cli.py
+training/configs/data_sources.example.json
+training/configs/grpo_smoke.json
+training/configs/local_environment_sources.json
+training/configs/sft_smoke.json
+training/contracts.py
+training/data.py
+training/evaluate.py
+training/grpo.py
+training/hardware.py
+training/inference.py
+training/model_registry.py
+training/requirements.txt
+training/reward.py
+training/rollout.py
+training/sft.py
 ```

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "files": {
+    "train.jsonl": "e4936772bc976257b0f39712e2483b455046a9a8d9efd4bf2b9deec02b3d96b6",
+    "validation.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "rejected_sources": 0,
+  "origin": "authorized_visible_pipeline",
+  "provenance_note": "调用者授权声明与哈希绑定，不是加密签名或真实性证明"
+}

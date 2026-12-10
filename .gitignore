@@ -14,3 +14,9 @@ runs/
 *.sqlite-journal
 *.sqlite-wal
 *.sqlite-shm
+
+# 训练权重与私有轨迹数据保留本地
+models/
+*.safetensors
+*.pt
+*.pth
