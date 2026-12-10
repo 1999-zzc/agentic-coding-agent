@@ -1,6 +1,6 @@
 # 当前项目文件清单
 
-2026-12-10最终审查更新，共 332 个项目与证据文件；不含依赖、模型权重、缓存及私有运行数据。`AGENTS.md`用户修改保留且不纳入提交。
+2026-12-10字节码缓存修复更新，共 339 个项目与证据文件；不含依赖、模型权重、缓存及私有运行数据。
 
 ```text
 .dockerignore
@@ -36,6 +36,7 @@ configs/swebench_debug.json
 configs/swebench_formal.json
 configs/swebench_public_snapshot.json
 docs/architecture.md
+docs/bytecode_cache_acceptance.md
 docs/career/interview_questions.md
 docs/career/project_intro.md
 docs/career/resume.md
@@ -123,6 +124,11 @@ docs/evidence/2026-12-09-phase5/sandbox_review_history.txt
 docs/evidence/2026-12-09-phase5/secret_audit.txt
 docs/evidence/2026-12-09-phase5/skills_context_estimates.json
 docs/evidence/2026-12-09-phase5/swe_preflight.txt
+docs/evidence/2026-12-10-bytecode-cache/before_fix.txt
+docs/evidence/2026-12-10-bytecode-cache/github_actions.json
+docs/evidence/2026-12-10-bytecode-cache/initial_ci_failures.txt
+docs/evidence/2026-12-10-bytecode-cache/local_checks.json
+docs/evidence/2026-12-10-bytecode-cache/task_integrity.json
 docs/evidence/2026-12-10-final-review/commands.json
 docs/evidence/2026-12-10-final-review/documentation_paths.json
 docs/evidence/2026-12-10-final-review/environment.json
@@ -273,6 +279,7 @@ tests/test_adaptive_policy_phase3.py
 tests/test_agent.py
 tests/test_budget_phase2.py
 tests/test_budget_recovery_validation_phase5.py
+tests/test_bytecode_cache.py
 tests/test_catalog_phase4.py
 tests/test_checkpoint_phase5.py
 tests/test_classifier_phase3.py

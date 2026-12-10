@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-10",
+  "head_sha": "cd2506dc35cedc7b1bf5411cd9d7734af249ece2",
+  "run_id": 48524954476,
+  "run_url": "https://github.com/1999-zzc/agentic-coding-agent/actions/runs/48524954476",
+  "jobs": [
+    {
+      "id": 149077124237,
+      "name": "offline (3.11)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run python -m pip install -e '.[dev]'",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run python -m pytest -q",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run ruff check . && ruff format --check .",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run mypy agents algorithms configs memory sandbox evaluation harness training",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    },
+    {
+      "id": 149077124630,
+      "name": "container",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run python -m pip install -e '.[dev]'",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run docker build -f sandbox/Dockerfile -t coding-agent-sandbox:phase1 .",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run RUN_DOCKER_TESTS=1 python -m pytest tests/test_docker_integration.py tests/test_multifile_docker.py tests/test_verifier_phase3.py tests/test_local_benchmark_docker.py tests/test_harness_sandbox.py tests/test_training_rollout.py -q",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 149077126843,
+      "name": "offline (3.14)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run python -m pip install -e '.[dev]'",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run python -m pytest -q",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run ruff check . && ruff format --check .",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run mypy agents algorithms configs memory sandbox evaluation harness training",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    }
+  ],
+  "log_excerpts": [
+    {
+      "source": "bytecode_offline_log_0",
+      "lines": [
+        "2026-12-10T10:26:15.6969686Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64",
+        "2026-12-10T10:26:32.6462468Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64",
+        "2026-12-10T10:27:04.3740265Z 607 passed, 48 skipped in 30.47s",
+        "2026-12-10T10:27:04.6689573Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64",
+        "2026-12-10T10:27:04.6930542Z All checks passed!",
+        "2026-12-10T10:27:04.7146285Z 162 files already formatted",
+        "2026-12-10T10:27:04.7217037Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64",
+        "2026-12-10T10:27:19.6753956Z Success: no issues found in 64 source files"
+      ]
+    },
+    {
+      "source": "bytecode_offline_log_1",
+      "lines": [
+        "2026-12-10T10:26:16.0488728Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64",
+        "2026-12-10T10:26:36.1796933Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64",
+        "2026-12-10T10:27:06.3645693Z 607 passed, 48 skipped in 28.59s",
+        "2026-12-10T10:27:06.6118635Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64",
+        "2026-12-10T10:27:06.6334489Z All checks passed!",
+        "2026-12-10T10:27:06.6515054Z 162 files already formatted",
+        "2026-12-10T10:27:06.6570843Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64",
+        "2026-12-10T10:27:18.5147588Z Success: no issues found in 64 source files"
+      ]
+    },
+    {
+      "source": "bytecode_container_log",
+      "lines": [
+        "2026-12-10T10:26:15.8542341Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64",
+        "2026-12-10T10:26:37.4706082Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64",
+        "2026-12-10T10:26:46.2896129Z #11 exporting config sha256:db5fac4c3f217f1a50a399e81cca3d33f1b7d2da4b44fe9436db02e619ee7251 0.0s done",
+        "2026-12-10T10:26:46.8917543Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64",
+        "2026-12-10T10:28:40.2110583Z 106 passed in 111.75s (0:01:51)"
+      ]
+    }
+  ]
+}
