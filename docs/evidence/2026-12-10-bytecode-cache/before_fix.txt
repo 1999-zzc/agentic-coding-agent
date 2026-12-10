@@ -1,0 +1,111 @@
+..FFFF                                                                   [100%]
+=================================== FAILURES ===================================
+_ test_fixed_runner_ignores_preexisting_same_second_equal_length_cache[/visible] _
+tests/test_bytecode_cache.py:86: in test_fixed_runner_ignores_preexisting_same_second_equal_length_cache
+    assert result.returncode == 0, result.stdout + result.stderr
+E   AssertionError: F                                                                        [100%]
+E     =================================== FAILURES ===================================
+E     _____________________________ test_current_source ______________________________
+E
+E         def test_current_source():
+E     >       assert value == 2
+E     E       assert 1 == 2
+E
+E     ../../var/folders/lc/p2d8_y3d1rd8xk9rr65044qw0000gn/T/pytest-of-zzc/pytest-119/test_fixed_runner_ignores_pree0/suite/test_fixture.py:3: AssertionError
+E     =============================== warnings summary ===============================
+E     ../../../Users/zzc/Projects/agentic-coding-agent/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: 17 warnings
+E       /Users/zzc/Projects/agentic-coding-agent/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+E         if asyncio.iscoroutinefunction(func):
+E
+E     -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+E     =========================== short test summary info ============================
+E     FAILED ../../var/folders/lc/p2d8_y3d1rd8xk9rr65044qw0000gn/T/pytest-of-zzc/pytest-119/test_fixed_runner_ignores_pree0/suite/test_fixture.py::test_current_source
+E     1 failed, 17 warnings in 0.04s
+E
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python', '-I', '-c', "import sys, pytest; s...st_fixed_runner_ignores_pree0/suite/test_fixture.py::test_current_source\n1 failed, 17 warnings in 0.04s\n", stderr='').returncode
+_ test_fixed_runner_ignores_preexisting_same_second_equal_length_cache[/judge] _
+tests/test_bytecode_cache.py:86: in test_fixed_runner_ignores_preexisting_same_second_equal_length_cache
+    assert result.returncode == 0, result.stdout + result.stderr
+E   AssertionError: F                                                                        [100%]
+E     =================================== FAILURES ===================================
+E     _____________________________ test_current_source ______________________________
+E
+E         def test_current_source():
+E     >       assert value == 2
+E     E       assert 1 == 2
+E
+E     ../../var/folders/lc/p2d8_y3d1rd8xk9rr65044qw0000gn/T/pytest-of-zzc/pytest-119/test_fixed_runner_ignores_pree1/suite/test_fixture.py:3: AssertionError
+E     =============================== warnings summary ===============================
+E     ../../../Users/zzc/Projects/agentic-coding-agent/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: 17 warnings
+E       /Users/zzc/Projects/agentic-coding-agent/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+E         if asyncio.iscoroutinefunction(func):
+E
+E     -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+E     =========================== short test summary info ============================
+E     FAILED ../../var/folders/lc/p2d8_y3d1rd8xk9rr65044qw0000gn/T/pytest-of-zzc/pytest-119/test_fixed_runner_ignores_pree1/suite/test_fixture.py::test_current_source
+E     1 failed, 17 warnings in 0.04s
+E
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python', '-I', '-c', "import sys, pytest; s...st_fixed_runner_ignores_pree1/suite/test_fixture.py::test_current_source\n1 failed, 17 warnings in 0.04s\n", stderr='').returncode
+________ test_each_runner_has_fresh_cache_namespace_and_does_not_write _________
+tests/test_bytecode_cache.py:111: in test_each_runner_has_fresh_cache_namespace_and_does_not_write
+    assert result.returncode == 0, result.stdout + result.stderr
+E   AssertionError: F                                                                        [100%]
+E     =================================== FAILURES ===================================
+E     ______________________________ test_cache_policy _______________________________
+E
+E         def test_cache_policy():
+E     >       assert sys.pycache_prefix is not None
+E     E       assert None is not None
+E     E        +  where None = sys.pycache_prefix
+E
+E     ../../var/folders/lc/p2d8_y3d1rd8xk9rr65044qw0000gn/T/pytest-of-zzc/pytest-119/test_each_runner_has_fresh_cac0/suite/test_fixture.py:4: AssertionError
+E     =============================== warnings summary ===============================
+E     ../../../Users/zzc/Projects/agentic-coding-agent/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: 17 warnings
+E       /Users/zzc/Projects/agentic-coding-agent/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+E         if asyncio.iscoroutinefunction(func):
+E
+E     -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+E     =========================== short test summary info ============================
+E     FAILED ../../var/folders/lc/p2d8_y3d1rd8xk9rr65044qw0000gn/T/pytest-of-zzc/pytest-119/test_each_runner_has_fresh_cac0/suite/test_fixture.py::test_cache_policy
+E     1 failed, 17 warnings in 0.04s
+E
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python', '-I', '-c', "import sys, pytest; s...test_each_runner_has_fresh_cac0/suite/test_fixture.py::test_cache_policy\n1 failed, 17 warnings in 0.04s\n", stderr='').returncode
+_________________ test_legacy_runner_uses_same_cache_isolation _________________
+tests/test_bytecode_cache.py:131: in test_legacy_runner_uses_same_cache_isolation
+    assert result.returncode == 0, result.stdout + result.stderr
+E   AssertionError: F                                                                        [100%]
+E     =================================== FAILURES ===================================
+E     _________________________________ test_latest __________________________________
+E
+E         def test_latest():
+E     >       assert value == 2
+E     E       assert 1 == 2
+E
+E     ../../var/folders/lc/p2d8_y3d1rd8xk9rr65044qw0000gn/T/pytest-of-zzc/pytest-119/test_legacy_runner_uses_same_c0/oracle/test_oracle.py:4: AssertionError
+E     =============================== warnings summary ===============================
+E     ../../../Users/zzc/Projects/agentic-coding-agent/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: 17 warnings
+E       /Users/zzc/Projects/agentic-coding-agent/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+E         if asyncio.iscoroutinefunction(func):
+E
+E     -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+E     =========================== short test summary info ============================
+E     FAILED ../../var/folders/lc/p2d8_y3d1rd8xk9rr65044qw0000gn/T/pytest-of-zzc/pytest-119/test_legacy_runner_uses_same_c0/oracle/test_oracle.py::test_latest
+E     1 failed, 17 warnings in 0.02s
+E
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python', '-I', '-m', 'pytest', '-q', '-p', ...t-119/test_legacy_runner_uses_same_c0/oracle/test_oracle.py::test_latest\n1 failed, 17 warnings in 0.02s\n", stderr='').returncode
+=============================== warnings summary ===============================
+../../../Users/zzc/Projects/agentic-coding-agent/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: 17 warnings
+  /Users/zzc/Projects/agentic-coding-agent/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_bytecode_cache.py::test_fixed_runner_ignores_preexisting_same_second_equal_length_cache[/visible]
+FAILED tests/test_bytecode_cache.py::test_fixed_runner_ignores_preexisting_same_second_equal_length_cache[/judge]
+FAILED tests/test_bytecode_cache.py::test_each_runner_has_fresh_cache_namespace_and_does_not_write
+FAILED tests/test_bytecode_cache.py::test_legacy_runner_uses_same_cache_isolation
+4 failed, 2 passed, 17 warnings in 1.66s

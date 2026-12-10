@@ -227,3 +227,7 @@ flowchart TD
 | `training/rollout.py` | parse_action, initial_observation, run_candidate |
 | `training/sft.py` | SFTConfig, SFTExample, action_prompt, examples, validate_splits, tokenize_example, collate, preflight, local_components, train_sft |
 | `scripts/audit_repository.py` | audit |
+
+## 后续容器验收修复（2026-12-10）
+
+`04ff730`在GitHub Actions（持续集成）已完成双Python版本离线检查和镜像构建，容器集成为102通过、2失败。已定位并复现同秒等长修改复用旧字节码，新增统一缓存隔离及确定性回归。此次结果与先前600通过/46跳过属于不同检查快照，原记录保留；当前检查与远程结果见[字节码专项验收](bytecode_cache_acceptance.md)。

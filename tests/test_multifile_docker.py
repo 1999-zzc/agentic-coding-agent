@@ -97,3 +97,70 @@ print(json.dumps({'uid': os.getuid(), 'test_owner': file.stat().st_uid,
         assert "error" in sandbox.operation(
             "replace", path="visible/test_visible.py", old="assert", new="pass #"
         )
+
+
+@pytest.mark.parametrize("task_id", ["clamp_bounds", "pricing_tax"])
+def test_same_second_equal_size_patch_ignores_stale_bytecode(task_id: str) -> None:
+    """预置旧pyc并冻结mtime；修改后必须读取新源码，不能靠跨秒碰巧通过。"""
+    selected = load_task(Path("evaluation/dev_tasks") / task_id)
+    path, (old, new) = next(iter(FIXES[task_id].items()))
+    assert len(old.encode()) == len(new.encode())
+    stamp = 1_600_000_000
+    with DockerSandbox(Settings(model="test"), isolated_tests=True) as sandbox:
+        sandbox.install_task(selected)
+        compile_old = """import os, py_compile, sys
+path, stamp = sys.argv[1], int(sys.argv[2])
+os.utime(path, (stamp, stamp))
+py_compile.compile(path, doraise=True,
+                   invalidation_mode=py_compile.PycInvalidationMode.TIMESTAMP)
+"""
+        code, output = sandbox._run(
+            [
+                "exec",
+                sandbox.name,
+                "python",
+                "-I",
+                "-c",
+                compile_old,
+                "/workspace/" + path,
+                str(stamp),
+            ]
+        )
+        assert code == 0, output
+        assert sandbox.run_visible_tests()["exit_code"] == 1
+        assert sandbox.operation("replace", path=path, old=old, new=new) == {"replaced": True}
+        # 有意恢复源文件时间，强制仍匹配旧pyc头；只在容器中读取/操作任务代码。
+        freeze_and_inspect = """import importlib.util, json, os, struct, sys
+from pathlib import Path
+source = Path(sys.argv[1])
+stamp = int(sys.argv[2])
+os.utime(source, (stamp, stamp))
+cache = Path(importlib.util.cache_from_source(str(source)))
+header = struct.unpack('<4I', cache.read_bytes()[:16])
+print(json.dumps({'source': source.read_text(), 'size': source.stat().st_size,
+                  'mtime': int(source.stat().st_mtime),
+                  'cache_mtime': header[2], 'cache_size': header[3]}))
+"""
+        code, output = sandbox._run(
+            [
+                "exec",
+                sandbox.name,
+                "python",
+                "-I",
+                "-c",
+                freeze_and_inspect,
+                "/workspace/" + path,
+                str(stamp),
+            ]
+        )
+        assert code == 0, output
+        facts = json.loads(output)
+        assert facts["source"] == selected.sources[path].replace(old, new, 1)
+        assert facts["size"] == facts["cache_size"] == len(selected.sources[path].encode())
+        assert facts["mtime"] == facts["cache_mtime"] == stamp
+        for _ in range(2):
+            visible = sandbox.run_visible_tests()
+            assert visible["exit_code"] == 0, visible
+        sources = sandbox.export_sources()
+    verdict = verify_patch(Settings(model="test"), selected, sources)
+    assert verdict["passed"], verdict

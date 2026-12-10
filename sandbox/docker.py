@@ -283,14 +283,8 @@ class DockerSandbox:
             return self.run_visible_tests()
         if not self.active:
             raise SandboxError("容器未启动或已终止")
-        code, output = self._run(
+        return self._run_pytest(
             [
-                "exec",
-                self.name,
-                "python",
-                "-I",
-                "-m",
-                "pytest",
                 "-q",
                 "-p",
                 "no:cacheprovider",
@@ -299,7 +293,6 @@ class DockerSandbox:
                 "/oracle/test_oracle.py",
             ]
         )
-        return {"exit_code": code, "output": output}
 
     def _install_readonly_tests(self, root: str, files: dict[str, str]) -> None:
         """仅可信初始化使用 root（管理员）写入独立测试目录。"""
@@ -365,12 +358,30 @@ root.chmod(0o555)
         expected = ["python", "-I", "-m", "pytest", "-q", "-p", "no:cacheprovider", root]
         if command != expected or root not in {"/visible", "/judge"}:
             raise SandboxError("测试命令必须使用任务契约中的固定安全模板")
-        # -I 忽略环境 PYTHONPATH；可信包装器明确添加源码导入根路径。
-        runner = (
-            "import sys, pytest; sys.path.insert(0, '/workspace'); "
-            "raise SystemExit(pytest.main(sys.argv[1:]))"
+        return self._run_pytest(command[4:])
+
+    def _run_pytest(self, arguments: list[str]) -> dict[str, Any]:
+        """容器内每次测试均使用新字节码命名空间，不复用同秒等长修改的旧缓存。
+
+        -B只禁止写入，仍会读已有pyc；-I又会忽略PYTHON*环境设置。
+        因此在导入pytest/目标之前显式设置全新pycache_prefix，同时禁写，
+        隔离普通导入和pytest断言重写缓存；临时目录由上下文有界生命周期清理。
+        """
+        if not self.active:
+            raise SandboxError("容器未启动或已终止")
+        runner = """import sys
+import tempfile
+with tempfile.TemporaryDirectory(prefix='coding-agent-pycache-', dir='/tmp') as cache:
+    sys.pycache_prefix = cache
+    sys.dont_write_bytecode = True
+    import pytest
+    sys.path.insert(0, '/workspace')
+    exit_code = pytest.main(sys.argv[1:])
+raise SystemExit(exit_code)
+"""
+        code, output = self._run(
+            ["exec", self.name, "python", "-I", "-B", "-c", runner, *arguments]
         )
-        code, output = self._run(["exec", self.name, "python", "-I", "-c", runner, *command[4:]])
         return {"exit_code": code, "output": output}
 
     def run_visible_tests(self) -> dict[str, Any]:
