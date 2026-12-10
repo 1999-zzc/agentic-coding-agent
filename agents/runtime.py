@@ -287,7 +287,6 @@ class ReActStrategy:
             checkpointer=context.checkpointer,
             capability=context.capability,
         )
-        memory_text = context.selected_memory(context.task.issue, [context.task.issue])
         run_config: dict[str, Any] = {
             "callbacks": context.callbacks,
             "recursion_limit": 4
@@ -296,15 +295,7 @@ class ReActStrategy:
         if context.checkpointer is not None:
             run_config["configurable"] = {"thread_id": context.thread_id}
         response = graph.invoke(
-            None
-            if context.resume
-            else {
-                "messages": [
-                    HumanMessage(
-                        content=context.task.issue + ("\n" + memory_text if memory_text else "")
-                    )
-                ]
-            },
+            None if context.resume else {"messages": [HumanMessage(content=context.task.issue)]},
             config=run_config,
         )
         context.budget.check()

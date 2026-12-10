@@ -164,13 +164,16 @@ def build_subagents(
                     "structured_response": result.model_dump(),
                 }
             except Exception as exc:
-                record(
-                    "subagent_error",
-                    role=role,
-                    error_type=type(exc).__name__,
-                    error=str(exc),
-                    budget=budget.snapshot(),
-                )
+                try:
+                    record(
+                        "subagent_error",
+                        role=role,
+                        error_type=type(exc).__name__,
+                        error=str(exc),
+                        budget=budget.snapshot(),
+                    )
+                except BaseException as diagnostic:
+                    exc.add_note("子智能体失败事件记录失败：" + str(diagnostic))
                 raise
             finally:
                 lock.release()

@@ -7,7 +7,7 @@ from collections.abc import Callable, Sequence
 from typing import Any
 
 from langchain_core.language_models import BaseChatModel
-from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
+from langchain_core.messages import HumanMessage, SystemMessage
 from pydantic import ValidationError
 
 from algorithms.contracts import Plan, TaskSpec
@@ -86,7 +86,6 @@ class Planner:
         self.callbacks = list(callbacks)
         self.check_budget = check_budget or (lambda: None)
         self.record = record or (lambda *args, **kwargs: None)
-        self.last_response: AIMessage | None = None
 
     def plan(self, task: TaskSpec) -> Plan:
         """返回合法计划，或在有限次数/全局预算耗尽后明确失败。
@@ -120,7 +119,6 @@ class Planner:
         for attempt in range(self.repair_attempts + 1):
             self.check_budget()
             response = self.model.invoke(messages, config={"callbacks": self.callbacks})
-            self.last_response = response
             self.check_budget()
             try:
                 if response.tool_calls or not isinstance(response.content, str):

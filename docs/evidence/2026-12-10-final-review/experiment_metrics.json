@@ -1,0 +1,13 @@
+{
+  "formal_model_samples": 0,
+  "resolved_rate": null,
+  "test_pass_rate": null,
+  "recovery_rate": null,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_per_resolved": null,
+  "swebench_score": null,
+  "sft_trained": false,
+  "grpo_trained": false,
+  "scope": "无正式实验；不是零成功率，不能从工程测试推断模型效果"
+}

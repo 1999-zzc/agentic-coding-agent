@@ -23,20 +23,60 @@ from evaluation.contracts import EvaluationRecord, ExperimentConfig, fingerprint
 from evaluation.task_loader import load_task
 from sandbox.docker import SandboxError, bounded_run
 
+# 第一阶段任务未进入后续目录；固定完整契约与规范化源码摘要，仅保留原开发协议。
+# 不能以目录位置代替身份校验，否则同路径新增 task.json 会获得开发集身份。
+_LEGACY_TASK_PATH = Path(__file__).with_name("tasks") / "off_by_one"
+_LEGACY_TASK_HASH = "d52987a23bcf016875f0b750592c8b39441664e50fa1087dc37fabc206cee1a4"
+_LEGACY_SOURCE_HASH = "e2e93467564115e7746aa660af84868e274dc964c1f86a1a411d2d4f30c99b4c"
+
+
+def _normalized_source_hash(sources: dict[str, str]) -> str:
+    """对齐目录的基础变体检查：文件改名或空白变化不能取消已有分区身份。"""
+    return fingerprint(sorted(re.sub(r"\s+", "", text) for text in sources.values()))
+
 
 def prepare_plan(config: ExperimentConfig) -> dict[str, Any]:
     """加载文本/hash，不运行目标代码、不构建镜像、不调用模型。"""
-    from evaluation.catalog import load_catalog
+    from evaluation.catalog import CatalogTask, load_catalog
 
-    catalog = {row.path.resolve(): row for row in load_catalog()}
+    rows = load_catalog()
+    catalog = {row.path.resolve(): row for row in rows}
+    by_id = {row.task_id: row for row in rows}
+    specifications = {row.task_id: load_task(row.path) for row in rows}
+    by_source: dict[str, list[CatalogTask]] = {}
+    for row in rows:
+        by_source.setdefault(
+            _normalized_source_hash(specifications[row.task_id].sources), []
+        ).append(row)
     tasks: list[dict[str, Any]] = []
     for supplied in config.tasks if config.benchmark == "local" else []:
         path = Path(supplied).resolve()
         task = load_task(path)
         manifest_path = path / "task.json" if path.is_dir() else path
-        catalog_row = catalog.get(manifest_path)
-        if catalog_row is not None and catalog_row.split != config.split:
-            raise ValueError("实验声明分区与任务目录不一致，禁止混用开发/测试集")
+        source_hash = _normalized_source_hash(task.sources)
+        catalog_row = catalog.get(manifest_path) or by_id.get(task.task_id)
+        source_matches = by_source.get(source_hash, [])
+        candidates = ([catalog_row] if catalog_row else []) + source_matches
+        if candidates:
+            if any(row.split != config.split for row in candidates):
+                raise ValueError("实验声明分区与已知任务身份/源码不一致，禁止重新标记分区")
+            if catalog_row is None:
+                catalog_row = next(
+                    (row for row in source_matches if task == specifications[row.task_id]), None
+                )
+            if catalog_row is None or task != specifications[catalog_row.task_id]:
+                raise ValueError("目录任务内容或标识已变更，不能作为新任务绕过固定评测契约")
+        elif (
+            task.task_id == "off_by_one"
+            or source_hash == _LEGACY_SOURCE_HASH
+            or manifest_path == _LEGACY_TASK_PATH.resolve() / "task.json"
+        ):
+            if config.split != "dev":
+                raise ValueError("第一阶段任务固定为开发分区，禁止重新标记分区")
+            if fingerprint(task.model_dump()) != _LEGACY_TASK_HASH:
+                raise ValueError("第一阶段任务不匹配可信完整契约，拒绝路径白名单放行")
+        elif config.split != "external":
+            raise ValueError("未知任务必须显式使用external（外部）分区")
         tasks.append(
             {
                 "path": str(path),

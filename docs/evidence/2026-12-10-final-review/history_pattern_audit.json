@@ -1,0 +1,8 @@
+{
+  "scope": "所有本地Git对象中小于2MB的blob；只报告对象与规则，不输出匹配值",
+  "local_commits": 7,
+  "blobs_scanned": 349,
+  "oversize_skipped": [],
+  "findings": [],
+  "limitation": "仅有限模式；不读取私有忽略目录，不证明不存在正文秘密或历史隐私"
+}

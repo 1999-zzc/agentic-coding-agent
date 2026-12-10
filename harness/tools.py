@@ -184,16 +184,23 @@ class ToolExecutor:
                             self.budget.consume_tool()
                         continue
                     entry.update(state="uncertain", error_type=type(exc).__name__, error=str(exc))
-                    self.store.write("operations", journal)
-                    self.record(
-                        "tool_execution",
-                        tool_call_id=call_id,
-                        tool=name,
-                        outcome="uncertain",
-                        error_type=type(exc).__name__,
-                        failure_type=classify_failure({"exception": exc}).failure_type,
-                        duration_seconds=time.monotonic() - started,
-                    )
+                    # 诊断落盘失败不能覆盖工具主异常；两个记录出口都应尝试。
+                    try:
+                        self.store.write("operations", journal)
+                    except BaseException as diagnostic_error:
+                        exc.add_note("工具不确定状态保存失败：" + str(diagnostic_error))
+                    try:
+                        self.record(
+                            "tool_execution",
+                            tool_call_id=call_id,
+                            tool=name,
+                            outcome="uncertain",
+                            error_type=type(exc).__name__,
+                            failure_type=classify_failure({"exception": exc}).failure_type,
+                            duration_seconds=time.monotonic() - started,
+                        )
+                    except BaseException as diagnostic_error:
+                        exc.add_note("工具异常事件记录失败：" + str(diagnostic_error))
                     raise
 
     @staticmethod

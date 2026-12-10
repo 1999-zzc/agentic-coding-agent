@@ -1,6 +1,6 @@
 # 当前项目文件清单
 
-2026-12-10 Phase 6（第六阶段）更新，共 318 个项目与证据文件；不含依赖、权重、缓存和私有运行数据。原有 `AGENTS.md` 用户修改保留且不纳入阶段提交。
+2026-12-10最终审查更新，共 332 个项目与证据文件；不含依赖、模型权重、缓存及私有运行数据。`AGENTS.md`用户修改保留且不纳入提交。
 
 ```text
 .dockerignore
@@ -123,6 +123,13 @@ docs/evidence/2026-12-09-phase5/sandbox_review_history.txt
 docs/evidence/2026-12-09-phase5/secret_audit.txt
 docs/evidence/2026-12-09-phase5/skills_context_estimates.json
 docs/evidence/2026-12-09-phase5/swe_preflight.txt
+docs/evidence/2026-12-10-final-review/commands.json
+docs/evidence/2026-12-10-final-review/documentation_paths.json
+docs/evidence/2026-12-10-final-review/environment.json
+docs/evidence/2026-12-10-final-review/experiment_metrics.json
+docs/evidence/2026-12-10-final-review/historical_integrity.json
+docs/evidence/2026-12-10-final-review/history_pattern_audit.json
+docs/evidence/2026-12-10-final-review/source_inventory.json
 docs/evidence/2026-12-10-phase6/commands.json
 docs/evidence/2026-12-10-phase6/data_audit.txt
 docs/evidence/2026-12-10-phase6/data_command.json
@@ -144,6 +151,7 @@ docs/experiments/preflight_dev/results.jsonl
 docs/experiments/preflight_dev/subgroup_metrics.json
 docs/experiments/swebench_preflight.json
 docs/file_manifest.md
+docs/final_review.md
 docs/framework_phase5.md
 docs/learning/01_project_overview.md
 docs/learning/02_deepagents_architecture.md
@@ -272,6 +280,12 @@ tests/test_config_trace.py
 tests/test_context_phase3.py
 tests/test_contracts_phase2.py
 tests/test_docker_integration.py
+tests/test_final_bounded_output.py
+tests/test_final_checkpoint_resources.py
+tests/test_final_cleanup.py
+tests/test_final_dataset_isolation.py
+tests/test_final_privacy.py
+tests/test_final_tool_serialization.py
 tests/test_harness_cleanup_phase5.py
 tests/test_harness_sandbox.py
 tests/test_judge_phase2.py

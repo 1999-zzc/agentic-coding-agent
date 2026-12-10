@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-10",
+  "docker_cli_available": false,
+  "docker_desktop_present": false,
+  "model_key_presence": {
+    "OPENAI_API_KEY": false,
+    "ANTHROPIC_API_KEY": false
+  },
+  "paid_model_requests": 0,
+  "model_training_executed": false,
+  "gpu_resources_purchased": false,
+  "remote_pushed": false
+}

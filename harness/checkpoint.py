@@ -30,34 +30,40 @@ class DurableSaver(InMemorySaver):
         self.path = path
         self.lock = threading.RLock()
         self.conn = sqlite3.connect(path, timeout=5, check_same_thread=False)
-        path.chmod(0o600)
-        self.conn.execute("PRAGMA synchronous=FULL")
-        self.conn.execute(
-            "CREATE TABLE IF NOT EXISTS local_state (name TEXT PRIMARY KEY, value TEXT)"
-        )
-        self.conn.commit()
-        super().__init__()
-        state = self.read("graph")
-        if state:
+        try:
+            path.chmod(0o600)
+            self.conn.execute("PRAGMA synchronous=FULL")
+            self.conn.execute(
+                "CREATE TABLE IF NOT EXISTS local_state (name TEXT PRIMARY KEY, value TEXT)"
+            )
+            self.conn.commit()
+            super().__init__()
+            state = self.read("graph")
+            if state:
+                try:
+                    for tid, ns, cid, checkpoint, metadata, parent in state["storage"]:
+                        self.storage[tid][ns][cid] = (
+                            self._decode(checkpoint),
+                            self._decode(metadata),
+                            parent,
+                        )
+                    for outer, inner, task, channel, value, task_path in state["writes"]:
+                        self.writes[tuple(outer)][tuple(inner)] = (
+                            task,
+                            channel,
+                            self._decode(value),
+                            task_path,
+                        )
+                    for key, value in state["blobs"]:
+                        self.blobs[tuple(key)] = self._decode(value)
+                except (ValueError, TypeError, KeyError, IndexError) as exc:
+                    raise RecoveryError("检查点结构损坏，不允许静默重新开始") from exc
+        except BaseException as exc:
             try:
-                for tid, ns, cid, checkpoint, metadata, parent in state["storage"]:
-                    self.storage[tid][ns][cid] = (
-                        self._decode(checkpoint),
-                        self._decode(metadata),
-                        parent,
-                    )
-                for outer, inner, task, channel, value, task_path in state["writes"]:
-                    self.writes[tuple(outer)][tuple(inner)] = (
-                        task,
-                        channel,
-                        self._decode(value),
-                        task_path,
-                    )
-                for key, value in state["blobs"]:
-                    self.blobs[tuple(key)] = self._decode(value)
-            except (ValueError, TypeError, KeyError) as exc:
                 self.conn.close()
-                raise RecoveryError("检查点结构损坏，不允许静默重新开始") from exc
+            except Exception as cleanup:
+                exc.add_note("关闭初始化失败的检查点连接失败：" + str(cleanup))
+            raise
 
     @staticmethod
     def _encode(value: tuple[str, bytes]) -> list[str]:

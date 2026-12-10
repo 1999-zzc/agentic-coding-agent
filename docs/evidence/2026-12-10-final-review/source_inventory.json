@@ -1,0 +1,871 @@
+[
+  {
+    "path": "agents/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "top_level_definitions": [],
+    "project_imports": []
+  },
+  {
+    "path": "agents/cli.py",
+    "sha256": "4ae1fdebf14827db4f1c354510fd97930a6f757b6bcf9969f65bb09b69de7722",
+    "top_level_definitions": [
+      "run",
+      "main"
+    ],
+    "project_imports": [
+      "agents.runtime",
+      "agents.tools",
+      "algorithms.budget",
+      "algorithms.contracts",
+      "algorithms.react",
+      "configs.settings",
+      "evaluation.judge",
+      "evaluation.task_loader",
+      "memory.context_selector",
+      "memory.episodic_memory",
+      "memory.trajectory",
+      "sandbox.docker"
+    ]
+  },
+  {
+    "path": "agents/react.py",
+    "sha256": "e48e882c277ebfe212763b506f3631563a3a218b8ad58bc176f56d38f471d6d0",
+    "top_level_definitions": [
+      "build_agent"
+    ],
+    "project_imports": [
+      "algorithms.react",
+      "configs.settings"
+    ]
+  },
+  {
+    "path": "agents/runtime.py",
+    "sha256": "e9215548c14fa03d64fc03d3cff02281ef5852ec366e3a03d8ad6726d198289d",
+    "top_level_definitions": [
+      "Strategy",
+      "StrategyContext",
+      "ReActStrategy",
+      "get_strategy"
+    ],
+    "project_imports": [
+      "agents.react",
+      "algorithms.adaptive_replanning",
+      "algorithms.budget",
+      "algorithms.contracts",
+      "algorithms.plan_execute",
+      "algorithms.recovery",
+      "configs.settings",
+      "memory.episodic_memory",
+      "memory.trajectory"
+    ]
+  },
+  {
+    "path": "agents/tools.py",
+    "sha256": "56d7dac18a54f9fe07e59722c0ea58df4f063744bf4eb158d205397d4f5968f3",
+    "top_level_definitions": [
+      "_workspace_lock",
+      "make_tools"
+    ],
+    "project_imports": [
+      "sandbox.docker"
+    ]
+  },
+  {
+    "path": "algorithms/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "top_level_definitions": [],
+    "project_imports": []
+  },
+  {
+    "path": "algorithms/adaptive_replanning.py",
+    "sha256": "9c06559d96896c34e021e85e6b892f6fd299ade0a6dc08669b3f5162dfa4cc8b",
+    "top_level_definitions": [
+      "Action",
+      "PolicyConfig",
+      "DecisionInput",
+      "Decision",
+      "failure_signature",
+      "invalidate_dependents",
+      "retain_valid_completed",
+      "AdaptivePolicy"
+    ],
+    "project_imports": [
+      "algorithms.contracts"
+    ]
+  },
+  {
+    "path": "algorithms/budget.py",
+    "sha256": "2c52f5b2086e2ece502e79e5f2abb38a24caa116bf08502810ce0d8c5e214c6d",
+    "top_level_definitions": [
+      "ExecutionBudget",
+      "BudgetCallback"
+    ],
+    "project_imports": [
+      "algorithms.react"
+    ]
+  },
+  {
+    "path": "algorithms/contracts.py",
+    "sha256": "7a5f435db9a4d467519609252a8c4fc1997ab4bda0c68fc016147e87c9962136",
+    "top_level_definitions": [
+      "validate_python_path",
+      "fixed_test_command",
+      "TaskSpec",
+      "PlanStep",
+      "Plan",
+      "StepResult",
+      "RunResult",
+      "AgentState"
+    ],
+    "project_imports": []
+  },
+  {
+    "path": "algorithms/failure_classifier.py",
+    "sha256": "55d5a238e1db2558a5c93287410b67a60642b06ec19de6d791ceb111bcead122",
+    "top_level_definitions": [
+      "FailureClassification",
+      "_text",
+      "classify_failure",
+      "FailureClassifier"
+    ],
+    "project_imports": [
+      "algorithms.budget"
+    ]
+  },
+  {
+    "path": "algorithms/plan_execute.py",
+    "sha256": "8b4a220e32dad76b12493643759fde7de55f7446c55e7cdf823565f4eb95f696",
+    "top_level_definitions": [
+      "StateTransitionError",
+      "next_ready_step",
+      "PlanExecuteStrategy"
+    ],
+    "project_imports": [
+      "agents.runtime",
+      "algorithms.contracts",
+      "algorithms.planner",
+      "algorithms.react"
+    ]
+  },
+  {
+    "path": "algorithms/planner.py",
+    "sha256": "a290596a45440a90413da465a58e93d388837aacf44ded5c822b28687527e5b5",
+    "top_level_definitions": [
+      "PlanningError",
+      "validate_plan",
+      "Planner"
+    ],
+    "project_imports": [
+      "algorithms.contracts"
+    ]
+  },
+  {
+    "path": "algorithms/react.py",
+    "sha256": "08a2458ba4677ae9ab631b71440a2ed8785f415260cb67c779a091bf421dccd7",
+    "top_level_definitions": [
+      "BudgetExceeded",
+      "ReActBoundary"
+    ],
+    "project_imports": []
+  },
+  {
+    "path": "algorithms/recovery.py",
+    "sha256": "debadbb5702176c00dd962febb8b23a9cc3ffcace597cb58b9df1605ee7a343c",
+    "top_level_definitions": [
+      "RecoveryState",
+      "signature_of",
+      "RecoveryStrategy"
+    ],
+    "project_imports": [
+      "agents.runtime",
+      "algorithms.adaptive_replanning",
+      "algorithms.contracts",
+      "algorithms.failure_classifier",
+      "algorithms.plan_execute",
+      "algorithms.planner",
+      "algorithms.react",
+      "algorithms.reflection",
+      "algorithms.verifier"
+    ]
+  },
+  {
+    "path": "algorithms/reflection.py",
+    "sha256": "ac3381edf6f09feb2c7270329bc28d338da83e7ffc58dba03353a80b4855ed04",
+    "top_level_definitions": [
+      "ReflectionError",
+      "ReflectionLimitError",
+      "ReflectionResult",
+      "ReflectionEngine"
+    ],
+    "project_imports": [
+      "algorithms.adaptive_replanning",
+      "algorithms.budget",
+      "algorithms.contracts"
+    ]
+  },
+  {
+    "path": "algorithms/verifier.py",
+    "sha256": "7cb0d06ff78d95b3e300a87190a5484806b0191c5ce47253402125545181d55b",
+    "top_level_definitions": [
+      "VerificationResult",
+      "_count",
+      "verify_feedback",
+      "Verifier"
+    ],
+    "project_imports": [
+      "algorithms.contracts",
+      "algorithms.failure_classifier"
+    ]
+  },
+  {
+    "path": "configs/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "top_level_definitions": [],
+    "project_imports": []
+  },
+  {
+    "path": "configs/settings.py",
+    "sha256": "d6e84e85c52280337232915d7b27ec23629a455092c13844a202c836e45954b7",
+    "top_level_definitions": [
+      "Settings"
+    ],
+    "project_imports": []
+  },
+  {
+    "path": "memory/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "top_level_definitions": [],
+    "project_imports": []
+  },
+  {
+    "path": "memory/context_selector.py",
+    "sha256": "080628744f06baf3b4cca878e54a9fd9d07ea7faeba08fc789e2431cace6a834",
+    "top_level_definitions": [
+      "ContextBudgetExceeded",
+      "ContextSelection",
+      "ContextSelector"
+    ],
+    "project_imports": [
+      "memory.episodic_memory"
+    ]
+  },
+  {
+    "path": "memory/episodic_memory.py",
+    "sha256": "992de7c2b0bcde197a369e397001a8a9a2a2f40c53bf7a890d7a7dbca97160c7",
+    "top_level_definitions": [
+      "AttemptRecord",
+      "EpisodicMemory"
+    ],
+    "project_imports": [
+      "algorithms.contracts"
+    ]
+  },
+  {
+    "path": "memory/trajectory.py",
+    "sha256": "7682816da945be781c8d04435acb527711d467eb3b2e97960ed2b9b9e44af14b",
+    "top_level_definitions": [
+      "local_tracing_only",
+      "_public_value",
+      "public_message",
+      "public_usage",
+      "Trajectory"
+    ],
+    "project_imports": [
+      "algorithms.react"
+    ]
+  },
+  {
+    "path": "sandbox/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "top_level_definitions": [],
+    "project_imports": []
+  },
+  {
+    "path": "sandbox/backend.py",
+    "sha256": "69d33f70c374115dbd8e47e34251b2d0497284ad288ec25bbf61bd9075099c4e",
+    "top_level_definitions": [
+      "RestrictedSandboxBackend"
+    ],
+    "project_imports": [
+      "sandbox.docker"
+    ]
+  },
+  {
+    "path": "sandbox/docker.py",
+    "sha256": "16dcc9f885db3a3981742ddd53a0afe8aeb01569f44a635a1ac05cdc83746217",
+    "top_level_definitions": [
+      "SandboxError",
+      "bounded_run",
+      "bounded_run_to_file",
+      "_bounded_run",
+      "evaluation_labels",
+      "harness_labels",
+      "DockerSandbox"
+    ],
+    "project_imports": [
+      "algorithms.contracts",
+      "configs.settings"
+    ]
+  },
+  {
+    "path": "sandbox/helper.py",
+    "sha256": "408cb2953ecc4e564705613777150a674c4b1be983918659a2a6a64fad9c4316",
+    "top_level_definitions": [
+      "safe_path",
+      "perform"
+    ],
+    "project_imports": []
+  },
+  {
+    "path": "sandbox/manager.py",
+    "sha256": "48db7c98990385555b77ad4b6621c3cb21223c5c30d718db9380102958301908",
+    "top_level_definitions": [
+      "LeaseStatus",
+      "SandboxState",
+      "SandboxLease",
+      "SandboxManager"
+    ],
+    "project_imports": [
+      "algorithms.contracts",
+      "configs.settings",
+      "sandbox.docker"
+    ]
+  },
+  {
+    "path": "evaluation/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "top_level_definitions": [],
+    "project_imports": []
+  },
+  {
+    "path": "evaluation/ablation.py",
+    "sha256": "cf032d3d0dd2980c8980cbf0cbbd7c39363b1b1b12a727eab6a54fefd29852c8",
+    "top_level_definitions": [
+      "comparison_variants",
+      "ablation_variants"
+    ],
+    "project_imports": [
+      "evaluation.contracts"
+    ]
+  },
+  {
+    "path": "evaluation/benchmark.py",
+    "sha256": "0ef782e5bbe083c019e25eb02efbbf7cdd9b90ea0203a4174e439d221e96ac71",
+    "top_level_definitions": [
+      "probe_environment",
+      "main"
+    ],
+    "project_imports": [
+      "evaluation.contracts",
+      "evaluation.report",
+      "evaluation.runner",
+      "evaluation.swebench_adapter",
+      "evaluation.task_loader",
+      "sandbox.docker"
+    ]
+  },
+  {
+    "path": "evaluation/catalog.py",
+    "sha256": "29ebdfef26deac53c1ff3e6ab6c5f889dd4f4c776b79ae2b2590b5c9b8bad2da",
+    "top_level_definitions": [
+      "CatalogTask",
+      "_manifest_path",
+      "load_catalog",
+      "select_tasks"
+    ],
+    "project_imports": [
+      "evaluation.task_loader"
+    ]
+  },
+  {
+    "path": "evaluation/contracts.py",
+    "sha256": "612486df6ea163f9d8f2e6809159aa5eee2371bd7561585d459bc458621df5e3",
+    "top_level_definitions": [
+      "Variant",
+      "ExperimentConfig",
+      "EvaluationRecord",
+      "fingerprint"
+    ],
+    "project_imports": [
+      "configs.settings"
+    ]
+  },
+  {
+    "path": "evaluation/judge.py",
+    "sha256": "a2646e9d209ff8ddcc7da1ac1df4299a9424d775cc2f595cfdf9f7d6f5a830fa",
+    "top_level_definitions": [
+      "verify_patch"
+    ],
+    "project_imports": [
+      "algorithms.contracts",
+      "configs.settings",
+      "sandbox.docker"
+    ]
+  },
+  {
+    "path": "evaluation/metrics.py",
+    "sha256": "3ff6380bfe5b739a14502601d035f1e52ff951fedff15fbff6f66fa5ca535dde",
+    "top_level_definitions": [
+      "as_records",
+      "percentile",
+      "wilson_interval",
+      "_numeric_summary",
+      "_bootstrap_mean",
+      "compute_metrics",
+      "variant_name",
+      "summarize_by_variant",
+      "summarize_subgroups",
+      "_numeric_pair_differences",
+      "paired_analysis"
+    ],
+    "project_imports": []
+  },
+  {
+    "path": "evaluation/report.py",
+    "sha256": "812bdaa59d5660d9e5032cd90e8e09b41f70cf2e03e410a8c46a7e2555216070",
+    "top_level_definitions": [
+      "_cell",
+      "_flatten",
+      "_svg_bars",
+      "_failure_analysis",
+      "write_report"
+    ],
+    "project_imports": [
+      "evaluation.metrics"
+    ]
+  },
+  {
+    "path": "evaluation/runner.py",
+    "sha256": "4db0370c4df5b2d88e556ffe04a25a3b1adc42109d8fb578c95de0b9ad543365",
+    "top_level_definitions": [
+      "_normalized_source_hash",
+      "prepare_plan",
+      "_cleanup_containers",
+      "_events",
+      "execute_job",
+      "run_experiment"
+    ],
+    "project_imports": [
+      "algorithms.failure_classifier",
+      "evaluation.catalog",
+      "evaluation.contracts",
+      "evaluation.swebench_pipeline",
+      "evaluation.task_loader",
+      "sandbox.docker"
+    ]
+  },
+  {
+    "path": "evaluation/swebench_adapter.py",
+    "sha256": "e05b0b6f63aade50d76c411d099eeefb0e727c69c158554e97c83a636731f16c",
+    "top_level_definitions": [
+      "SWEAdapterError",
+      "SWEInstance",
+      "load_instances",
+      "load_hf_instances",
+      "freeze_subsets",
+      "preflight",
+      "official_command",
+      "run_official",
+      "write_prediction",
+      "validate_patch",
+      "write_base_pack",
+      "SWEWorkspace",
+      "_official_helper",
+      "safe_official_grade",
+      "main",
+      "validate_image_audit",
+      "SWEAgentTask",
+      "run_repair"
+    ],
+    "project_imports": [
+      "agents.runtime",
+      "agents.tools",
+      "algorithms.budget",
+      "algorithms.contracts",
+      "algorithms.react",
+      "configs.settings",
+      "memory.context_selector",
+      "memory.episodic_memory",
+      "memory.trajectory",
+      "sandbox.docker"
+    ]
+  },
+  {
+    "path": "evaluation/swebench_pipeline.py",
+    "sha256": "78bc9daa5a2ad7c0d56093a9b68657d04ca7bc9dc613c748246ff48b25ee093e",
+    "top_level_definitions": [
+      "prepare_swe_tasks"
+    ],
+    "project_imports": [
+      "evaluation.contracts",
+      "evaluation.swebench_adapter"
+    ]
+  },
+  {
+    "path": "evaluation/task_loader.py",
+    "sha256": "05b7fd776ecd140fe22c9b4266f786a3ce120da488e8a17d6e413bd016978e57",
+    "top_level_definitions": [
+      "load_task",
+      "list_dev_tasks"
+    ],
+    "project_imports": [
+      "algorithms.contracts"
+    ]
+  },
+  {
+    "path": "evaluation/worker.py",
+    "sha256": "220f290c94df51bb02bb3e951271c9e0be35788880f33f4692f7ca44afb22443",
+    "top_level_definitions": [
+      "main"
+    ],
+    "project_imports": [
+      "agents.cli",
+      "configs.settings",
+      "evaluation.swebench_adapter"
+    ]
+  },
+  {
+    "path": "harness/__init__.py",
+    "sha256": "d062936fb7beb2fc635174ecee2b0d820cfe3ef09c6c26f98edf199ab657c579",
+    "top_level_definitions": [],
+    "project_imports": []
+  },
+  {
+    "path": "harness/budget.py",
+    "sha256": "3364d890c26075dc733f7312ae76acdd4d8c8da0b0b1b1873b337c636e9ec7bf",
+    "top_level_definitions": [
+      "DurableBudget"
+    ],
+    "project_imports": [
+      "algorithms.budget",
+      "configs.settings",
+      "harness.checkpoint"
+    ]
+  },
+  {
+    "path": "harness/checkpoint.py",
+    "sha256": "ec3a4089ef0e59025c35f174ba46ac5f6d1abad306ec86b179f7e49f315847d0",
+    "top_level_definitions": [
+      "RecoveryError",
+      "DurableSaver"
+    ],
+    "project_imports": []
+  },
+  {
+    "path": "harness/cli.py",
+    "sha256": "9f7ed8308a84947d6e1213ba164738f19da59e0878be25f85daa9d5b3d488c73",
+    "top_level_definitions": [
+      "main"
+    ],
+    "project_imports": [
+      "algorithms.contracts",
+      "configs.settings",
+      "evaluation.task_loader",
+      "harness.session",
+      "harness.tools"
+    ]
+  },
+  {
+    "path": "harness/observability.py",
+    "sha256": "c69d0d59635248e42fafcb593ee482e6ae5d2a2ee67838cca8a6f68b50f88363",
+    "top_level_definitions": [
+      "LocalObserver"
+    ],
+    "project_imports": [
+      "memory.trajectory"
+    ]
+  },
+  {
+    "path": "harness/session.py",
+    "sha256": "3125b1a2d26acaed072698ee6742ebd30ef24619a816ad5320dc8a29ad50458c",
+    "top_level_definitions": [
+      "HarnessOptions",
+      "implementation_hash",
+      "cleanup_owned_containers",
+      "HarnessSession"
+    ],
+    "project_imports": [
+      "agents.runtime",
+      "agents.tools",
+      "algorithms.budget",
+      "algorithms.contracts",
+      "algorithms.failure_classifier",
+      "algorithms.react",
+      "configs.settings",
+      "harness.budget",
+      "harness.checkpoint",
+      "harness.observability",
+      "harness.skills",
+      "harness.subagents",
+      "harness.tools",
+      "memory.context_selector",
+      "memory.episodic_memory",
+      "sandbox.docker",
+      "sandbox.manager"
+    ]
+  },
+  {
+    "path": "harness/skills.py",
+    "sha256": "a1da847be0bfbd7b4267d2ed8a7b165abc0a081d5bdcbf499be23ea20ab1e5c8",
+    "top_level_definitions": [
+      "CapabilityBundle",
+      "SkillSpec",
+      "SkillError",
+      "estimate_tokens",
+      "SkillCatalog",
+      "SkillBackend",
+      "SkillActivation",
+      "build_skills"
+    ],
+    "project_imports": []
+  },
+  {
+    "path": "harness/subagents.py",
+    "sha256": "bdd55be6cb74b3505efc4db33041e881e2d8916e0443d398ed79f0ae3ce45c0f",
+    "top_level_definitions": [
+      "DelegationInput",
+      "RoleResult",
+      "RejectParallelTools",
+      "SerializedDelegation",
+      "build_subagents"
+    ],
+    "project_imports": [
+      "algorithms.budget",
+      "algorithms.contracts",
+      "algorithms.react",
+      "harness.skills"
+    ]
+  },
+  {
+    "path": "harness/tools.py",
+    "sha256": "02c028c24a21e37d1e7f1c99c9bed1dcd632fee8deb7372d59f5f4112fb6d4e8",
+    "top_level_definitions": [
+      "digest",
+      "ApprovalRequired",
+      "ToolExecutor",
+      "JournaledTool"
+    ],
+    "project_imports": [
+      "algorithms.failure_classifier",
+      "harness.checkpoint"
+    ]
+  },
+  {
+    "path": "training/__init__.py",
+    "sha256": "3a38f8e0691ca8e2c89c9da3f471bc7cd5e01e406a6ceac5d887dbce85924a90",
+    "top_level_definitions": [],
+    "project_imports": []
+  },
+  {
+    "path": "training/artifacts.py",
+    "sha256": "6d47eae1978294ea748904867cc798f9bb73db3b174e4c515fb3e05e2a8e067e",
+    "top_level_definitions": [
+      "write_json"
+    ],
+    "project_imports": []
+  },
+  {
+    "path": "training/cli.py",
+    "sha256": "3803ed8afe053c0578701aa78757149018642af907a5946ce5d913e8a61e40d9",
+    "top_level_definitions": [
+      "main"
+    ],
+    "project_imports": [
+      "evaluation.catalog",
+      "evaluation.task_loader",
+      "training.contracts",
+      "training.data",
+      "training.evaluate",
+      "training.grpo",
+      "training.hardware",
+      "training.model_registry",
+      "training.reward",
+      "training.sft"
+    ]
+  },
+  {
+    "path": "training/contracts.py",
+    "sha256": "865b44c863c90493a00f2fb720902511351db25f23945a0449954d78955736b3",
+    "top_level_definitions": [
+      "DataError",
+      "fingerprint",
+      "public_text",
+      "Strict",
+      "PublicTask",
+      "Action",
+      "VisibleMessage",
+      "ToolResult",
+      "VisibleTestEvidence",
+      "Transition",
+      "Episode"
+    ],
+    "project_imports": [
+      "algorithms.contracts"
+    ]
+  },
+  {
+    "path": "training/data.py",
+    "sha256": "57238a0eec140db7c12925367350d18fa7166eb4d241c86e32991fa1d5635e50",
+    "top_level_definitions": [
+      "Source",
+      "DataManifest",
+      "DatasetResult",
+      "safe_path",
+      "load_manifest",
+      "visible_evidence",
+      "_tool_payload",
+      "convert_events",
+      "build_dataset",
+      "write_dataset",
+      "read_episodes"
+    ],
+    "project_imports": [
+      "evaluation.catalog",
+      "evaluation.task_loader",
+      "training.contracts",
+      "training.reward"
+    ]
+  },
+  {
+    "path": "training/evaluate.py",
+    "sha256": "0596d8a57f183fb0f21f23ebfd6eec30b1888dd284e4d6590228f4ee25175368",
+    "top_level_definitions": [
+      "metrics",
+      "compare",
+      "compare_environments"
+    ],
+    "project_imports": [
+      "configs.settings",
+      "evaluation.catalog",
+      "evaluation.task_loader",
+      "sandbox.docker",
+      "training.contracts",
+      "training.inference",
+      "training.rollout",
+      "training.sft"
+    ]
+  },
+  {
+    "path": "training/grpo.py",
+    "sha256": "3b7ec009781206bf45a80c3efe94661da47b44c1f461eb5eb8025ad9b1ecc77b",
+    "top_level_definitions": [
+      "group_advantages",
+      "clipped_objective",
+      "GRPOConfig",
+      "validate_rl_tasks",
+      "freeze_training_images",
+      "train_single_step"
+    ],
+    "project_imports": [
+      "algorithms.contracts",
+      "configs.settings",
+      "evaluation.catalog",
+      "evaluation.task_loader",
+      "sandbox.docker",
+      "training.artifacts",
+      "training.contracts",
+      "training.model_registry",
+      "training.rollout",
+      "training.sft"
+    ]
+  },
+  {
+    "path": "training/hardware.py",
+    "sha256": "434c0e6ffbc78218d8d320a74dc38aba1e93b9be5fd0d50d91eab6d4ce708634",
+    "top_level_definitions": [
+      "probe",
+      "memory_estimate"
+    ],
+    "project_imports": [
+      "training.model_registry"
+    ]
+  },
+  {
+    "path": "training/inference.py",
+    "sha256": "10a6e8cd8d4a02fd695cffad209a72bf384fe6b69272983ec33e577b3561c0de",
+    "top_level_definitions": [
+      "validate_artifact",
+      "LocalPolicy"
+    ],
+    "project_imports": [
+      "training.contracts",
+      "training.model_registry",
+      "training.rollout",
+      "training.sft"
+    ]
+  },
+  {
+    "path": "training/model_registry.py",
+    "sha256": "50d2def5278a24bc303085583656449098e449fab74239446eef3c7321984d05",
+    "top_level_definitions": [
+      "ModelConfig",
+      "dependencies",
+      "file_hash",
+      "validate_snapshot"
+    ],
+    "project_imports": [
+      "training.contracts"
+    ]
+  },
+  {
+    "path": "training/reward.py",
+    "sha256": "10230baeadcd82b89917b433caff2630b18f6aafc22d284276d01bbba9160f8e",
+    "top_level_definitions": [
+      "RewardConfig",
+      "confirmed_visible_pass",
+      "score_episode"
+    ],
+    "project_imports": [
+      "training.contracts"
+    ]
+  },
+  {
+    "path": "training/rollout.py",
+    "sha256": "7948827a137be819715563eec69fbf57b95d43ad5ac6eefb960dabb2fa0d5cf8",
+    "top_level_definitions": [
+      "parse_action",
+      "initial_observation",
+      "run_candidate"
+    ],
+    "project_imports": [
+      "algorithms.budget",
+      "algorithms.contracts",
+      "configs.settings",
+      "evaluation.judge",
+      "sandbox.docker",
+      "training.contracts",
+      "training.data",
+      "training.reward"
+    ]
+  },
+  {
+    "path": "training/sft.py",
+    "sha256": "f97c0ef662ab90299d6217808e6fa9cfbcefb355fcfbdf6ef6ab5a260b600198",
+    "top_level_definitions": [
+      "SFTConfig",
+      "SFTExample",
+      "action_prompt",
+      "examples",
+      "validate_splits",
+      "tokenize_example",
+      "collate",
+      "preflight",
+      "local_components",
+      "train_sft"
+    ],
+    "project_imports": [
+      "training.artifacts",
+      "training.contracts",
+      "training.model_registry",
+      "training.reward"
+    ]
+  },
+  {
+    "path": "scripts/audit_repository.py",
+    "sha256": "36856fa22057097991b3cd8a2733b672a80da9c798ebe1843e31b84705cf521a",
+    "top_level_definitions": [
+      "audit"
+    ],
+    "project_imports": []
+  }
+]

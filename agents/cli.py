@@ -21,10 +21,11 @@ from algorithms.react import BudgetExceeded
 from configs.settings import Settings
 from evaluation.judge import verify_patch
 from evaluation.task_loader import load_task
-from memory.trajectory import Trajectory
+from memory.trajectory import Trajectory, local_tracing_only
 from sandbox.docker import DockerSandbox
 
 
+@local_tracing_only
 def run(settings: Settings, task_dir: Path, output: Path) -> bool:
     output.mkdir(parents=True, exist_ok=False)
     trace = Trajectory(output / "trajectory.jsonl")
@@ -35,6 +36,7 @@ def run(settings: Settings, task_dir: Path, output: Path) -> bool:
         total_timeout_seconds=settings.total_timeout_seconds,
     )
     result: RunResult | None = None
+    primary: BaseException | None = None
     try:
         task = load_task(task_dir)
         frozen_image = os.environ.get("CODING_AGENT_EVAL_IMAGE_DIGEST")
@@ -162,7 +164,8 @@ def run(settings: Settings, task_dir: Path, output: Path) -> bool:
             final_message="最终状态由独立裁判决定",
         )
         return result.status == "passed"
-    except Exception as exc:
+    except BaseException as exc:
+        primary = exc
         failure = {
             "status": "budget_exhausted" if isinstance(exc, BudgetExceeded) else "error",
             "error_type": type(exc).__name__,
@@ -171,11 +174,22 @@ def run(settings: Settings, task_dir: Path, output: Path) -> bool:
             "budget": budget.snapshot(),
             "algorithm_result": result.model_dump(mode="json") if result is not None else None,
         }
-        trace.record("run_error", **failure)
-        (output / "result.json").write_text(json.dumps(failure, ensure_ascii=False, indent=2))
+        try:
+            trace.record("run_error", **failure)
+        except BaseException as diagnostic:
+            exc.add_note("原始运行错误记录失败：" + str(diagnostic))
+        try:
+            (output / "result.json").write_text(json.dumps(failure, ensure_ascii=False, indent=2))
+        except BaseException as diagnostic:
+            exc.add_note("失败结果保存失败：" + str(diagnostic))
         raise
     finally:
-        trace.close()
+        try:
+            trace.close()
+        except BaseException as diagnostic:
+            if primary is None:
+                raise
+            primary.add_note("轨迹关闭失败：" + str(diagnostic))
 
 
 def main() -> None:

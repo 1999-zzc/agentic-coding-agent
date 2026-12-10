@@ -1,0 +1,185 @@
+[
+  {
+    "name": "pytest",
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-ra",
+      "--tb=short"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "elapsed_seconds": 11.290053083997918,
+    "stdout": "........................................................................ [ 11%]\n........................................................................ [ 22%]\n............s........................................................... [ 33%]\n............................s.......ssssssssssssssssssssssssssssss...... [ 44%]\n....................................sssssssssss......................... [ 55%]\n........................................................................ [ 66%]\n........................................................................ [ 78%]\n........................................................................ [ 89%]\n.....s...............................s..........................s.....   [100%]\n=============================== warnings summary ===============================\n../../../Users/zzc/Projects/agentic-coding-agent/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: 17 warnings\n  /Users/zzc/Projects/agentic-coding-agent/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead\n    if asyncio.iscoroutinefunction(func):\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nSKIPPED [1] tests/test_docker_integration.py:12: 设置 RUN_DOCKER_TESTS=1 启用真实容器验收\nSKIPPED [1] tests/test_harness_sandbox.py:360: 需要显式真实Docker沙箱验收\nSKIPPED [30] tests/test_local_benchmark_docker.py:205: 新任务契约仅允许真实Docker验收\nSKIPPED [10] tests/test_multifile_docker.py:46: 显式启用真实 Docker 验收\nSKIPPED [1] tests/test_multifile_docker.py:66: 显式启用真实 Docker 验收\nSKIPPED [1] tests/test_training_engine.py:9: 显式启用才执行真实微型CPU训练引擎测试\nSKIPPED [1] tests/test_training_rollout.py:96: 训练环境奖励只允许真实Docker验收\nSKIPPED [1] tests/test_verifier_phase3.py:202: 静态检查真实容器验收需显式启用\n600 passed, 46 skipped, 17 warnings in 10.89s\n",
+    "stderr": ""
+  },
+  {
+    "name": "ruff",
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/ruff",
+      "check",
+      "."
+    ],
+    "env": {},
+    "exit_code": 0,
+    "elapsed_seconds": 0.011638999996648636,
+    "stdout": "All checks passed!\n",
+    "stderr": ""
+  },
+  {
+    "name": "format",
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/ruff",
+      "format",
+      "--check",
+      "."
+    ],
+    "env": {},
+    "exit_code": 0,
+    "elapsed_seconds": 0.012995375000173226,
+    "stdout": "160 files already formatted\n",
+    "stderr": ""
+  },
+  {
+    "name": "mypy",
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/mypy",
+      "agents",
+      "algorithms",
+      "configs",
+      "memory",
+      "sandbox",
+      "evaluation",
+      "harness",
+      "training"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "elapsed_seconds": 0.6001989169963053,
+    "stdout": "Success: no issues found in 64 source files\n",
+    "stderr": ""
+  },
+  {
+    "name": "pip_check",
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "elapsed_seconds": 0.17504375000135042,
+    "stdout": "No broken requirements found.\n",
+    "stderr": "WARNING: The directory '/Users/zzc/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.\n"
+  },
+  {
+    "name": "agent_help",
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "agents.cli",
+      "--help"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "elapsed_seconds": 0.40621591699891724,
+    "stdout": "usage: python -m agents.cli [-h] [--config CONFIG] [--task-dir TASK_DIR]\n                            [--strategy {react,plan_execute,plan_reflection,adaptive_replanning}]\n                            [--memory | --no-memory]\n                            [--memory-strategy {recent,relevance}]\n                            [--output OUTPUT]\n\n受限容器中的 ReAct / 规划后执行编码助手\n\noptions:\n  -h, --help            show this help message and exit\n  --config CONFIG\n  --task-dir TASK_DIR\n  --strategy {react,plan_execute,plan_reflection,adaptive_replanning}\n  --memory, --no-memory\n  --memory-strategy {recent,relevance}\n  --output OUTPUT\n",
+    "stderr": ""
+  },
+  {
+    "name": "demo_preflight",
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "harness.cli",
+      "--dry-run",
+      "--skills",
+      "--multi-agent"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "elapsed_seconds": 0.3530742920047487,
+    "stdout": "{\n  \"mode\": \"dry_run\",\n  \"task_id\": \"off_by_one\",\n  \"strategy\": \"react\",\n  \"harness\": {\n    \"skills\": true,\n    \"skill_mode\": \"on_demand\",\n    \"multi_agent\": true,\n    \"max_sandboxes\": 1,\n    \"console\": true,\n    \"external_tracing\": false\n  },\n  \"model_calls_limit\": 12,\n  \"tool_calls_limit\": 24,\n  \"configured_output_tokens_limit\": 24576,\n  \"total_tokens_target\": null,\n  \"cost_usd_estimate\": null,\n  \"cost_missing_reason\": \"未提供供应商价格与输入长度；不是费用硬上限\",\n  \"authorization_fingerprint\": \"7b8c8516783e97f9802f7c053e263aea3bb4bd673b8bb06eb132e9074a973e5c\",\n  \"provider_requests\": 0\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "demo_unauthorized",
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "harness.cli",
+      "--execute"
+    ],
+    "env": {},
+    "exit_code": 2,
+    "elapsed_seconds": 0.3558852089990978,
+    "stdout": "运行失败：PermissionError: 需明确授权当前预检指纹的模型费用；默认不会执行\n",
+    "stderr": ""
+  },
+  {
+    "name": "training_preflight",
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "training.cli",
+      "sft"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "elapsed_seconds": 0.33028195799852256,
+    "stdout": "{\n  \"stage\": \"sft\",\n  \"ready\": false,\n  \"blockers\": [\n    \"缺少训练依赖torch==2.9.0\",\n    \"缺少训练依赖transformers==4.57.1\",\n    \"缺少训练依赖peft==0.17.1\",\n    \"缺少训练依赖accelerate==1.10.1\",\n    \"缺少训练依赖datasets==4.3.0\",\n    \"没有合格的真实训练动作，不能启动训练\",\n    \"DataError: 缺少可信本地模型快照，不自动下载\"\n  ],\n  \"dependencies\": {\n    \"installed\": {\n      \"torch\": null,\n      \"transformers\": null,\n      \"peft\": null,\n      \"accelerate\": null,\n      \"datasets\": null\n    },\n    \"required\": {\n      \"torch\": \"2.9.0\",\n      \"transformers\": \"4.57.1\",\n      \"peft\": \"0.17.1\",\n      \"accelerate\": \"1.10.1\",\n      \"datasets\": \"4.3.0\"\n    },\n    \"blockers\": [\n      \"缺少训练依赖torch==2.9.0\",\n      \"缺少训练依赖transformers==4.57.1\",\n      \"缺少训练依赖peft==0.17.1\",\n      \"缺少训练依赖accelerate==1.10.1\",\n      \"缺少训练依赖datasets==4.3.0\"\n    ]\n  },\n  \"train_actions\": 0,\n  \"validation_actions\": 0,\n  \"max_steps\": 2,\n  \"automatic_download\": false,\n  \"paid_resources\": false,\n  \"training_executed\": false\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "engine",
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "pytest",
+      "tests/test_training_engine.py",
+      "-q",
+      "-ra"
+    ],
+    "env": {
+      "RUN_TRAINING_TESTS": "1"
+    },
+    "exit_code": 0,
+    "elapsed_seconds": 0.3910597920039436,
+    "stdout": "s                                                                        [100%]\n=============================== warnings summary ===============================\n../../../Users/zzc/Projects/agentic-coding-agent/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: 17 warnings\n  /Users/zzc/Projects/agentic-coding-agent/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead\n    if asyncio.iscoroutinefunction(func):\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nSKIPPED [1] tests/test_training_engine.py:17: 真实训练依赖未安装；未发生训练\n1 skipped, 17 warnings in 0.01s\n",
+    "stderr": ""
+  },
+  {
+    "name": "docker",
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-m",
+      "docker",
+      "-q",
+      "--tb=short"
+    ],
+    "env": {
+      "RUN_DOCKER_TESTS": "1"
+    },
+    "exit_code": 1,
+    "elapsed_seconds": 0.7805035000055796,
+    "stdout": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                            [100%]\n=================================== FAILURES ===================================\n_______________________ test_bug_reproduce_fix_and_pass ________________________\ntests/test_docker_integration.py:18: in test_bug_reproduce_fix_and_pass\n    with DockerSandbox(Settings(model=\"test\")) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n____________ test_real_manager_monitor_and_isolation_with_no_model _____________\ntests/test_harness_sandbox.py:364: in test_real_manager_monitor_and_isolation_with_no_model\n    with manager.task(task(), Settings(model=\"test\")) as lease:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/manager.py:85: in __enter__\n    self.sandbox.__enter__()\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n__ test_new_local_task_then_controller_reference_in_fresh_judge[bfs_shortest] __\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n_ test_new_local_task_then_controller_reference_in_fresh_judge[binary_search_first] _\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n_ test_new_local_task_then_controller_reference_in_fresh_judge[bounded_retry] __\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n_ test_new_local_task_then_controller_reference_in_fresh_judge[cart_discount] __\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n_ test_new_local_task_then_controller_reference_in_fresh_judge[chunk_generator] _\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n_ test_new_local_task_then_controller_reference_in_fresh_judge[config_overlay] _\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n_ test_new_local_task_then_controller_reference_in_fresh_judge[context_cleanup] _\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n___ test_new_local_task_then_controller_reference_in_fresh_judge[csv_quoted] ___\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n____ test_new_local_task_then_controller_reference_in_fresh_judge[env_flag] ____\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n__ test_new_local_task_then_controller_reference_in_fresh_judge[event_replay] __\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n_ test_new_local_task_then_controller_reference_in_fresh_judge[exception_chain] _\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n_ test_new_local_task_then_controller_reference_in_fresh_judge[filesystem_paths] _\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n_ test_new_local_task_then_controller_reference_in_fresh_judge[group_records] __\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n___ test_new_local_task_then_controller_reference_in_fresh_judge[import_map] ___\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n_ test_new_local_task_then_controller_reference_in_fresh_judge[inventory_reservation] _\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n_ test_new_local_task_then_controller_reference_in_fresh_judge[json_optional] __\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n_ test_new_local_task_then_controller_reference_in_fresh_judge[ledger_report] __\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n__ test_new_local_task_then_controller_reference_in_fresh_judge[linked_cycle] __\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n___ test_new_local_task_then_controller_reference_in_fresh_judge[lru_touch] ____\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n__ test_new_local_task_then_controller_reference_in_fresh_judge[mail_routing] __\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n_ test_new_local_task_then_controller_reference_in_fresh_judge[merge_intervals] _\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n_ test_new_local_task_then_controller_reference_in_fresh_judge[nested_lookup] __\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n_ test_new_local_task_then_controller_reference_in_fresh_judge[partition_stable] _\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n_ test_new_local_task_then_controller_reference_in_fresh_judge[report_pipeline] _\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n__ test_new_local_task_then_controller_reference_in_fresh_judge[running_mean] __\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n___ test_new_local_task_then_controller_reference_in_fresh_judge[stack_min] ____\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n_ test_new_local_task_then_controller_reference_in_fresh_judge[timezone_epoch] _\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n___ test_new_local_task_then_controller_reference_in_fresh_judge[url_query] ____\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n__ test_new_local_task_then_controller_reference_in_fresh_judge[utf8_length] ___\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n_ test_new_local_task_then_controller_reference_in_fresh_judge[workflow_batch] _\ntests/test_local_benchmark_docker.py:213: in test_new_local_task_then_controller_reference_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n__________ test_task_bug_then_known_patch_in_fresh_judge[cache_none] ___________\ntests/test_multifile_docker.py:50: in test_task_bug_then_known_patch_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n_________ test_task_bug_then_known_patch_in_fresh_judge[clamp_bounds] __________\ntests/test_multifile_docker.py:50: in test_task_bug_then_known_patch_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n_________ test_task_bug_then_known_patch_in_fresh_judge[inclusive_sum] _________\ntests/test_multifile_docker.py:50: in test_task_bug_then_known_patch_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n__________ test_task_bug_then_known_patch_in_fresh_judge[median_even] __________\ntests/test_multifile_docker.py:50: in test_task_bug_then_known_patch_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n__________ test_task_bug_then_known_patch_in_fresh_judge[pagination] ___________\ntests/test_multifile_docker.py:50: in test_task_bug_then_known_patch_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n__________ test_task_bug_then_known_patch_in_fresh_judge[parse_port] ___________\ntests/test_multifile_docker.py:50: in test_task_bug_then_known_patch_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n__________ test_task_bug_then_known_patch_in_fresh_judge[pricing_tax] __________\ntests/test_multifile_docker.py:50: in test_task_bug_then_known_patch_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n__________ test_task_bug_then_known_patch_in_fresh_judge[safe_divide] __________\ntests/test_multifile_docker.py:50: in test_task_bug_then_known_patch_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n_________ test_task_bug_then_known_patch_in_fresh_judge[slug_service] __________\ntests/test_multifile_docker.py:50: in test_task_bug_then_known_patch_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n_________ test_task_bug_then_known_patch_in_fresh_judge[unique_stable] _________\ntests/test_multifile_docker.py:50: in test_task_bug_then_known_patch_in_fresh_judge\n    with DockerSandbox(settings, isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n_____________ test_testfiles_are_root_owned_and_final_tests_absent _____________\ntests/test_multifile_docker.py:82: in test_testfiles_are_root_owned_and_final_tests_absent\n    with DockerSandbox(Settings(model=\"test\"), isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n_____________ test_real_training_candidate_uses_visible_tests_only _____________\ntests/test_training_rollout.py:113: in test_real_training_candidate_uses_visible_tests_only\n    assert result[\"status\"] == \"passed\" and result[\"reward\"] > 0 and result[\"resolved\"] is None\nE   AssertionError: assert ('environment_error' == 'passed'\nE     \nE     - passed\nE     + environment_error)\n__ test_container_static_check_never_executes_source_and_reports_syntax_error __\ntests/test_verifier_phase3.py:216: in test_container_static_check_never_executes_source_and_reports_syntax_error\n    with DockerSandbox(Settings(model=\"test\"), isolated_tests=True) as sandbox:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsandbox/docker.py:202: in __enter__\n    raise SandboxError(\"未找到 Docker；禁止回退到宿主机执行\")\nE   sandbox.docker.SandboxError: 未找到 Docker；禁止回退到宿主机执行\n=============================== warnings summary ===============================\n../../../Users/zzc/Projects/agentic-coding-agent/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: 17 warnings\n  /Users/zzc/Projects/agentic-coding-agent/.venv/lib/python3.14/site-packages/langsmith/_internal/_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead\n    if asyncio.iscoroutinefunction(func):\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_docker_integration.py::test_bug_reproduce_fix_and_pass - sa...\nFAILED tests/test_harness_sandbox.py::test_real_manager_monitor_and_isolation_with_no_model\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[bfs_shortest]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[binary_search_first]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[bounded_retry]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[cart_discount]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[chunk_generator]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[config_overlay]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[context_cleanup]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[csv_quoted]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[env_flag]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[event_replay]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[exception_chain]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[filesystem_paths]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[group_records]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[import_map]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[inventory_reservation]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[json_optional]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[ledger_report]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[linked_cycle]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[lru_touch]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[mail_routing]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[merge_intervals]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[nested_lookup]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[partition_stable]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[report_pipeline]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[running_mean]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[stack_min]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[timezone_epoch]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[url_query]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[utf8_length]\nFAILED tests/test_local_benchmark_docker.py::test_new_local_task_then_controller_reference_in_fresh_judge[workflow_batch]\nFAILED tests/test_multifile_docker.py::test_task_bug_then_known_patch_in_fresh_judge[cache_none]\nFAILED tests/test_multifile_docker.py::test_task_bug_then_known_patch_in_fresh_judge[clamp_bounds]\nFAILED tests/test_multifile_docker.py::test_task_bug_then_known_patch_in_fresh_judge[inclusive_sum]\nFAILED tests/test_multifile_docker.py::test_task_bug_then_known_patch_in_fresh_judge[median_even]\nFAILED tests/test_multifile_docker.py::test_task_bug_then_known_patch_in_fresh_judge[pagination]\nFAILED tests/test_multifile_docker.py::test_task_bug_then_known_patch_in_fresh_judge[parse_port]\nFAILED tests/test_multifile_docker.py::test_task_bug_then_known_patch_in_fresh_judge[pricing_tax]\nFAILED tests/test_multifile_docker.py::test_task_bug_then_known_patch_in_fresh_judge[safe_divide]\nFAILED tests/test_multifile_docker.py::test_task_bug_then_known_patch_in_fresh_judge[slug_service]\nFAILED tests/test_multifile_docker.py::test_task_bug_then_known_patch_in_fresh_judge[unique_stable]\nFAILED tests/test_multifile_docker.py::test_testfiles_are_root_owned_and_final_tests_absent\nFAILED tests/test_training_rollout.py::test_real_training_candidate_uses_visible_tests_only\nFAILED tests/test_verifier_phase3.py::test_container_static_check_never_executes_source_and_reports_syntax_error\n45 failed, 601 deselected, 17 warnings in 0.40s\n",
+    "stderr": ""
+  },
+  {
+    "name": "audit",
+    "command": [
+      "/Users/zzc/Projects/agentic-coding-agent/.venv/bin/python",
+      "scripts/audit_repository.py"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "elapsed_seconds": 0.07294574999832548,
+    "stdout": "{\n  \"scope\": \"git可提交文本；不读取被忽略的依赖/私有运行目录\",\n  \"files_scanned\": 332,\n  \"findings\": [],\n  \"limitation\": \"模式检查不能证明完全无敏感数据，发布前仍需人工审阅轨迹和数据许可。\"\n}\n",
+    "stderr": ""
+  }
+]

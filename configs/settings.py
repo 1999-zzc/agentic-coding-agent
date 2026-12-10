@@ -4,7 +4,7 @@ import tomllib
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class Settings(BaseModel):
@@ -43,6 +43,15 @@ class Settings(BaseModel):
     cpus: float = Field(default=1.0, gt=0, le=2)
     memory_mb: int = Field(default=256, ge=128, le=1024)
     pids_limit: int = Field(default=64, ge=16, le=128)
+
+    @model_validator(mode="after")
+    def validate_memory_strategy(self) -> "Settings":
+        if self.strategy == "react" and self.memory_enabled:
+            raise ValueError(
+                "ReAct 尚未接入可见经验写回，不能启用 memory_enabled；"
+                "请使用规划策略的记忆功能或关闭记忆"
+            )
+        return self
 
     @classmethod
     def load(cls, path: Path) -> "Settings":

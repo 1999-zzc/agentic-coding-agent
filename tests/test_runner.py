@@ -15,6 +15,7 @@ class StubSandbox:
     """仅模拟工具传输和裁判结果，不是容器测试或修复性能结果。"""
 
     def __init__(self, settings, **kwargs):
+        self.settings = settings
         self.source = ""
         self.closed = False
 

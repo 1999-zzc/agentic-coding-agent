@@ -378,7 +378,7 @@ def test_independent_completed_step_survives_replan(tmp_path, retained_id):
     "strategy", ["react", "plan_execute", "plan_reflection", "adaptive_replanning"]
 )
 @pytest.mark.parametrize("enabled", [False, True])
-def test_cli_memory_is_independent_of_strategy(monkeypatch, strategy, enabled):
+def test_cli_memory_support_is_explicit(monkeypatch, capsys, strategy, enabled):
     from agents import cli
 
     captured = []
@@ -396,7 +396,12 @@ def test_cli_memory_is_independent_of_strategy(monkeypatch, strategy, enabled):
     )
     with pytest.raises(SystemExit) as stopped:
         cli.main()
-    assert stopped.value.code == 0
-    assert captured[0].strategy == strategy
-    assert captured[0].memory_enabled is enabled
-    assert captured[0].memory_strategy == "relevance"
+    if strategy == "react" and enabled:
+        assert stopped.value.code == 2
+        assert captured == []
+        assert "ReAct 尚未接入可见经验写回" in capsys.readouterr().err
+    else:
+        assert stopped.value.code == 0
+        assert captured[0].strategy == strategy
+        assert captured[0].memory_enabled is enabled
+        assert captured[0].memory_strategy == "relevance"

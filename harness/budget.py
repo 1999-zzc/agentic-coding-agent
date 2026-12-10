@@ -2,6 +2,8 @@
 
 import math
 import time
+from collections.abc import Iterator
+from contextlib import contextmanager
 from typing import Any
 
 from algorithms.budget import ExecutionBudget
@@ -78,22 +80,30 @@ class DurableBudget(ExecutionBudget):
             },
         )
 
-    def consume_model(self) -> None:
+    @contextmanager
+    def _persist_after(self) -> Iterator[None]:
+        """成功时持久化失败须停止；已有主异常时保留它并附加写入诊断。"""
         try:
-            super().consume_model()
-            self.pending = True
-        finally:
+            yield
+        except BaseException as primary:
+            try:
+                self.persist()
+            except BaseException as diagnostic_error:
+                primary.add_note("预算持久化失败：" + str(diagnostic_error))
+            raise
+        else:
             self.persist()
 
+    def consume_model(self) -> None:
+        with self._persist_after():
+            super().consume_model()
+            self.pending = True
+
     def consume_tool(self, kind: str = "tool") -> None:
-        try:
+        with self._persist_after():
             super().consume_tool(kind)
-        finally:
-            self.persist()
 
     def record_usage(self, usage: dict[str, Any] | None) -> None:
         self.pending = False
-        try:
+        with self._persist_after():
             super().record_usage(usage)
-        finally:
-            self.persist()

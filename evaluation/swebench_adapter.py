@@ -9,7 +9,6 @@ import json
 import os
 import re
 import shutil
-import signal
 import subprocess
 import sys
 import tempfile
@@ -21,7 +20,8 @@ from uuid import uuid4
 from pydantic import BaseModel, ConfigDict, Field
 
 from configs.settings import Settings
-from sandbox.docker import DockerSandbox, bounded_run
+from memory.trajectory import local_tracing_only
+from sandbox.docker import DockerSandbox, SandboxError, bounded_run, bounded_run_to_file
 
 OFFICIAL_COMMIT = "490635b2e9e775dca1e1d6b40ce9dbcff91e780f"
 DATASET = "SWE-bench/SWE-bench_Verified"
@@ -336,8 +336,11 @@ def validate_patch(patch: str) -> None:
         raise SWEAdapterError("补丁无法通过Git语法解析：" + output)
 
 
+MAX_BASE_PACK_BYTES = 240 * 1024 * 1024
+
+
 def write_base_pack(repository: Path, base_commit: str, destination: Path) -> None:
-    """可信Git只读取指定提交可达对象；输出、进程退出与回收均有期限。"""
+    """只读指定提交可达对象；复用有界管道，在写入前限制对象包字节数。"""
     if not _SHA.fullmatch(base_commit):
         raise SWEAdapterError("必须指定完整提交摘要")
     command = [
@@ -350,41 +353,19 @@ def write_base_pack(repository: Path, base_commit: str, destination: Path) -> No
         "--revs",
         "--stdout",
     ]
-    primary: BaseException | None = None
-    with destination.open("wb") as stream:
-        process = subprocess.Popen(
+    try:
+        bounded_run_to_file(
             command,
-            stdin=subprocess.PIPE,
-            stdout=stream,
-            stderr=subprocess.DEVNULL,
-            start_new_session=True,
+            30,
+            destination,
+            payload=base_commit + "\n",
+            max_output_bytes=MAX_BASE_PACK_BYTES,
         )
-        try:
-            process.communicate((base_commit + "\n").encode(), timeout=30)
-            if process.returncode or not destination.stat().st_size:
-                raise SWEAdapterError("读取指定base_commit对象失败")
-            if destination.stat().st_size > 240 * 1024 * 1024:
-                raise SWEAdapterError("Git对象包超过当前容器临时盘限额")
-        except BaseException as exc:
-            primary = exc
-            raise
-        finally:
-            try:
-                os.killpg(process.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
-            except OSError as exc:
-                if primary:
-                    primary.add_note("终止Git读取进程组失败：" + str(exc))
-                else:
-                    raise SWEAdapterError("终止Git读取进程组失败") from exc
-            try:
-                process.wait(timeout=2)
-            except (OSError, subprocess.TimeoutExpired) as exc:
-                if primary:
-                    primary.add_note("Git读取进程回收失败：" + str(exc))
-                else:
-                    raise SWEAdapterError("Git读取进程回收失败") from exc
+        if not destination.stat().st_size:
+            destination.unlink()
+            raise SWEAdapterError("读取指定base_commit对象为空")
+    except SandboxError as exc:
+        raise SWEAdapterError("读取指定base_commit对象失败或超过限额：" + str(exc)) from exc
 
 
 class SWEWorkspace(DockerSandbox):
@@ -866,6 +847,7 @@ class SWEAgentTask(BaseModel):
     sources: dict[str, str]
 
 
+@local_tracing_only
 def run_repair(
     instance: SWEInstance,
     settings: Settings,

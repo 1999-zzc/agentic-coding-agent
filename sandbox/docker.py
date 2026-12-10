@@ -9,7 +9,7 @@ import signal
 import subprocess
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, BinaryIO
 from uuid import uuid4
 
 from algorithms.contracts import TaskSpec
@@ -26,11 +26,40 @@ MAX_OUTPUT_BYTES = 32000
 
 
 def bounded_run(argv: list[str], timeout: int, payload: str | None = None) -> tuple[int, str]:
-    """POSIX（类 Unix）非阻塞管道：输入、输出和退出共享单调时钟期限。
+    """输入、输出和退出共享期限；普通命令保留32000字节内存输出上限。"""
+    return _bounded_run(argv, timeout, payload, None, MAX_OUTPUT_BYTES)
 
-    不使用后台读写线程或带缓冲的管道关闭，避免取消后的隐藏等待。
-    独立进程组让客户端及其同组子进程一起终止；容器本身由 close() 删除。
-    """
+
+def bounded_run_to_file(
+    argv: list[str], timeout: int, destination: Path, *, payload: str, max_output_bytes: int
+) -> int:
+    """复用有界双向管道，逐块校验后落盘；失败删除不完整文件，不缓冲完整对象包。"""
+    if max_output_bytes < 1:
+        raise ValueError("文件输出上限必须大于零")
+    # 独占创建，避免覆盖已有可信产物；调用者负责提供可信目录。
+    with destination.open("xb", buffering=0) as stream:
+        try:
+            destination.chmod(0o600)
+            code, _ = _bounded_run(argv, timeout, payload, stream, max_output_bytes)
+            if code:
+                raise SandboxError("文件输出命令退出非零")
+            return code
+        except BaseException as exc:
+            try:
+                destination.unlink(missing_ok=True)
+            except OSError as cleanup:
+                exc.add_note("删除未完成输出失败：" + str(cleanup))
+            raise
+
+
+def _bounded_run(
+    argv: list[str],
+    timeout: int,
+    payload: str | None,
+    output_stream: BinaryIO | None,
+    output_limit: int,
+) -> tuple[int, str]:
+    """POSIX非阻塞输入/输出与进程组回收；可流式写可信文件，限制写入前生效。"""
     if timeout <= 0:
         raise ValueError("命令超时必须大于零")
     if os.name != "posix":
@@ -42,13 +71,14 @@ def bounded_run(argv: list[str], timeout: int, payload: str | None = None) -> tu
             argv,
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
+            stderr=subprocess.DEVNULL if output_stream is not None else subprocess.STDOUT,
             bufsize=0,
             start_new_session=True,
         )
     except OSError as exc:
         raise SandboxError(f"无法启动命令客户端：{exc}") from exc
     output = bytearray()
+    output_bytes = 0
     primary_error: BaseException | None = None
     try:
         assert process.stdin is not None and process.stdout is not None
@@ -84,10 +114,14 @@ def bounded_run(argv: list[str], timeout: int, payload: str | None = None) -> tu
                             continue
                         if not chunk:
                             selector.unregister(key.fileobj)
-                        elif len(output) + len(chunk) > MAX_OUTPUT_BYTES:
-                            raise SandboxError("容器输出超过 32000 字节限制")
+                        elif output_bytes + len(chunk) > output_limit:
+                            raise SandboxError(f"容器输出超过 {output_limit} 字节限制")
                         else:
-                            output.extend(chunk)
+                            output_bytes += len(chunk)
+                            if output_stream is None:
+                                output.extend(chunk)
+                            elif output_stream.write(chunk) != len(chunk):
+                                raise SandboxError("命令输出文件未完整写入")
         return process.returncode, output.decode(errors="replace")
     except OSError as exc:
         primary_error = SandboxError(f"命令客户端管道操作失败：{exc}")
